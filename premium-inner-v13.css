@@ -49,3 +49,32 @@ body.premium-inner-page .pathology-table-wrap th,body.premium-inner-page .pathol
 body.premium-inner-page .area-grid{gap:10px!important}
 body.premium-inner-page iframe{max-width:100%}
 @media(max-width:600px){body.premium-inner-page .pathology-page{padding:28px 16px 60px!important}body.premium-inner-page .pathology-table-wrap{max-width:100%}}
+
+/* v25: consistent inner-page content width, typography and responsive cards. */
+body.premium-inner-page main{width:100%;max-width:100%;min-width:0}
+body.premium-inner-page main>.container,
+body.premium-inner-page main>.page-container,
+body.premium-inner-page main>.content,
+body.premium-inner-page main>.pathology-page{width:min(100%,1180px);margin-inline:auto;box-sizing:border-box}
+body.premium-inner-page main h1{font-size:clamp(30px,4.2vw,48px)!important;line-height:1.2!important;letter-spacing:-.025em}
+body.premium-inner-page main h2{font-size:clamp(23px,2.7vw,32px)!important;line-height:1.3!important}
+body.premium-inner-page main p,body.premium-inner-page main li{line-height:1.75}
+body.premium-inner-page .card,
+body.premium-inner-page .project-card,
+body.premium-inner-page .skill-card{min-width:0;overflow-wrap:anywhere;box-sizing:border-box}
+body.premium-inner-page .card a,
+body.premium-inner-page .project-card a{overflow-wrap:anywhere}
+body.premium-inner-page .skills-grid,
+body.premium-inner-page .projects-grid,
+body.premium-inner-page .area-grid{min-width:0}
+@media(max-width:760px){
+ body.premium-inner-page main>.container,
+ body.premium-inner-page main>.page-container,
+ body.premium-inner-page main>.content,
+ body.premium-inner-page main>.pathology-page{padding-inline:16px!important}
+ body.premium-inner-page .skills-grid,
+ body.premium-inner-page .projects-grid{grid-template-columns:minmax(0,1fr)!important}
+ body.premium-inner-page .card,
+ body.premium-inner-page .project-card,
+ body.premium-inner-page .skill-card{padding:clamp(18px,4vw,26px)!important}
+}
