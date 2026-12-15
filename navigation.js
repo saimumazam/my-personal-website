@@ -35,6 +35,22 @@
       }
     });
 
+    // Keep menu accessibility state in sync when opened by the inline toggle.
+    toggle.addEventListener("click", function () {
+      const open = menu.classList.contains("show");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    });
+
+    // Dismiss the dropdown when keyboard focus moves outside the menu.
+    document.addEventListener("focusin", function (event) {
+      if (menu.classList.contains("show") &&
+          !menu.contains(event.target) &&
+          !toggle.contains(event.target)) {
+        closeMenu(false);
+      }
+    });
+
     toggle.addEventListener("keydown", function (event) {
       if (event.key === "ArrowDown" && menu.classList.contains("show")) {
         event.preventDefault();
