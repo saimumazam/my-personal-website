@@ -69,3 +69,18 @@ body>section .project,body>section .skill{background:linear-gradient(145deg,#123
 @media(hover:hover){.glass-home .glass-card:hover,.luxury-service-grid>a:hover{transform:translateY(-4px)!important;border-color:#f2d28c!important;box-shadow:0 22px 44px #0007!important}}
 @media(max-width:860px){.care-promise{grid-template-columns:1fr;gap:1px}.care-promise-item{padding:17px 19px}.care-promise-icon{width:42px;height:42px;flex-basis:42px}}
 @media(prefers-reduced-motion:reduce){.glass-home .glass-card,.luxury-service-grid>a{transition:none!important}}
+
+
+/* v12.2 — professional footer and finishing details */
+.premium-footer{background:linear-gradient(150deg,#061522,#0b2b3e)!important;border-top:1px solid #e8c17a66!important;padding:58px clamp(18px,6vw,90px) 20px!important;color:#d6e4ed!important}
+.premium-footer-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:clamp(26px,5vw,75px);max-width:1240px;margin:auto;padding-bottom:40px}
+.premium-footer-logo{display:inline-block;font-size:clamp(27px,3vw,37px);font-weight:800;letter-spacing:-.04em;color:#fff4d8!important;text-decoration:none!important}
+.premium-footer-logo span{color:#edc675}
+.premium-footer-brand p{max-width:380px;margin-top:15px;color:#c5d6e1;font-size:14px;line-height:1.8}
+.premium-footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.premium-footer-links h3{font-size:15px;color:#f4d58d!important;letter-spacing:.04em;margin-bottom:5px}
+.premium-footer-links a{color:#d7e5ed!important;text-decoration:none!important;font-size:14px;line-height:1.5}
+.premium-footer-links a:hover{color:#ffe2a1!important;text-decoration:underline!important;text-underline-offset:4px}
+.premium-footer-bottom{max-width:1240px;margin:auto;padding-top:20px;border-top:1px solid #ffffff26;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#b5cbd7;font-size:12px}
+.premium-footer a:focus-visible{outline:2px solid #ffe09b;outline-offset:4px;border-radius:3px}
+@media(max-width:700px){.premium-footer{padding:44px 22px 22px!important}.premium-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}.premium-footer-brand{grid-column:1/-1}.premium-footer-bottom{align-items:flex-start;flex-direction:column}}
