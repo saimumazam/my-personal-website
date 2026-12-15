@@ -344,3 +344,18 @@ main [id]{scroll-margin-top:95px}
  main input,main textarea,main select{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* v27: shared professional footer across every page. */
+.premium-footer{background:linear-gradient(150deg,#061522,#0b2b3e)!important;border-top:1px solid #e8c17a66!important;padding:clamp(35px,5vw,58px) clamp(18px,6vw,90px) 20px!important;color:#d6e4ed!important;text-align:left!important}
+.premium-footer-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,65px);max-width:1240px;margin:auto;padding-bottom:35px}
+.premium-footer-logo{display:inline-block;font-size:clamp(27px,3vw,37px);font-weight:800;letter-spacing:-.04em;color:#fff4d8!important;text-decoration:none!important}
+.premium-footer-logo span{color:#edc675}
+.premium-footer-brand p{max-width:380px;margin-top:15px;color:#c5d6e1!important;font-size:14px;line-height:1.8}
+.premium-footer-links{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important}
+.premium-footer-links h3{font-size:15px!important;color:#f4d58d!important;letter-spacing:.04em;margin-bottom:5px}
+.premium-footer-links a{color:#d7e5ed!important;text-decoration:none!important;font-size:14px;line-height:1.5;min-height:28px}
+.premium-footer-links a:hover{color:#ffe2a1!important;text-decoration:underline!important;text-underline-offset:4px}
+.premium-footer-bottom{max-width:1240px;margin:auto;padding-top:20px;border-top:1px solid #ffffff26;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#b5cbd7;font-size:12px}
+.premium-footer a:focus-visible{outline:2px solid #ffe09b!important;outline-offset:4px}
+@media(max-width:760px){.premium-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}.premium-footer-brand{grid-column:1/-1}.premium-footer-bottom{line-height:1.6}}
+@media(max-width:420px){.premium-footer-grid{grid-template-columns:minmax(0,1fr)}.premium-footer-brand{grid-column:auto}}
