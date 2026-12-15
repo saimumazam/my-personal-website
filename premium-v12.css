@@ -597,3 +597,14 @@ body:has(.premium-home-v15) .premium-search-suggestions a:focus-visible{backgrou
 body:has(.premium-home-v15) .premium-search-empty:not([hidden]){display:block;position:absolute;z-index:10021;top:calc(100% + 9px);left:0;min-width:240px;max-width:min(320px,90vw);padding:13px 15px;margin:0;border:1px solid #d8b45f;border-radius:12px;background:#082b49;color:#f2f7fc;font-size:13px;line-height:1.5;box-shadow:0 12px 26px #00182e99}
 body:has(.premium-home-v15) .premium-search-empty[hidden]{display:none!important}
 @media(max-width:680px){body:has(.premium-home-v15) .premium-site-search.search-open .premium-search-empty:not([hidden]){left:0;right:0;min-width:0;max-width:none}}
+
+
+/* v16.9 — accessibility: visible keyboard focus and reduced-motion support */
+body:has(.premium-home-v15) #main-content:focus{outline:none}
+body:has(.premium-home-v15) a:focus-visible,
+body:has(.premium-home-v15) button:focus-visible,
+body:has(.premium-home-v15) input:focus-visible{outline:3px solid #ffcf65!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ body:has(.premium-home-v15) *,body:has(.premium-home-v15) *::before,body:has(.premium-home-v15) *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
