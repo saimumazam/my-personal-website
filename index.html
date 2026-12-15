@@ -452,7 +452,7 @@ nav a {
 }
 /* Keep full sections on their own pages */
 body > section {
-    display: none !important;
+    display: block;
 }
     /* PREMIUM LIQUID GLASS DESIGN */
 
@@ -797,6 +797,13 @@ body {
   }
 }
 
+/* Booking and lower sections remain visible and accessible */
+body > section { display:block !important; max-width:1180px; margin:0 auto; }
+#booking, #workflow, #reviews, #faq, #contact { scroll-margin-top:100px; }
+#booking .project, #reviews .project { width:min(100%,600px); }
+#booking input, #booking textarea, #reviews input, #reviews select, #reviews textarea { font:inherit; }
+#booking input:focus-visible, #booking textarea:focus-visible, #reviews input:focus-visible, #reviews textarea:focus-visible, #reviews select:focus-visible { outline:3px solid #ffe39a;outline-offset:2px; }
+@media(max-width:600px) { body > section {padding:40px 16px;} #booking .project, #reviews .project {margin-inline:auto!important;} }
 /* Accessible, responsive luxury hero actions */
 .hero-booking-link { margin-left: 12px; }
 @media(max-width:700px) { .hero-booking-link { margin-left:0; margin-top:12px; } }
@@ -944,6 +951,9 @@ html { scroll-padding-top: 100px; }
 </section>
 
 <script>
+const collectionDateInput = document.getElementById("collectionDate");
+const todayLocal = new Date();
+collectionDateInput.min = [todayLocal.getFullYear(), String(todayLocal.getMonth()+1).padStart(2,"0"), String(todayLocal.getDate()).padStart(2,"0")].join("-");
 document.getElementById("homeBookingForm").addEventListener("submit", function(e) {
   e.preventDefault();
 
@@ -951,6 +961,8 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
   const phone = document.getElementById("patientPhone").value.trim();
   const date = document.getElementById("collectionDate").value;
   const address = document.getElementById("patientAddress").value.trim();
+
+  if (!/^\d{10}$/.test(phone) || date < collectionDateInput.min) { alert("Please enter a valid 10-digit phone number and a future collection date."); return; }
 
   const message =
     "Hello, I want to book a home blood sample collection.%0A%0A" +
