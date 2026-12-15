@@ -279,3 +279,10 @@ body>section .contact-btn,body>section .btn{background:linear-gradient(120deg,#f
  .glass-home .glass-content h1{overflow-wrap:break-word}
  .glass-home .glass-grid,.luxury-service-grid{width:100%!important;min-width:0!important}
 }
+
+/* Shared page navigation — consistent horizontal menu across inner pages. */
+.site-page-nav{display:flex!important;align-items:center;justify-content:center;gap:clamp(8px,1.8vw,25px);width:100%;max-width:none;margin:0!important;padding:13px clamp(12px,3vw,40px)!important;background:#0a2234!important;border-bottom:1px solid #b9935466;box-sizing:border-box;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;white-space:nowrap;position:relative;z-index:20}
+.site-page-nav a{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-height:42px;padding:9px 12px;border-radius:9px;color:#e8f1f7!important;text-decoration:none!important;font-size:clamp(12px,1.3vw,14px);font-weight:700;line-height:1.3}
+.site-page-nav a:hover,.site-page-nav a:focus-visible{background:#183d54!important;color:#ffe2a2!important;outline-offset:2px}
+.site-page-nav a[aria-current="page"]{background:#25465a!important;color:#ffda8b!important;border:1px solid #d5ad65}
+@media(max-width:760px){.site-page-nav{justify-content:flex-start!important;gap:4px;padding:8px 10px!important}.site-page-nav a{font-size:13px;min-height:44px;padding:9px 11px}}
