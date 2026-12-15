@@ -962,7 +962,7 @@ body.service-hub-page #reviews select{box-sizing:border-box!important;min-width:
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
       <label for="patientAddress">Full Address / Location</label>
-      <textarea id="patientAddress" aria-describedby="addressCounter bookingPrivacyNote" autocomplete="street-address" maxlength="400" required
+      <textarea id="patientAddress" aria-describedby="addressCounter bookingPrivacyNote bookingFormStatus" autocomplete="street-address" maxlength="400" required
         placeholder="Enter your complete address"
         style="width:100%;padding:13px;margin:8px 0 20px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;min-height:90px;"></textarea>
 
@@ -987,6 +987,7 @@ function localISODate() {
 }
 function updateCollectionMinDate() {
   collectionDateInput.min = localISODate();
+  collectionDateInput.setAttribute("min", collectionDateInput.min);
   const expired = Boolean(collectionDateInput.value && collectionDateInput.value < collectionDateInput.min);
   collectionDateInput.setCustomValidity(expired ? "Please select today or a future collection date." : "");
   const status = document.getElementById("bookingFormStatus");
@@ -1082,12 +1083,12 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
     <form id="feedbackForm">
 
       <label for="reviewName">Patient Name</label>
-      <input type="text" id="reviewName" maxlength="80" autocomplete="name"
+      <input type="text" id="reviewName" aria-describedby="feedbackFormStatus" maxlength="80" autocomplete="name"
         required placeholder="Enter your name"
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
       <label for="reviewRating">Your Rating</label>
-      <select id="reviewRating" required
+      <select id="reviewRating" aria-describedby="feedbackFormStatus" required
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
         <option value="">Select your rating</option>
         <option value="5 Stars">⭐⭐⭐⭐⭐ Excellent</option>
