@@ -25,9 +25,21 @@ for(const [page,source] of html){
     }
   }
 }
+const sitemap=readFileSync(resolve(root,"sitemap.xml"),"utf8");
+const indexed=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+const expected=pages.map(p=>"https://saimumazam.github.io/my-personal-website/"+(p==="index.html"?"":p));
+for(const url of expected)if(!indexed.includes(url))problems.push("Sitemap missing "+url);
+if(indexed.length!==expected.length)problems.push("Sitemap has unexpected or duplicate URLs");
+const robots=readFileSync(resolve(root,"robots.txt"),"utf8");
+if(!robots.includes("/my-personal-website/sitemap.xml"))problems.push("robots.txt missing sitemap");
 const search=readFileSync(resolve(root,"homepage-search.js"),"utf8");
 if(search.includes("service-hub.html#workflow"))problems.push("Search contains removed workflow anchor");
 if(!search.includes("function openSearch()"))problems.push("Search opener is undefined");
+for(const match of search.matchAll(/url:"([^"]+)"|\["[^"]+","([^"]+)"\]/g)){
+ const href=match[1]||match[2];const [file,anchor]=href.split("#");
+ if(!html.has(file))problems.push("Search destination missing page "+file);
+ else if(anchor&&!html.get(file).includes('id="'+anchor+'"'))problems.push("Search destination missing anchor "+href);
+}
 const service=html.get("service-hub.html");
 for(const id of ["homeBookingForm","feedbackForm","collectionDate","patientPhone","reviewMessage","bookingFormStatus","feedbackFormStatus"]){
   if(!service.includes('id="'+id+'"'))problems.push("Service Hub missing "+id);
