@@ -6,7 +6,7 @@
     if (!menu || !toggle) return;
 
     const currentPage = window.location.pathname.split("/").pop() || "index.html";
-    document.querySelectorAll(".desktop-navigation a, #siteMenu a").forEach(function (link) {
+    document.querySelectorAll(".desktop-navigation a, .premium-reference-nav a, #siteMenu a").forEach(function (link) {
       const href = link.getAttribute("href") || "";
       const destination = href.split("#")[0].split("?")[0] || "index.html";
       if (destination === currentPage && !href.includes("#")) {
@@ -35,6 +35,13 @@
       }
     });
 
+    toggle.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowDown" && menu.classList.contains("show")) {
+        event.preventDefault();
+        menu.querySelector("a[href]")?.focus();
+      }
+    });
+
     menu.addEventListener("keydown", function (event) {
       if (event.key !== "Tab" || !menu.classList.contains("show")) return;
       const links = Array.from(menu.querySelectorAll("a[href]"));
@@ -49,7 +56,7 @@
     });
 
     window.addEventListener("pageshow", function () {
-      if (!menu.classList.contains("show")) closeMenu(false);
+      closeMenu(false);
     });
   }
   if (document.readyState === "loading") {
