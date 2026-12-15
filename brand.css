@@ -286,3 +286,12 @@ body>section .contact-btn,body>section .btn{background:linear-gradient(120deg,#f
 .site-page-nav a:hover,.site-page-nav a:focus-visible{background:#183d54!important;color:#ffe2a2!important;outline-offset:2px}
 .site-page-nav a[aria-current="page"]{background:#25465a!important;color:#ffda8b!important;border:1px solid #d5ad65}
 @media(max-width:760px){.site-page-nav{justify-content:flex-start!important;gap:4px;padding:8px 10px!important}.site-page-nav a{font-size:13px;min-height:44px;padding:9px 11px}}
+
+/* v21.1: Match the homepage navigation treatment on every inner page. */
+.site-page-nav{display:flex!important;justify-content:center!important;align-items:center!important;gap:clamp(5px,1.5vw,22px)!important;padding:8px 16px!important;min-height:62px!important;background:linear-gradient(180deg,#0e3045,#092235)!important;border-top:1px solid rgba(231,191,112,.22)!important;border-bottom:1px solid rgba(231,191,112,.42)!important;box-shadow:0 8px 24px rgba(0,0,0,.18)!important}
+.site-page-nav a{position:relative!important;display:inline-flex!important;gap:8px!important;align-items:center!important;min-height:44px!important;padding:10px 13px 13px!important;background:transparent!important;border:0!important;border-radius:0!important;color:#e8f1f7!important;font-size:14px!important;font-weight:700!important;letter-spacing:.01em!important;transition:color .2s ease,background .2s ease!important}
+.site-page-nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:3px;background:#edc477;transform:scaleX(0);transform-origin:center;transition:transform .22s ease}
+.site-page-nav a:hover,.site-page-nav a:focus-visible,.site-page-nav a[aria-current="page"]{color:#ffdc98!important;background:rgba(255,255,255,.035)!important}
+.site-page-nav a:hover::after,.site-page-nav a:focus-visible::after,.site-page-nav a[aria-current="page"]::after{transform:scaleX(1)}
+.site-page-nav a:focus-visible{outline:2px solid #f1ca80!important;outline-offset:2px!important}
+@media(max-width:800px){.site-page-nav{justify-content:flex-start!important;min-height:58px!important;gap:4px!important;padding:7px 12px!important}.site-page-nav a{font-size:13px!important;min-height:42px!important;padding:9px 11px 12px!important}}
