@@ -834,9 +834,8 @@ html { scroll-padding-top: 100px; }
 <a class="premium-core-card" href="laboratory.html"><div class="premium-core-photo premium-core-lab" role="img" aria-label="Diagnostic laboratory equipment"></div><div class="premium-core-info"><h3>Laboratory Services</h3><p>Test information and coordination</p><span aria-hidden="true">→</span></div></a>
 <a class="premium-core-card" href="service-hub.html#booking"><div class="premium-core-photo premium-core-collection" role="img" aria-label="Medical sample collection equipment"></div><div class="premium-core-info"><h3>Home Collection</h3><p>Convenient sample collection requests</p><span aria-hidden="true">→</span></div></a>
 </div></section>
-<section class="premium-reference-quick" aria-labelledby="quick-heading"><div class="premium-reference-section-title"><h2 id="quick-heading">Quick Access</h2><p>Explore key areas of our services</p></div><div class="premium-reference-quick-grid"><a href="healthcare.html"><span class="premium-reference-quick-icon" aria-hidden="true">⚕</span><strong>Healthcare<br>Services</strong><small>Patient-focused support</small><b aria-hidden="true">→</b></a><a href="laboratory.html"><span class="premium-reference-quick-icon" aria-hidden="true">⚗</span><strong>Laboratory<br>Information</strong><small>Diagnostic service guidance</small><b aria-hidden="true">→</b></a><a href="service-hub.html#booking"><span class="premium-reference-quick-icon" aria-hidden="true">⌂</span><strong>Home<br>Collection</strong><small>Request collection at home</small><b aria-hidden="true">→</b></a><a href="service-hub.html"><span class="premium-reference-quick-icon" aria-hidden="true">▦</span><strong>All Services<br>&amp; Support</strong><small>Booking, FAQs and feedback</small><b aria-hidden="true">→</b></a></div></section><div class="premium-trust-strip" aria-label="Service highlights"><div><span aria-hidden="true">⚕</span><strong>Patient-Focused</strong><small>Care and assistance</small></div><div><span aria-hidden="true">⚗</span><strong>Diagnostic Support</strong><small>Laboratory coordination</small></div><div><span aria-hidden="true">⌂</span><strong>Home Collection</strong><small>Convenient requests</small></div><div><span aria-hidden="true">◷</span><strong>Responsive Help</strong><small>Get in touch directly</small></div></div></main>
+<section class="premium-reference-quick" aria-labelledby="quick-heading"><div class="premium-reference-section-title"><h2 id="quick-heading">Quick Access</h2><p>Explore key areas of our services</p></div><div class="premium-reference-quick-grid"><a href="healthcare.html"><span class="premium-reference-quick-icon" aria-hidden="true">⚕</span><strong>Healthcare<br>Services</strong><small>Patient-focused support</small><b aria-hidden="true">→</b></a><a href="laboratory.html"><span class="premium-reference-quick-icon" aria-hidden="true">⚗</span><strong>Laboratory<br>Information</strong><small>Diagnostic service guidance</small><b aria-hidden="true">→</b></a><a href="service-hub.html#booking"><span class="premium-reference-quick-icon" aria-hidden="true">⌂</span><strong>Home<br>Collection</strong><small>Request collection at home</small><b aria-hidden="true">→</b></a><a href="service-hub.html"><span class="premium-reference-quick-icon" aria-hidden="true">▦</span><strong>All Services<br>&amp; Support</strong><small>Booking, FAQs and feedback</small><b aria-hidden="true">→</b></a></div></section><div class="premium-trust-strip" aria-label="Service highlights"><div><span aria-hidden="true">⚕</span><strong>Patient-Focused</strong><small>Care and assistance</small></div><div><span aria-hidden="true">⚗</span><strong>Diagnostic Support</strong><small>Laboratory coordination</small></div><div><span aria-hidden="true">⌂</span><strong>Home Collection</strong><small>Convenient requests</small></div><div><span aria-hidden="true">◷</span><strong>Responsive Help</strong><small>Get in touch directly</small></div></div>
 
- 
 <section id="contact" class="premium-contact-section">
   <div class="premium-section-heading"><span class="premium-eyebrow">LET'S STAY CONNECTED</span><h2>Get in Touch</h2><p>Have a question about home collection or diagnostic support? Choose the most convenient way to reach out.</p></div>
   <div class="premium-contact-grid">
@@ -845,6 +844,8 @@ html { scroll-padding-top: 100px; }
   </div>
   <div class="premium-social-links" aria-label="Social profiles"><span>FOLLOW & CONNECT</span><a href="https://www.facebook.com/share/199oMXA192/" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a href="https://www.instagram.com/i_am_saimum/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://github.com/saimumazam" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
 </section>
+
+</main>
 
 <footer class="premium-footer">
   <div class="premium-footer-grid">
@@ -871,23 +872,6 @@ html { scroll-padding-top: 100px; }
 </footer>
 
 <script>
-document.addEventListener("click", (event) => {
-  const menu = document.getElementById("siteMenu");
-  const toggle = document.querySelector(".menu-toggle");
-  if (!menu || !toggle) return;
-  if (!event.target.closest(".menu-wrap") || event.target.closest(".menu-panel a")) {
-    menu.classList.remove("show");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open navigation menu");
-  }
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    document.getElementById("siteMenu")?.classList.remove("show");
-    document.querySelector(".menu-toggle")?.setAttribute("aria-expanded", "false");
-    document.querySelector(".menu-toggle")?.setAttribute("aria-label", "Open navigation menu");
-  }
-});
 document.getElementById("year").textContent =
   new Date().getFullYear();
 </script>
