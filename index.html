@@ -812,7 +812,7 @@ html { scroll-padding-top: 100px; }
 </style>
 <link rel="stylesheet" href="theme.css?v=20261215-luxury2">
 <link rel="stylesheet" href="brand.css?v=20261215-luxury8">
-<link rel="stylesheet" href="premium-v12.css?v=20261215l">
+<link rel="stylesheet" href="premium-v12.css?v=20261215m">
 </head>
 
 <body>
@@ -829,13 +829,13 @@ html { scroll-padding-top: 100px; }
     <a href="projects.html">Projects</a>
   </nav>
   <div class="nav-actions">
-    <a class="header-booking" href="#booking">Book Collection <span aria-hidden="true">↗</span></a>
+    <a class="header-booking" href="service-hub.html#booking">Book Collection <span aria-hidden="true">↗</span></a>
     <div class="menu-wrap">
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="siteMenu" aria-expanded="false" onclick="const m=document.getElementById('siteMenu'); const open=m.classList.toggle('show'); this.setAttribute('aria-expanded', String(open)); this.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');">☰</button>
       <div class="menu-panel" id="siteMenu">
         <a href="index.html">Home</a><a href="about.html">About Me</a>
         <a href="healthcare.html">Healthcare Services</a><a href="laboratory.html">Laboratory</a>
-        <a href="pathology-tests.html">Pathology Catalogue</a><a href="#booking">Book Home Collection</a>
+        <a href="pathology-tests.html">Pathology Catalogue</a><a href="service-hub.html#booking">Book Home Collection</a>
         <a href="skills.html">Skills</a><a href="projects.html">Projects</a>
         <a href="experience.html">Experience</a><a href="professional-skills.html">Professional Skills</a>
         <a href="highlights.html">Highlights</a><a href="service-areas.html">Service Areas</a>
@@ -861,7 +861,7 @@ html { scroll-padding-top: 100px; }
       <a href="healthcare.html" class="glass-button">
         Explore Healthcare →
       </a>
-      <a href="#booking" class="glass-button hero-booking-link">Request Home Collection →</a>
+      <a href="service-hub.html#booking" class="glass-button hero-booking-link">Request Home Collection →</a>
     </div>
   </section>
 
@@ -891,189 +891,16 @@ html { scroll-padding-top: 100px; }
         Convenient blood sample collection
         and patient care support.
       </p>
-      <a href="#booking" class="glass-button">
+      <a href="service-hub.html#booking" class="glass-button">
         Request Home Collection →
       </a>
     </section>
 
   </div>
-  <div class="luxury-services"><div class="section-heading"><span>EXPLORE OUR SERVICES</span><h2>Dedicated to Your Wellbeing</h2><p>Professional healthcare support, tailored around your convenience.</p></div><div class="luxury-service-grid">
-  <a href="healthcare.html" aria-label="Explore healthcare support"><span class="service-card-top"><span class="service-symbol" aria-hidden="true">✦</span><span class="service-index">SERVICE 01</span></span><h3>Healthcare Support</h3><p>Thoughtful, patient-focused assistance for home sample collection and healthcare coordination.</p><span class="service-arrow">Explore Healthcare <span aria-hidden="true">↗</span></span></a>
-  <a href="laboratory.html" aria-label="Explore laboratory services"><span class="service-card-top"><span class="service-symbol" aria-hidden="true">⌕</span><span class="service-index">SERVICE 02</span></span><h3>Laboratory Services</h3><p>Clear guidance and practical coordination with diagnostic laboratory services.</p><span class="service-arrow">Explore Laboratory <span aria-hidden="true">↗</span></span></a>
-  <a href="pathology-tests.html" aria-label="Explore pathology catalogue"><span class="service-card-top"><span class="service-symbol" aria-hidden="true">◇</span><span class="service-index">SERVICE 03</span></span><h3>Pathology Catalogue</h3><p>A dedicated space for future test information. The catalogue is currently being prepared.</p><span class="service-arrow">View Catalogue <span aria-hidden="true">↗</span></span></a>
-</div></div>
+  <div class="premium-home-bridge"><span>PERSONAL CARE · CLEAR GUIDANCE</span><h2>Explore Services in One Place</h2><p>Browse healthcare support, home collection booking, frequently asked questions and feedback on our dedicated services page.</p><a href="service-hub.html">Explore Services & Support <span aria-hidden="true">↗</span></a></div>
 </main>
 
  
-<section id="booking">
-  <h2>Smart Home Collection Booking</h2>
-
-  <div class="about">
-    <p>Book your convenient home blood sample collection by submitting your details below.</p>
-  </div>
-
-  <div class="project" style="max-width:520px;margin:25px auto;">
-    <form id="homeBookingForm">
-
-      <label for="patientName">Patient Name</label>
-      <input type="text" id="patientName" autocomplete="name" maxlength="80" required
-        placeholder="Enter your full name"
-        style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
-
-      <label for="patientPhone">Mobile Number</label>
-      <input type="tel" id="patientPhone" required
-        pattern="[0-9]{10}" maxlength="10" inputmode="numeric" autocomplete="tel"
-        placeholder="10-digit mobile number"
-        style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
-
-      <label for="collectionDate">Preferred Collection Date</label>
-      <input type="date" id="collectionDate" required
-        style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
-
-      <label for="patientAddress">Full Address / Location</label>
-      <textarea id="patientAddress" autocomplete="street-address" maxlength="400" required
-        placeholder="Enter your complete address"
-        style="width:100%;padding:13px;margin:8px 0 20px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;min-height:90px;"></textarea>
-
-      <button type="submit" class="contact-btn"
-        style="width:100%;border:none;cursor:pointer;">
-        Send Booking on WhatsApp
-      </button>
-
-      <p class="form-privacy-note">Submitting opens WhatsApp with your booking details. Your request is not confirmed until you receive a reply.</p>
-    </form>
-  </div>
-</section>
-
-<script>
-const collectionDateInput = document.getElementById("collectionDate");
-function localISODate() {
-  const now = new Date();
-  return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
-}
-function updateCollectionMinDate() {
-  collectionDateInput.min = localISODate();
-}
-updateCollectionMinDate();
-window.addEventListener("pageshow", updateCollectionMinDate);
-document.getElementById("homeBookingForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  updateCollectionMinDate();
-  const form = this;
-  if (!form.reportValidity()) return;
-  const name = document.getElementById("patientName").value.trim();
-  const phone = document.getElementById("patientPhone").value.trim();
-  const date = collectionDateInput.value;
-  const address = document.getElementById("patientAddress").value.trim();
-  if (!name || !address || !/^\d{10}$/.test(phone) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date < collectionDateInput.min) {
-    alert("Please complete all details, use a valid 10-digit mobile number and choose today or a future date.");
-    return;
-  }
-  const message = [
-    "Hello, I would like to request a home blood sample collection.",
-    "",
-    "Patient Name: " + name,
-    "Mobile: " + phone,
-    "Preferred Date: " + date,
-    "Address: " + address,
-    "",
-    "Please confirm availability and booking details."
-  ].join("\n");
-  window.location.assign("https://wa.me/917797911282?text=" + encodeURIComponent(message));
-});
-</script>
-  
-<section id="workflow" class="premium-process-section">
-  <div class="premium-section-heading"><span class="premium-eyebrow">SIMPLE & PERSONAL</span><h2>How It Works</h2><p>From your first enquiry to diagnostic coordination, here is what to expect.</p></div>
-  <div class="premium-process-grid">
-    <article class="premium-process-step"><span class="premium-step-no">01</span><span class="premium-step-icon" aria-hidden="true">✉</span><h3>Request a Collection</h3><p>Contact us on WhatsApp with your requirements, location and preferred date. We will confirm availability.</p></article>
-    <article class="premium-process-step"><span class="premium-step-no">02</span><span class="premium-step-icon" aria-hidden="true">✚</span><h3>Sample Collection</h3><p>After arrangements are confirmed, sample collection is coordinated at the agreed place and time with attention to hygiene and comfort.</p></article>
-    <article class="premium-process-step"><span class="premium-step-no">03</span><span class="premium-step-icon" aria-hidden="true">◇</span><h3>Testing & Report Support</h3><p>Samples are transferred to a diagnostic laboratory partner. Report collection assistance is provided as applicable.</p></article>
-  </div>
-  <div class="premium-process-cta"><span>Ready to get started?</span><a href="#booking">Request Home Collection <span aria-hidden="true">↗</span></a></div>
-</section>
-  
-<section id="reviews" class="premium-feedback-section">
-  <span id="feedback" aria-hidden="true"></span>
-  <div class="premium-section-heading"><span class="premium-eyebrow">YOUR EXPERIENCE MATTERS</span><h2>Share Your Feedback</h2><p>Help us improve the care and coordination we provide. Your message opens in WhatsApp for you to review and send.</p></div>
-
-  <div class="premium-feedback-layout"><aside class="premium-feedback-aside"><span class="premium-feedback-mark" aria-hidden="true">✦</span><h3>Every Experience Helps Us Grow</h3><p>We value thoughtful feedback about your service experience. Your comments help guide improvements in communication and support.</p><div class="premium-feedback-hint"><strong>Before you send</strong><span>WhatsApp will open with your message. You decide when to send it.</span></div></aside><div class="project premium-feedback-form-card">
-
-    <form id="feedbackForm">
-
-      <label for="reviewName">Patient Name</label>
-      <input type="text" id="reviewName" maxlength="80" autocomplete="name"
-        required placeholder="Enter your name"
-        style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
-
-      <label for="reviewRating">Your Rating</label>
-      <select id="reviewRating" required
-        style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
-        <option value="">Select your rating</option>
-        <option value="5 Stars">⭐⭐⭐⭐⭐ Excellent</option>
-        <option value="4 Stars">⭐⭐⭐⭐ Very Good</option>
-        <option value="3 Stars">⭐⭐⭐ Good</option>
-        <option value="2 Stars">⭐⭐ Needs Improvement</option>
-        <option value="1 Star">⭐ Poor</option>
-      </select>
-
-      <label for="reviewMessage">Your Feedback</label>
-      <textarea id="reviewMessage" required maxlength="1200" minlength="10"
-        placeholder="Share your experience..."
-        style="width:100%;padding:13px;margin:8px 0 20px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;min-height:110px;"></textarea>
-
-      <button type="submit" class="contact-btn"
-        style="width:100%;border:none;cursor:pointer;">
-        Send Feedback on WhatsApp
-      </button>
-
-      <p class="form-privacy-note">This opens WhatsApp with your feedback ready to send. Please do not include medical reports or other sensitive health details.</p>
-    </form>
-  </div></div>
-</section>
-
-<script>
-document.getElementById("feedbackForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  if (!this.reportValidity()) return;
-  const name = document.getElementById("reviewName").value.trim();
-  const rating = document.getElementById("reviewRating").value;
-  const feedback = document.getElementById("reviewMessage").value.trim();
-  if (!name || !rating || feedback.length < 10) { alert("Please enter your name, rating, and at least 10 characters of feedback."); return; }
-  const message = ["Patient Feedback", "", "Name: " + name, "Rating: " + rating, "Feedback: " + feedback].join("\n");
-  window.location.assign("https://wa.me/917797911282?text=" + encodeURIComponent(message));
-});
-</script>
-  
-<section id="faq" class="premium-faq-section"><div class="premium-section-heading"><span class="premium-eyebrow">HELPFUL ANSWERS</span><h2>Frequently Asked Questions</h2><p>Find quick answers about booking, service areas and diagnostic support.</p></div><div class="premium-faq-list"><details class="premium-faq-item" open><summary>How can I book a home collection?<span class="faq-plus" aria-hidden="true"></span></summary><div class="premium-faq-answer"><p>Use the home collection request form or contact us on WhatsApp. Your booking is confirmed only after you receive a reply.</p></div></details>
-<details class="premium-faq-item"><summary>Which areas do you serve?<span class="faq-plus" aria-hidden="true"></span></summary><div class="premium-faq-answer"><p>Selected areas include Kashimnagar, Hayatnagar, Paikar, Kutubpur and nearby locations. Please contact us to confirm service availability.</p></div></details>
-<details class="premium-faq-item"><summary>Is home collection free?<span class="faq-plus" aria-hidden="true"></span></summary><div class="premium-faq-answer"><p>No separate home collection charge is offered where the service is available. Confirm applicable laboratory and test charges before booking.</p></div></details>
-<details class="premium-faq-item"><summary>Where will my blood sample be tested?<span class="faq-plus" aria-hidden="true"></span></summary><div class="premium-faq-answer"><p>Samples are transferred to diagnostic laboratory partners for the requested tests.</p></div></details>
-<details class="premium-faq-item"><summary>How can I receive my report?<span class="faq-plus" aria-hidden="true"></span></summary><div class="premium-faq-answer"><p>We assist with report collection. Report availability and delivery time depend on the laboratory and the test.</p></div></details>
-<details class="premium-faq-item"><summary>How can I contact you?<span class="faq-plus" aria-hidden="true"></span></summary><div class="premium-faq-answer"><p>Contact us directly through WhatsApp for booking, service availability and assistance.</p></div></details></div><p class="premium-faq-contact">Still have a question? <a href="https://wa.me/917797911282" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a></p></section>
-  
-  
-  
-  
-
-
-  
-
-
-
-<section id="explore" class="premium-home-directory">
-  <div class="premium-section-heading"><span class="premium-eyebrow">EXPLORE THE WEBSITE</span><h2>Everything in Its Place</h2><p>Find the information you need on a dedicated page, without scrolling through a crowded homepage.</p></div>
-  <div class="premium-home-directory-grid">
-    <a href="about.html"><span class="directory-icon" aria-hidden="true">✦</span><span><strong>About Me</strong><small>Background & introduction</small></span><span aria-hidden="true">↗</span></a>
-    <a href="experience.html"><span class="directory-icon" aria-hidden="true">◷</span><span><strong>Experience</strong><small>Professional journey</small></span><span aria-hidden="true">↗</span></a>
-    <a href="professional-skills.html"><span class="directory-icon" aria-hidden="true">✧</span><span><strong>Professional Skills</strong><small>Healthcare capabilities</small></span><span aria-hidden="true">↗</span></a>
-    <a href="highlights.html"><span class="directory-icon" aria-hidden="true">◇</span><span><strong>Highlights</strong><small>Key areas of focus</small></span><span aria-hidden="true">↗</span></a>
-    <a href="skills.html"><span class="directory-icon" aria-hidden="true">⌘</span><span><strong>Skills & Interests</strong><small>Technology & creativity</small></span><span aria-hidden="true">↗</span></a>
-    <a href="projects.html"><span class="directory-icon" aria-hidden="true">▣</span><span><strong>My Projects</strong><small>Digital work & ideas</small></span><span aria-hidden="true">↗</span></a>
-    <a href="service-areas.html"><span class="directory-icon" aria-hidden="true">⌖</span><span><strong>Service Areas</strong><small>Collection locations</small></span><span aria-hidden="true">↗</span></a>
-    <a href="pathology-tests.html"><span class="directory-icon" aria-hidden="true">＋</span><span><strong>Pathology Catalogue</strong><small>Test information page</small></span><span aria-hidden="true">↗</span></a>
-  </div>
-</section>
 <section id="contact" class="premium-contact-section">
   <div class="premium-section-heading"><span class="premium-eyebrow">LET'S STAY CONNECTED</span><h2>Get in Touch</h2><p>Have a question about home collection or diagnostic support? Choose the most convenient way to reach out.</p></div>
   <div class="premium-contact-grid">
@@ -1098,8 +925,8 @@ document.getElementById("feedbackForm").addEventListener("submit", function(e) {
     </nav>
     <div class="premium-footer-links">
       <h3>Get in Touch</h3>
-      <a href="#booking">Request Home Collection</a>
-      <a href="#reviews">Patient Feedback</a>
+      <a href="service-hub.html#booking">Request Home Collection</a>
+      <a href="service-hub.html#reviews">Patient Feedback</a>
       <a href="service-areas.html">Service Areas</a>
       <a href="https://wa.me/917797911282" target="_blank" rel="noopener noreferrer">Contact on WhatsApp ↗</a>
     </div>
