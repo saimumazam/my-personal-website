@@ -85,7 +85,7 @@ input#testSearch:focus-visible{outline:3px solid #ffe39a;outline-offset:3px}
 <header class="site-header luxury-sub-header">
 <a href="index.html" class="signature-logo" aria-label="Saimum Azam Home"><span class="logo-first">Saimum</span><span class="logo-last">Azam</span></a>
 <nav class="desktop-navigation" aria-label="Primary navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="healthcare.html">Healthcare</a><a href="laboratory.html">Laboratory</a><a href="pathology-tests.html" aria-current="page" class="active">Pathology</a></nav>
-<div class="nav-actions"><a href="service-hub.html#booking" class="header-booking">Book Collection ↗</a><div class="menu-wrap"><button type="button" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteMenu" onclick="const m=document.getElementById('siteMenu');const open=m.classList.toggle('show');this.setAttribute('aria-expanded',String(open));this.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');">☰</button><div id="siteMenu" class="menu-panel"><a href="index.html">Home</a><a href="about.html">About</a><a href="healthcare.html">Healthcare</a><a href="laboratory.html">Laboratory</a><a href="pathology-tests.html">Pathology</a><a href="projects.html">Projects</a><a href="service-areas.html">Service Areas</a><a href="service-hub.html#booking">Home Collection Booking</a></div></div></div></header>
+<div class="nav-actions"><a href="service-hub.html#booking" class="header-booking">Book Collection ↗</a><div class="menu-wrap"><button type="button" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteMenu">☰</button><div id="siteMenu" class="menu-panel"><a href="index.html">Home</a><a href="about.html">About</a><a href="healthcare.html">Healthcare</a><a href="laboratory.html">Laboratory</a><a href="pathology-tests.html">Pathology</a><a href="projects.html">Projects</a><a href="service-areas.html">Service Areas</a><a href="service-hub.html#booking">Home Collection Booking</a></div></div></div></header>
 <nav class="site-page-nav" aria-label="Primary page navigation"><a href="index.html"><span aria-hidden="true">⌂</span> Home</a><a href="about.html"><span aria-hidden="true">◉</span> About</a><a href="healthcare.html"><span aria-hidden="true">✚</span> Healthcare</a><a href="laboratory.html"><span aria-hidden="true">⚗</span> Laboratory</a><a href="service-hub.html"><span aria-hidden="true">▤</span> Services</a><a href="projects.html"><span aria-hidden="true">▦</span> Resources</a><a href="index.html#contact"><span aria-hidden="true">✉</span> Contact</a></nav>
 
 
@@ -113,6 +113,6 @@ input#testSearch:focus-visible{outline:3px solid #ffe39a;outline-offset:3px}
   </script>
 
 <script>document.addEventListener('click',e=>{const menu=document.getElementById('siteMenu');const btn=document.querySelector('.menu-toggle');if(!e.target.closest('.menu-wrap')){menu.classList.remove('show');btn.setAttribute('aria-expanded','false');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('siteMenu').classList.remove('show');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false');}});</script>
-<script src="navigation.js?v=23" defer></script>
+<script src="navigation.js?v=24" defer></script>
 </body>
 </html>
