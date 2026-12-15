@@ -217,3 +217,26 @@ body>section .project,body>section .skill{background:linear-gradient(145deg,#123
 @media(max-width:1100px){.premium-interests-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.premium-interests-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-projects-grid{grid-template-columns:1fr}.premium-project-feature{min-height:310px}}
 @media(max-width:460px){.premium-interests-grid{grid-template-columns:1fr}.premium-interest-card{min-height:0;padding:21px}.premium-project-kicker{flex-wrap:wrap}.premium-project-feature{padding:25px}}
+
+
+/* v12.9 — service area map, location directory and mobile finishing */
+.premium-areas-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:23px;max-width:1200px;margin:auto;align-items:stretch}
+.premium-areas-map,.premium-areas-details{min-width:0;border:1px solid #e5bf785e;border-radius:23px;background:linear-gradient(145deg,#143a4e,#092437);overflow:hidden;box-shadow:0 16px 38px #0003}
+.premium-areas-map{display:flex;flex-direction:column}
+.premium-areas-map-header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 23px}
+.premium-areas-map-header>span{font-size:10px;letter-spacing:.16em;color:#e8c88a;font-weight:850}
+.premium-areas-map-header strong{font-size:14px;color:#fff0c8}
+.premium-areas-map iframe{display:block;width:100%;height:360px;min-height:320px;border:0;flex:1;background:#163c4c}
+.premium-areas-map-note{padding:13px 21px;color:#cadce7;font-size:12px;line-height:1.6}
+.premium-areas-details{padding:clamp(25px,3.5vw,38px);display:flex;flex-direction:column;align-items:flex-start}
+.premium-areas-details h3{color:#ffe5ad;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;margin:0 0 23px}
+.premium-areas-list{display:flex;flex-wrap:wrap;gap:10px}
+.premium-area-tag{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #e3c07a68;border-radius:10px;background:#e5bf7410;color:#f4e7ca;font-size:13px;font-weight:700}
+.premium-area-tag span{font-size:18px;color:#f2d08a}
+.premium-areas-availability{margin:25px 0 22px;padding:18px 20px;border-left:3px solid #eac77e;background:#eac77e0c;border-radius:0 11px 11px 0}
+.premium-areas-availability strong{display:block;color:#f8d997;font-size:14px;margin-bottom:6px}
+.premium-areas-availability p{font-size:13px;line-height:1.7;color:#d4e2ea}
+.premium-areas-cta{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:13px 19px;border-radius:12px;background:linear-gradient(110deg,#f6dda2,#d9aa55);color:#0a2030!important;text-decoration:none!important;font-size:14px;font-weight:850;margin-top:auto}
+.premium-areas-cta:focus-visible{outline:3px solid #ffe4a6;outline-offset:4px}
+@media(max-width:820px){.premium-areas-layout{grid-template-columns:1fr}.premium-areas-map iframe{height:320px;flex:none}.premium-areas-details{padding:27px}}
+@media(max-width:540px){section{padding-left:5%;padding-right:5%}.premium-areas-map-header{flex-wrap:wrap;padding:17px}.premium-areas-map iframe{height:265px;min-height:265px}.premium-areas-details{padding:22px}.premium-area-tag{font-size:12px}.premium-areas-cta{width:100%;text-align:center}html,body{max-width:100%;overflow-x:clip}}
