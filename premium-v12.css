@@ -572,3 +572,12 @@ body:has(.premium-home-v15) .premium-trust-strip{position:relative;z-index:2;mar
 @media(max-width:1050px){body:has(.premium-home-v15) .premium-site-search{width:155px}body:has(.premium-home-v15) .premium-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px}body:has(.premium-home-v15) .premium-trust-strip>div:nth-child(2){border-right:0}}
 @media(max-width:680px){body:has(.premium-home-v15) .premium-site-search{width:44px;padding:0 4px;justify-content:center}body:has(.premium-home-v15) .premium-site-search:focus-within{position:absolute;z-index:100;left:10px;right:10px;width:auto;padding-left:12px;background:#062946}body:has(.premium-home-v15) .premium-site-search:not(:focus-within) input{width:0;padding:0!important;opacity:0}body:has(.premium-home-v15) .premium-trust-strip{margin:0 14px 68px;padding:12px}body:has(.premium-home-v15) .premium-trust-strip>div{padding:10px 7px;grid-template-columns:32px minmax(0,1fr);column-gap:5px}body:has(.premium-home-v15) .premium-trust-strip span{font-size:24px}body:has(.premium-home-v15) .premium-trust-strip strong{font-size:12px}body:has(.premium-home-v15) .premium-trust-strip small{font-size:10px}}
 @media(max-width:380px){body:has(.premium-home-v15) .premium-trust-strip{grid-template-columns:1fr}body:has(.premium-home-v15) .premium-trust-strip>div{border-right:0;border-bottom:1px solid #7ab2d966}body:has(.premium-home-v15) .premium-trust-strip>div:last-child{border-bottom:0}}
+
+
+/* v16.4 — mobile search expansion must work without focus-dependent layout */
+@media(max-width:680px){
+body:has(.premium-home-v15) .premium-site-search.search-open{position:absolute!important;z-index:10001!important;left:10px!important;right:10px!important;top:50%!important;transform:translateY(-50%);width:auto!important;padding:0 4px 0 12px!important;background:#062946!important;box-shadow:0 8px 20px #00152e99}
+body:has(.premium-home-v15) .premium-site-search.search-open input{width:100%!important;opacity:1!important;padding:8px 0!important}
+body:has(.premium-home-v15) .premium-site-search.search-open button{flex-shrink:0}
+body:has(.premium-home-v15) .premium-brand-row{position:relative}
+}
