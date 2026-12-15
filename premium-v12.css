@@ -552,3 +552,23 @@ body:has(.premium-home-v15) .premium-core-card:focus-visible,
 body:has(.premium-home-v15) .premium-reference-quick-grid>a:focus-visible{outline:3px solid #c89020!important;outline-offset:4px!important}
 @media(max-width:620px){body:has(.premium-home-v15) .premium-reference-nav{scroll-snap-type:x proximity}body:has(.premium-home-v15) .premium-reference-nav a{scroll-snap-align:start}body:has(.premium-home-v15) .premium-reference-header .premium-brand small{line-height:1.3}}
 @media(prefers-reduced-motion:reduce){.premium-skip-link{transition:none}}
+
+
+/* v16.3 — functional search and non-numeric service highlights */
+.premium-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body:has(.premium-home-v15) .premium-site-search{display:flex;align-items:center;min-width:0;width:clamp(145px,17vw,250px);height:43px;margin:0 12px 0 0;padding:0 4px 0 12px;border:1px solid #54a2d0;border-radius:24px;background:#062946;color:#fff}
+body:has(.premium-home-v15) .premium-site-search input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#fff!important;font-size:13px!important;box-shadow:none!important;padding:8px 0!important}
+body:has(.premium-home-v15) .premium-site-search input::placeholder{color:#d3e7f5!important}
+body:has(.premium-home-v15) .premium-site-search button{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:27px;cursor:pointer}
+body:has(.premium-home-v15) .premium-site-search:focus-within{outline:2px solid #ffd05c;outline-offset:2px}
+body:has(.premium-home-v15) .premium-trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:1320px;margin:0 auto 0;padding:20px 24px;background:linear-gradient(110deg,#002f55,#073c67);border:1px solid #d6a74b;border-radius:17px;box-shadow:0 12px 25px #062f5140;color:#fff}
+body:has(.premium-home-v15) .premium-trust-strip>div{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:10px;padding:8px 15px;border-right:1px solid #7ab2d966}
+body:has(.premium-home-v15) .premium-trust-strip>div:last-child{border-right:0}
+body:has(.premium-home-v15) .premium-trust-strip span{grid-row:1/span 2;color:#ffda70;font-size:31px}
+body:has(.premium-home-v15) .premium-trust-strip strong{font-size:15px;line-height:1.3}
+body:has(.premium-home-v15) .premium-trust-strip small{font-size:12px;color:#d9e9f5}
+body:has(.premium-home-v15) .premium-reference-quick{padding-bottom:32px!important}
+body:has(.premium-home-v15) .premium-trust-strip{position:relative;z-index:2;margin-bottom:72px}
+@media(max-width:1050px){body:has(.premium-home-v15) .premium-site-search{width:155px}body:has(.premium-home-v15) .premium-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px}body:has(.premium-home-v15) .premium-trust-strip>div:nth-child(2){border-right:0}}
+@media(max-width:680px){body:has(.premium-home-v15) .premium-site-search{width:44px;padding:0 4px;justify-content:center}body:has(.premium-home-v15) .premium-site-search:focus-within{position:absolute;z-index:100;left:10px;right:10px;width:auto;padding-left:12px;background:#062946}body:has(.premium-home-v15) .premium-site-search:not(:focus-within) input{width:0;padding:0!important;opacity:0}body:has(.premium-home-v15) .premium-trust-strip{margin:0 14px 68px;padding:12px}body:has(.premium-home-v15) .premium-trust-strip>div{padding:10px 7px;grid-template-columns:32px minmax(0,1fr);column-gap:5px}body:has(.premium-home-v15) .premium-trust-strip span{font-size:24px}body:has(.premium-home-v15) .premium-trust-strip strong{font-size:12px}body:has(.premium-home-v15) .premium-trust-strip small{font-size:10px}}
+@media(max-width:380px){body:has(.premium-home-v15) .premium-trust-strip{grid-template-columns:1fr}body:has(.premium-home-v15) .premium-trust-strip>div{border-right:0;border-bottom:1px solid #7ab2d966}body:has(.premium-home-v15) .premium-trust-strip>div:last-child{border-bottom:0}}
