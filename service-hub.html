@@ -816,6 +816,7 @@ html { scroll-padding-top: 100px; }
 <style>
 .form-clear-btn{display:block;width:100%;margin:10px 0 14px;padding:10px 14px;border:1px solid #d4af37;border-radius:10px;background:transparent;color:#f5d57d;font:inherit;font-weight:600;cursor:pointer}
 .form-clear-btn:hover,.form-clear-btn:focus-visible{background:#293952;outline:2px solid #f5d57d;outline-offset:2px}
+.form-character-count{margin:-10px 0 16px;text-align:right;color:#d3e0ef;font-size:12px;line-height:1.5}
 </style>
 </head>
 
@@ -883,6 +884,7 @@ html { scroll-padding-top: 100px; }
         placeholder="Enter your complete address"
         style="width:100%;padding:13px;margin:8px 0 20px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;min-height:90px;"></textarea>
 
+      <p class="form-character-count" id="addressCounter" aria-live="off">0 / 400 characters</p>
       <button type="submit" class="contact-btn"
         style="width:100%;border:none;cursor:pointer;">
         Send Booking on WhatsApp
@@ -906,6 +908,16 @@ function updateCollectionMinDate() {
 }
 updateCollectionMinDate();
 window.addEventListener("pageshow", updateCollectionMinDate);
+function updateCharacterCount(fieldId,counterId,maximum){
+  const field=document.getElementById(fieldId);
+  const counter=document.getElementById(counterId);
+  const update=()=>{counter.textContent=field.value.length+" / "+maximum+" characters";};
+  field.addEventListener("input",update);
+  field.form.addEventListener("reset",()=>window.setTimeout(update,0));
+  update();
+}
+updateCharacterCount("patientAddress","addressCounter",400);
+updateCharacterCount("reviewMessage","feedbackCounter",1200);
 document.getElementById("homeBookingForm").addEventListener("reset", function(){
   document.getElementById("bookingFormStatus").textContent = "Booking form cleared. No request has been sent.";
   window.setTimeout(updateCollectionMinDate, 0);
@@ -979,6 +991,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
         placeholder="Share your experience..."
         style="width:100%;padding:13px;margin:8px 0 20px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;min-height:110px;"></textarea>
 
+      <p class="form-character-count" id="feedbackCounter" aria-live="off">0 / 1200 characters</p>
       <button type="submit" class="contact-btn"
         style="width:100%;border:none;cursor:pointer;">
         Send Feedback on WhatsApp
