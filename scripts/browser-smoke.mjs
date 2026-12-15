@@ -1,0 +1,62 @@
+// End-to-end smoke tests for the published static pages, run against a local HTTP server.
+// No messages are sent: WhatsApp navigation is intercepted before leaving the test browser.
+import { chromium } from "playwright";
+import { strict as assert } from "node:assert";
+const base = "http://127.0.0.1:8765/";
+const browser = await chromium.launch({headless:true,args:["--no-sandbox"]});
+const errors=[];
+async function newPage(width=390,height=844){
+ const context=await browser.newContext({viewport:{width,height},isMobile:width<600,hasTouch:width<600});
+ const page=await context.newPage();
+ page.on("pageerror",e=>errors.push(e.message));
+ return {page,context};
+}
+try {
+ for(const width of [390,1280]){
+  const {page,context}=await newPage(width,width===390?844:800);
+  await page.goto(base,{waitUntil:"domcontentloaded"});
+  await assert.equal(await page.locator("main").count(),1);
+  await assert.equal(await page.locator(".premium-reference-hero").count(),1);
+  await assert.equal(await page.locator(".premium-core-services").count(),1);
+  await assert.equal(await page.locator(".premium-reference-quick").count(),1);
+  await assert.equal(await page.locator("#contact").count(),1);
+  await page.locator(".menu-toggle").click();
+  assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"true");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"false");
+  if(width===390){
+    await page.locator("#premiumSiteSearch button").click();
+    assert.equal(await page.locator("#premiumSiteSearch").evaluate(el=>el.classList.contains("search-open")),true);
+  }
+  await page.locator("#premiumSearchInput").fill("booking");
+  await page.locator("#premiumSearchInput").press("Enter");
+  await page.waitForURL("**/service-hub.html#booking");
+  await context.close();
+ }
+ const {page,context}=await newPage();
+ await page.goto(base+"service-hub.html",{waitUntil:"domcontentloaded"});
+ assert.equal(await page.locator("#homeBookingForm").count(),1);
+ assert.equal(await page.locator("#feedbackForm").count(),1);
+ assert.equal(await page.locator("#collectionDate").getAttribute("min")!==null,true);
+ await page.locator("#patientName").fill("Test Patient");
+ await page.locator("#patientPhone").fill("1234567890");
+ await page.locator("#patientAddress").fill("Test address for automated verification only");
+ await page.locator("#collectionDate").fill(await page.locator("#collectionDate").getAttribute("min"));
+ const outgoing=[];
+ await page.route("https://wa.me/**",async route=>{outgoing.push(route.request().url());await route.abort();});
+ await page.locator("#homeBookingForm button[type=submit]").click();
+ await page.waitForTimeout(500);
+ assert.equal(outgoing.length,1,"Booking should open exactly one WhatsApp draft");
+ assert.match(decodeURIComponent(outgoing[0]),/Test Patient/);
+ await page.goto(base+"service-hub.html",{waitUntil:"domcontentloaded"});
+ await page.locator("#reviewName").fill("Test Reviewer");
+ await page.locator("#reviewRating").selectOption("5 Stars");
+ await page.locator("#reviewMessage").fill("Helpful service and professional communication.");
+ await page.locator("#feedbackForm button[type=submit]").click();
+ await page.waitForTimeout(500);
+ assert.equal(outgoing.length,2,"Feedback should open exactly one WhatsApp draft");
+ assert.match(decodeURIComponent(outgoing[1]),/Test Reviewer/);
+ await context.close();
+ assert.deepEqual(errors,[],"Unexpected browser JavaScript errors");
+ console.log("Browser smoke tests passed: mobile, desktop, navigation, search, booking, feedback.");
+} finally {await browser.close();}
