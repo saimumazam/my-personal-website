@@ -26,6 +26,7 @@ try {
   assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"false");
   if(width===390){
     await page.locator("#premiumSiteSearch button").click();
+    console.log("Mobile search diagnostic:",await page.evaluate(()=>({width:innerWidth,compact:matchMedia("(max-width: 680px)").matches,open:document.getElementById("premiumSiteSearch").className,focused:document.activeElement?.id})),errors);
     assert.equal(await page.locator("#premiumSiteSearch").evaluate(el=>el.classList.contains("search-open")),true);
   }
   await page.locator("#premiumSearchInput").fill("booking");
