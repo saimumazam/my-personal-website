@@ -813,6 +813,10 @@ html { scroll-padding-top: 100px; }
 <link rel="stylesheet" href="theme.css?v=20261215-luxury2">
 <link rel="stylesheet" href="brand.css?v=20261215-luxury8">
 <link rel="stylesheet" href="premium-v12.css?v=20261215m">
+<style>
+.form-clear-btn{display:block;width:100%;margin:10px 0 14px;padding:10px 14px;border:1px solid #d4af37;border-radius:10px;background:transparent;color:#f5d57d;font:inherit;font-weight:600;cursor:pointer}
+.form-clear-btn:hover,.form-clear-btn:focus-visible{background:#293952;outline:2px solid #f5d57d;outline-offset:2px}
+</style>
 </head>
 
 <body>
@@ -884,6 +888,7 @@ html { scroll-padding-top: 100px; }
         Send Booking on WhatsApp
       </button>
 
+      <button type="reset" class="form-clear-btn" aria-label="Clear all booking form fields">Clear Form</button>
       <p class="form-privacy-note" id="bookingPrivacyNote">Your details stay in this form until you choose to open WhatsApp. Please do not enter medical reports, passwords, or other sensitive information. A request is not a confirmed booking.</p>
       <p id="bookingFormStatus" role="status" aria-live="polite" style="margin-top:12px;color:#f5d57d;font-weight:600;"></p>
     </form>
@@ -901,6 +906,10 @@ function updateCollectionMinDate() {
 }
 updateCollectionMinDate();
 window.addEventListener("pageshow", updateCollectionMinDate);
+document.getElementById("homeBookingForm").addEventListener("reset", function(){
+  document.getElementById("bookingFormStatus").textContent = "Booking form cleared. No request has been sent.";
+  window.setTimeout(updateCollectionMinDate, 0);
+});
 document.getElementById("homeBookingForm").addEventListener("submit", function(e) {
   e.preventDefault();
   updateCollectionMinDate();
@@ -975,6 +984,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
         Send Feedback on WhatsApp
       </button>
 
+      <button type="reset" class="form-clear-btn" aria-label="Clear all feedback form fields">Clear Form</button>
       <p class="form-privacy-note">Your feedback is not submitted automatically. WhatsApp opens with a draft for you to review and send. Please avoid sharing medical reports or sensitive health information.</p>
       <p id="feedbackFormStatus" role="status" aria-live="polite" style="margin-top:12px;color:#f5d57d;font-weight:600;"></p>
     </form>
@@ -982,6 +992,9 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
 </section>
 
 <script>
+document.getElementById("feedbackForm").addEventListener("reset", function(){
+  document.getElementById("feedbackFormStatus").textContent = "Feedback form cleared. No message has been sent.";
+});
 document.getElementById("feedbackForm").addEventListener("submit", function(e) {
   e.preventDefault();
   const feedbackStatus = document.getElementById("feedbackFormStatus");
