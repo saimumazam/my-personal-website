@@ -935,26 +935,39 @@ html { scroll-padding-top: 100px; }
 
 <script>
 const collectionDateInput = document.getElementById("collectionDate");
-const todayLocal = new Date();
-collectionDateInput.min = [todayLocal.getFullYear(), String(todayLocal.getMonth()+1).padStart(2,"0"), String(todayLocal.getDate()).padStart(2,"0")].join("-");
+function localISODate() {
+  const now = new Date();
+  return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+}
+function updateCollectionMinDate() {
+  collectionDateInput.min = localISODate();
+}
+updateCollectionMinDate();
+window.addEventListener("pageshow", updateCollectionMinDate);
 document.getElementById("homeBookingForm").addEventListener("submit", function(e) {
   e.preventDefault();
-
+  updateCollectionMinDate();
+  const form = this;
+  if (!form.reportValidity()) return;
   const name = document.getElementById("patientName").value.trim();
   const phone = document.getElementById("patientPhone").value.trim();
-  const date = document.getElementById("collectionDate").value;
+  const date = collectionDateInput.value;
   const address = document.getElementById("patientAddress").value.trim();
-
-  if (!/^\d{10}$/.test(phone) || date < collectionDateInput.min) { alert("Please enter a valid 10-digit phone number and a future collection date."); return; }
-
-  const message =
-    "Hello, I want to book a home blood sample collection.%0A%0A" +
-    "Patient Name: " + encodeURIComponent(name) + "%0A" +
-    "Mobile: " + encodeURIComponent(phone) + "%0A" +
-    "Preferred Date: " + encodeURIComponent(date) + "%0A" +
-    "Address: " + encodeURIComponent(address);
-
-  window.location.href = "https://wa.me/917797911282?text=" + message;
+  if (!name || !address || !/^\\d{10}$/.test(phone) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || date < collectionDateInput.min) {
+    alert("Please complete all details, use a valid 10-digit mobile number and choose today or a future date.");
+    return;
+  }
+  const message = [
+    "Hello, I would like to request a home blood sample collection.",
+    "",
+    "Patient Name: " + name,
+    "Mobile: " + phone,
+    "Preferred Date: " + date,
+    "Address: " + address,
+    "",
+    "Please confirm availability and booking details."
+  ].join("\\n");
+  window.location.assign("https://wa.me/917797911282?text=" + encodeURIComponent(message));
 });
 </script>
   
@@ -1041,21 +1054,15 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
 </section>
 
 <script>
-document.getElementById("feedbackForm")
-.addEventListener("submit", function(e) {
+document.getElementById("feedbackForm").addEventListener("submit", function(e) {
   e.preventDefault();
-
+  if (!this.reportValidity()) return;
   const name = document.getElementById("reviewName").value.trim();
   const rating = document.getElementById("reviewRating").value;
   const feedback = document.getElementById("reviewMessage").value.trim();
-
-  const message =
-    "Patient Feedback%0A%0A" +
-    "Name: " + encodeURIComponent(name) + "%0A" +
-    "Rating: " + encodeURIComponent(rating) + "%0A" +
-    "Feedback: " + encodeURIComponent(feedback);
-
-  window.location.href = "https://wa.me/917797911282?text=" + message;
+  if (!name || !rating || !feedback) return;
+  const message = ["Patient Feedback", "", "Name: " + name, "Rating: " + rating, "Feedback: " + feedback].join("\\n");
+  window.location.assign("https://wa.me/917797911282?text=" + encodeURIComponent(message));
 });
 </script>
   
