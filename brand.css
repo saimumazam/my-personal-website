@@ -91,3 +91,33 @@
   }
 
 }
+
+/* Premium profile refresh — responsive polish and accessibility */
+:root { --focus-ring: #f4d778; }
+.site-header { max-width: none; width: 100%; padding-inline: clamp(16px, 5vw, 72px); }
+.site-header .nav-actions { flex-wrap: wrap; justify-content: flex-end; }
+.site-header .nav-icon, .site-header .menu-toggle {
+  min-height: 44px;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.site-header .nav-icon:focus-visible,
+.site-header .menu-toggle:focus-visible,
+.site-header .menu-panel a:focus-visible,
+.glass-button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.glass-content p { max-width: 52ch; }
+.glass-card h2 { text-align: left; }
+@media (max-width: 600px) {
+  .site-header { gap: 12px; }
+  .site-header .nav-actions { gap: 6px; }
+  .site-header .nav-icon { font-size: 12px; padding-inline: 9px; }
+  .site-header .menu-panel { right: 0; max-width: calc(100vw - 24px); }
+  .glass-hero { min-height: 330px; }
+  .glass-content h1 { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  .site-header .nav-icon, .site-header .menu-toggle { transition: none; }
+}
