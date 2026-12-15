@@ -820,6 +820,19 @@ html { scroll-padding-top: 100px; }
 <link rel="stylesheet" href="brand.css?v=20261215-v28">
 <link rel="stylesheet" href="premium-v12.css?v=20261215-lab-hero3">
 <link rel="stylesheet" href="homepage-reference.css?v=2">
+<style id="homepage-mobile-critical">
+/* Critical mobile layout: inline so stale cached stylesheets cannot restore desktop nav. */
+@media(max-width:900px){
+ body.home-page header.premium-reference-header nav.premium-reference-nav{display:none!important;height:0!important;max-height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important}
+ body.home-page .premium-reference-header{position:relative!important}
+ body.home-page .premium-brand-row{display:flex!important;flex-wrap:nowrap!important}
+}
+@media(max-width:600px){
+ body.home-page .premium-brand-row{padding:10px 12px!important}
+ body.home-page .premium-reference-hero{min-height:490px!important}
+ body.home-page .premium-reference-hero-inner{display:block!important}
+}
+</style>
 </head>
 
 <body class="home-page">
