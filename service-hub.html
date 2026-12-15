@@ -934,25 +934,24 @@ function localISODate() {
 }
 function updateCollectionMinDate() {
   collectionDateInput.min = localISODate();
+  const expired = Boolean(collectionDateInput.value && collectionDateInput.value < collectionDateInput.min);
+  collectionDateInput.setCustomValidity(expired ? "Please select today or a future collection date." : "");
+  const status = document.getElementById("bookingFormStatus");
+  const expiredMessage = "The selected date has passed. Please choose today or a future date.";
+  if (expired) {
+    status.textContent = expiredMessage;
+  } else if (status.textContent === expiredMessage) {
+    status.textContent = "";
+  }
 }
 updateCollectionMinDate();
 window.addEventListener("pageshow", updateCollectionMinDate);
 window.addEventListener("focus", updateCollectionMinDate);
-document.addEventListener("visibilitychange", function(){
+document.addEventListener("visibilitychange", function() {
   if (!document.hidden) updateCollectionMinDate();
 });
 collectionDateInput.addEventListener("focus", updateCollectionMinDate);
-collectionDateInput.addEventListener("change", function(){
-  const status=document.getElementById("bookingFormStatus");
-  updateCollectionMinDate();
-  if (collectionDateInput.value && collectionDateInput.value < collectionDateInput.min) {
-    collectionDateInput.setCustomValidity("Please select today or a future collection date.");
-    status.textContent="The selected date has passed. Please choose today or a future date.";
-  } else {
-    collectionDateInput.setCustomValidity("");
-    status.textContent="";
-  }
-});
+collectionDateInput.addEventListener("change", updateCollectionMinDate);
 
 function updateCharacterCount(fieldId,counterId,maximum){
   const field=document.getElementById(fieldId);
