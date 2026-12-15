@@ -1,3 +1,4 @@
+import { mkdirSync } from "node:fs";
 // End-to-end smoke tests for the published static pages, run against a local HTTP server.
 // No messages are sent: WhatsApp navigation is intercepted before leaving the test browser.
 import { chromium } from "playwright";
@@ -5,6 +6,7 @@ import { strict as assert } from "node:assert";
 const base = "http://127.0.0.1:8765/";
 const browser = await chromium.launch({headless:true,args:["--no-sandbox"]});
 const errors=[];
+mkdirSync("test-artifacts",{recursive:true});
 async function newPage(width=390,height=844){
  const context=await browser.newContext({viewport:{width,height},isMobile:width<600,hasTouch:width<600});
  const page=await context.newPage();
@@ -12,7 +14,7 @@ async function newPage(width=390,height=844){
  return {page,context};
 }
 try {
- for(const width of [390,1280]){
+ for(const width of [360,390,768,1280]){
   const {page,context}=await newPage(width,width===390?844:800);
   await page.goto(base,{waitUntil:"domcontentloaded"});
   await assert.equal(await page.locator("main").count(),1);
@@ -20,6 +22,7 @@ try {
   await assert.equal(await page.locator(".premium-core-services").count(),1);
   await assert.equal(await page.locator(".premium-reference-quick").count(),1);
   await assert.equal(await page.locator("#contact").count(),1);
+  await page.screenshot({path:`test-artifacts/homepage-${width}.png`,fullPage:true});
   await page.locator(".menu-toggle").click();
   assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"true");
   await page.keyboard.press("Escape");
@@ -65,7 +68,7 @@ try {
  assert.match(decodeURIComponent(outgoing[1]),/Test Reviewer/);
  await context.close();
  const pages=["index.html","about.html","healthcare.html","laboratory.html","pathology-tests.html","service-hub.html","projects.html","skills.html","experience.html","professional-skills.html","highlights.html","service-areas.html"];
- for(const width of [390,1280]){
+ for(const width of [360,390,768,1280]){
    const {page:check,context:checkContext}=await newPage(width,800);
    for(const path of pages){
      await check.goto(base+path,{waitUntil:"domcontentloaded"});
@@ -83,5 +86,5 @@ try {
  assert.equal(await notFound.locator('a[href="./"]').count(),1);
  await notFoundContext.close();
  assert.deepEqual(errors,[],"Unexpected browser JavaScript errors");
- console.log("Browser smoke tests passed: 12 pages at mobile/desktop widths, 404, navigation, search, booking, feedback.");
+ console.log("Browser smoke tests passed: 12 pages at 360/390/768/1280 widths, 404, navigation, search, booking, feedback.");
 } finally {await browser.close();}
