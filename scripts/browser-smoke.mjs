@@ -39,6 +39,9 @@ try {
  assert.equal(await page.locator("#homeBookingForm").count(),1);
  assert.equal(await page.locator("#feedbackForm").count(),1);
  assert.equal(await page.locator("#collectionDate").getAttribute("min")!==null,true);
+ // Invalid forms must not navigate or open a WhatsApp draft.
+ await page.locator("#homeBookingForm button[type=submit]").click();
+ assert.equal(outgoing.length,0,"Empty booking must not navigate");
  await page.locator("#patientName").fill("Test Patient");
  await page.locator("#patientPhone").fill("1234567890");
  await page.locator("#patientAddress").fill("Test address for automated verification only");
@@ -52,6 +55,9 @@ try {
  await page.goto(base+"service-hub.html",{waitUntil:"domcontentloaded"});
  await page.locator("#reviewName").fill("Test Reviewer");
  await page.locator("#reviewRating").selectOption("5 Stars");
+ await page.locator("#reviewMessage").fill("short");
+ await page.locator("#feedbackForm button[type=submit]").click();
+ assert.equal(outgoing.length,1,"Short feedback must not navigate");
  await page.locator("#reviewMessage").fill("Helpful service and professional communication.");
  await page.locator("#feedbackForm button[type=submit]").click();
  await page.waitForTimeout(500);
