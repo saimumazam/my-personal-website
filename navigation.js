@@ -4,6 +4,8 @@
     const menu = document.getElementById("siteMenu");
     const toggle = document.querySelector(".menu-toggle");
     if (!menu || !toggle) return;
+    if (toggle.dataset.navigationReady === "true") return;
+    toggle.dataset.navigationReady = "true";
 
     const currentPage = window.location.pathname.split("/").pop() || "index.html";
     // Mark the current destination consistently across desktop, mobile and section menus.
@@ -49,9 +51,9 @@
       }
     });
 
-    // Keep menu accessibility state in sync when opened by the inline toggle.
+    // One shared toggle handler on every page, without inline JavaScript.
     toggle.addEventListener("click", function () {
-      const open = menu.classList.contains("show");
+      const open = menu.classList.toggle("show");
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
     });
