@@ -1110,25 +1110,10 @@ document.getElementById("feedbackForm").addEventListener("submit", function(e) {
 </footer>
 
 <script>
-document.addEventListener("click", (event) => {
-  const menu = document.getElementById("siteMenu");
-  const toggle = document.querySelector(".menu-toggle");
-  if (!menu || !toggle) return;
-  if (!event.target.closest(".menu-wrap") || event.target.closest(".menu-panel a")) {
-    menu.classList.remove("show");
-    toggle.setAttribute("aria-expanded", "false");
-  }
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    document.getElementById("siteMenu")?.classList.remove("show");
-    document.querySelector(".menu-toggle")?.setAttribute("aria-expanded", "false");
-  }
-});
 document.getElementById("year").textContent =
   new Date().getFullYear();
 </script>
 
-<script src="navigation.js?v=2" defer></script>
+<script src="navigation.js?v=3" defer></script>
 </body>
 </html>
