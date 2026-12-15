@@ -209,6 +209,18 @@ footer {
         font-size: 15px;
     }
 } 
+
+/* Premium Navy and Gold Professional Profile */
+body {background:radial-gradient(ellipse at 90% 0%,#174a6d,#071a30 48%,#04101e);color:#f4f8ff;}
+.site-header {max-width:none;flex-direction:row;justify-content:space-between;background:#071b30;border-bottom:1px solid rgba(232,191,86,.45);}
+.container {max-width:1060px;padding:clamp(28px,5vw,70px) 20px;}
+.container h1 {font-size:clamp(36px,5vw,58px);color:#ffe3a0;letter-spacing:-.025em;}
+.card {background:linear-gradient(135deg,rgba(30,80,113,.67),rgba(6,24,46,.93));border:1px solid rgba(232,191,86,.45);border-radius:24px;padding:clamp(24px,4vw,36px);box-shadow:0 16px 40px rgba(0,0,0,.22);}
+.card h2 {color:#f6d47c;}
+.card p {color:#e1eaf5;max-width:72ch;}
+.nav-icon,.menu-toggle {min-height:44px;border-radius:999px;}
+.nav-icon:focus-visible,.menu-toggle:focus-visible,.menu-panel a:focus-visible {outline:3px solid #ffe39a;outline-offset:3px;}
+@media(max-width:600px){.site-header{flex-direction:row;gap:8px;padding:14px 12px}.nav-actions{gap:6px}.nav-icon,.menu-toggle{padding:9px 11px;font-size:13px}.card{margin:16px 0}}
 </style>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="brand.css">
@@ -230,7 +242,7 @@ footer {
     
     <div class="menu-wrap">
       <button class="menu-toggle"
-      onclick="document.getElementById('siteMenu').classList.toggle('show')">
+      type="button" aria-label="Toggle navigation menu" aria-controls="siteMenu" aria-expanded="false" onclick="const m=document.getElementById('siteMenu'); const open=m.classList.toggle('show'); this.setAttribute('aria-expanded', String(open));">
         ☰
       </button>
       <div class="menu-panel" id="siteMenu">
