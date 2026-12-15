@@ -39,6 +39,8 @@ try {
  assert.equal(await page.locator("#homeBookingForm").count(),1);
  assert.equal(await page.locator("#feedbackForm").count(),1);
  assert.equal(await page.locator("#collectionDate").getAttribute("min")!==null,true);
+ const outgoing=[];
+ await page.route("https://wa.me/**",async route=>{outgoing.push(route.request().url());await route.abort();});
  // Invalid forms must not navigate or open a WhatsApp draft.
  await page.locator("#homeBookingForm button[type=submit]").click();
  assert.equal(outgoing.length,0,"Empty booking must not navigate");
@@ -46,8 +48,6 @@ try {
  await page.locator("#patientPhone").fill("1234567890");
  await page.locator("#patientAddress").fill("Test address for automated verification only");
  await page.locator("#collectionDate").fill(await page.locator("#collectionDate").getAttribute("min"));
- const outgoing=[];
- await page.route("https://wa.me/**",async route=>{outgoing.push(route.request().url());await route.abort();});
  await page.locator("#homeBookingForm button[type=submit]").click();
  await page.waitForTimeout(500);
  assert.equal(outgoing.length,1,"Booking should open exactly one WhatsApp draft");
