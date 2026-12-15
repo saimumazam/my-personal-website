@@ -56,3 +56,16 @@ body>section .project,body>section .skill{background:linear-gradient(145deg,#123
 }
 @media(max-width:370px){.site-header .header-booking{font-size:10px!important;padding:8px!important}.site-header .signature-logo{font-size:22px!important}.glass-home .glass-content h1{font-size:34px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* v12.1: measured refinement — service reassurance and subtle interaction */
+.care-promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:22px 0 28px;border:1px solid rgba(232,194,121,.3);border-radius:20px;overflow:hidden;background:rgba(233,197,127,.23);box-shadow:0 14px 34px #0003}
+.care-promise-item{display:flex;align-items:center;gap:14px;min-width:0;padding:23px clamp(16px,2.5vw,30px);background:#0b2537}
+.care-promise-icon{flex:0 0 44px;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(237,202,132,.55);border-radius:13px;color:#f5d58d;font-size:23px;background:#f5d58d0d}
+.care-promise-item>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.care-promise-item strong{font-size:14px;line-height:1.4;color:#ffe2a3;font-weight:800}
+.care-promise-item div span{font-size:12px;line-height:1.55;color:#d1e0e9}
+.glass-home .glass-card,.luxury-service-grid>a{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important}
+@media(hover:hover){.glass-home .glass-card:hover,.luxury-service-grid>a:hover{transform:translateY(-4px)!important;border-color:#f2d28c!important;box-shadow:0 22px 44px #0007!important}}
+@media(max-width:860px){.care-promise{grid-template-columns:1fr;gap:1px}.care-promise-item{padding:17px 19px}.care-promise-icon{width:42px;height:42px;flex-basis:42px}}
+@media(prefers-reduced-motion:reduce){.glass-home .glass-card,.luxury-service-grid>a{transition:none!important}}
