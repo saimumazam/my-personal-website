@@ -418,3 +418,31 @@ body:has(.premium-home-v15) #contact .premium-social-links{margin-top:38px}
 .premium-reference-header .menu-panel{z-index:10000!important}
 @media(max-width:760px){body:has(.premium-home-v15) #contact .premium-contact-grid{grid-template-columns:1fr!important;max-width:530px!important}body:has(.premium-home-v15) #contact{padding-top:67px!important}}
 @media(max-width:440px){body:has(.premium-home-v15) #contact .premium-contact-card{grid-template-columns:50px minmax(0,1fr) 19px;gap:12px;min-height:110px!important;padding:17px 14px!important}body:has(.premium-home-v15) #contact .premium-contact-card .premium-contact-icon{width:49px;height:49px;font-size:24px!important}body:has(.premium-home-v15) #contact .premium-contact-card strong{font-size:17px!important}body:has(.premium-home-v15) #contact .premium-contact-card>span:not(.premium-contact-icon):not(.premium-contact-label):not(.premium-contact-arrow){font-size:12px!important}body:has(.premium-home-v15) #contact .premium-contact-arrow::after{font-size:22px}}
+
+
+/* v15.4 — unified ivory, navy and gold palette across the lower homepage */
+body:has(.premium-home-v15) .premium-core-services,
+body:has(.premium-home-v15) .premium-reference-quick{background:linear-gradient(155deg,#f6f9fc 0%,#edf3f8 55%,#e7f0f6 100%)!important;color:#0a2238!important}
+body:has(.premium-home-v15) .premium-core-services{padding-bottom:42px!important}
+body:has(.premium-home-v15) .premium-reference-quick{padding-top:42px!important;border-top:1px solid #d4b77a70}
+body:has(.premium-home-v15) .premium-core-card,
+body:has(.premium-home-v15) .premium-reference-quick-grid>a{background:#fff!important;border:1px solid #d6b06b!important;border-radius:18px!important;box-shadow:0 12px 28px #183c5624!important}
+body:has(.premium-home-v15) .premium-core-info{background:#fff!important}
+body:has(.premium-home-v15) .premium-core-info h3,
+body:has(.premium-home-v15) .premium-reference-quick-grid strong{color:#102c43!important}
+body:has(.premium-home-v15) .premium-core-info p,
+body:has(.premium-home-v15) .premium-reference-quick-grid small{color:#425567!important}
+body:has(.premium-home-v15) .premium-reference-section-title h2{color:#0a263f!important}
+body:has(.premium-home-v15) .premium-reference-section-title p{color:#4a5d6e!important}
+body:has(.premium-home-v15) .premium-reference-quick-icon{background:#fff1cf!important;color:#8b5c0c!important}
+body:has(.premium-home-v15) #contact{background:linear-gradient(155deg,#e7f0f6,#f6f9fc 60%,#eaf2f7)!important;border-top:1px solid #d7b77c!important;padding-top:64px!important}
+body:has(.premium-home-v15) #contact::before{display:none!important}
+body:has(.premium-home-v15) #contact .premium-section-heading h2{color:#0a263f!important}
+body:has(.premium-home-v15) #contact .premium-section-heading p{color:#45596a!important}
+body:has(.premium-home-v15) #contact .premium-section-heading .premium-eyebrow{color:#926b25!important}
+body:has(.premium-home-v15) #contact .premium-contact-card{background:#fff!important;border:1px solid #d6b06b!important;box-shadow:0 13px 28px #183c5624!important}
+body:has(.premium-home-v15) #contact .premium-contact-card strong{color:#102c43!important}
+body:has(.premium-home-v15) #contact .premium-contact-card>span:not(.premium-contact-icon):not(.premium-contact-label):not(.premium-contact-arrow){color:#43586a!important}
+body:has(.premium-home-v15) #contact .premium-contact-arrow{color:#9c6b18!important}
+body:has(.premium-home-v15) #contact .premium-social-links a{border-color:#b9914d!important}
+@media(max-width:600px){body:has(.premium-home-v15) .premium-core-services{padding-bottom:30px!important}body:has(.premium-home-v15) .premium-reference-quick{padding-top:32px!important}body:has(.premium-home-v15) #contact{padding-top:48px!important}}
