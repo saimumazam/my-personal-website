@@ -101,3 +101,33 @@ body>section .project,body>section .skill{background:linear-gradient(145deg,#123
 .luxury-service-grid .service-arrow span{font-size:21px;line-height:1}
 .luxury-service-grid>a:focus-visible{outline:3px solid #ffe2a0!important;outline-offset:5px!important}
 @media(max-width:760px){.luxury-service-grid{gap:15px!important}.luxury-service-grid>a{min-height:270px!important;padding:26px!important}.luxury-service-grid .service-card-top{margin-bottom:17px}.luxury-service-grid h3{font-size:23px!important}.luxury-service-grid p{font-size:14px!important}}
+
+
+/* v12.4 — elegant service journey and accessible FAQ accordion */
+.premium-section-heading{text-align:center;max-width:720px;margin:0 auto 36px}
+.premium-eyebrow{display:block;color:#eec87b;font-size:11px;letter-spacing:.22em;font-weight:800;margin-bottom:12px}
+.premium-section-heading h2{color:#ffe3a4!important;font-size:clamp(29px,4vw,44px)!important;letter-spacing:-.035em;line-height:1.2;margin:0 0 13px!important}
+.premium-section-heading p{color:#d3e1ea;font-size:15px;line-height:1.75}
+.premium-process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1200px;margin:auto}
+.premium-process-step{position:relative;padding:30px 27px 34px;border:1px solid #d7b46b65;border-radius:22px;background:linear-gradient(145deg,#15394f,#092235);box-shadow:0 15px 35px #0003;min-width:0}
+.premium-step-no{position:absolute;top:23px;right:25px;font-size:12px;letter-spacing:.18em;color:#f0cf8a;font-weight:800}
+.premium-step-icon{display:grid;place-items:center;width:56px;height:56px;margin-bottom:27px;border-radius:17px;border:1px solid #e6c17d8c;background:#e6c17d17;color:#ffe0a0;font-size:29px}
+.premium-process-step h3{color:#ffe0a0!important;font-size:22px;line-height:1.3;margin-bottom:12px}
+.premium-process-step p{color:#d5e3ec;font-size:14px;line-height:1.8}
+.premium-process-cta{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin:30px auto 0;color:#e5eef5;font-size:15px}
+.premium-process-cta a{display:inline-flex;align-items:center;gap:14px;padding:13px 20px;border-radius:12px;background:linear-gradient(120deg,#f5db9d,#d5a44c);color:#0b1e2d!important;text-decoration:none!important;font-weight:800}
+.premium-faq-list{max-width:900px;margin:auto;display:grid;gap:12px}
+.premium-faq-item{border:1px solid #d9b77060;border-radius:15px;background:linear-gradient(130deg,#12364b,#0a2537);overflow:hidden}
+.premium-faq-item summary{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:21px 24px;cursor:pointer;list-style:none;color:#fff0c8;font-weight:750;font-size:16px;line-height:1.5}
+.premium-faq-item summary::-webkit-details-marker{display:none}
+.premium-faq-item[open] summary{border-bottom:1px solid #e1bd7c30}
+.premium-faq-item .faq-plus{position:relative;flex:0 0 26px;width:26px;height:26px;border:1px solid #e7c17b88;border-radius:50%}
+.premium-faq-item .faq-plus::before,.premium-faq-item .faq-plus::after{content:"";position:absolute;top:50%;left:50%;width:10px;height:2px;background:#f5d58e;transform:translate(-50%,-50%)}
+.premium-faq-item .faq-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.premium-faq-item[open] .faq-plus::after{display:none}
+.premium-faq-answer{padding:17px 24px 23px}
+.premium-faq-answer p{font-size:15px;line-height:1.8;color:#d6e5ee}
+.premium-faq-contact{text-align:center;margin:25px 0 0;color:#d1e1ea;font-size:14px}
+.premium-faq-contact a{color:#f3d28c!important;text-decoration:underline;text-underline-offset:4px;font-weight:800}
+.premium-faq-item summary:focus-visible,.premium-process-cta a:focus-visible{outline:3px solid #ffe1a0;outline-offset:3px}
+@media(max-width:850px){.premium-process-grid{grid-template-columns:1fr;gap:15px;max-width:600px}.premium-process-step{padding:25px}.premium-step-icon{margin-bottom:18px}.premium-faq-item summary{padding:18px;font-size:15px}.premium-faq-answer{padding:15px 18px 20px}}
