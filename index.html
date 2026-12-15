@@ -953,7 +953,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
   const phone = document.getElementById("patientPhone").value.trim();
   const date = collectionDateInput.value;
   const address = document.getElementById("patientAddress").value.trim();
-  if (!name || !address || !/^\\d{10}$/.test(phone) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || date < collectionDateInput.min) {
+  if (!name || !address || !/^\d{10}$/.test(phone) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date < collectionDateInput.min) {
     alert("Please complete all details, use a valid 10-digit mobile number and choose today or a future date.");
     return;
   }
@@ -966,7 +966,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
     "Address: " + address,
     "",
     "Please confirm availability and booking details."
-  ].join("\\n");
+  ].join("\n");
   window.location.assign("https://wa.me/917797911282?text=" + encodeURIComponent(message));
 });
 </script>
@@ -1061,7 +1061,7 @@ document.getElementById("feedbackForm").addEventListener("submit", function(e) {
   const rating = document.getElementById("reviewRating").value;
   const feedback = document.getElementById("reviewMessage").value.trim();
   if (!name || !rating || !feedback) return;
-  const message = ["Patient Feedback", "", "Name: " + name, "Rating: " + rating, "Feedback: " + feedback].join("\\n");
+  const message = ["Patient Feedback", "", "Name: " + name, "Rating: " + rating, "Feedback: " + feedback].join("\n");
   window.location.assign("https://wa.me/917797911282?text=" + encodeURIComponent(message));
 });
 </script>
