@@ -22,13 +22,22 @@ try {
   await assert.equal(await page.locator(".premium-core-services").count(),1);
   await assert.equal(await page.locator(".premium-reference-quick").count(),1);
   await assert.equal(await page.locator("#contact").count(),1);
+  await page.locator(".premium-reference-hero").waitFor({state:"visible"});
+  const layout=await page.evaluate(()=>{
+    const nav=document.querySelector(".premium-reference-nav"),hero=document.querySelector(".premium-reference-hero");
+    const n=nav.getBoundingClientRect(),h=hero.getBoundingClientRect(),style=getComputedStyle(hero);
+    return {navVisible:getComputedStyle(nav).display!=="none"&&n.height>2,navHeight:n.height,heroHeight:h.height,heroDisplay:style.display,heroImage:style.backgroundImage,heroTop:h.top,scrollY:scrollY};
+  });
+  assert.ok(layout.heroHeight>=350,"Homepage hero must be substantial at "+width+"px: "+JSON.stringify(layout));
+  assert.ok(layout.heroImage.includes("laboratory-hero.svg"),"Hero must have laboratory artwork fallback at "+width+"px");
+  if(width<=900)assert.equal(layout.navVisible,false,"Desktop nav must be hidden on "+width+"px: "+JSON.stringify(layout));
+  else assert.equal(layout.navVisible,true,"Desktop nav should be visible at "+width+"px");
   await page.screenshot({path:`test-artifacts/homepage-${width}.png`,fullPage:true});
   await page.locator(".menu-toggle").click();
   assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"true");
   await page.keyboard.press("Escape");
   assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"false");
   if(width<600){
-    await page.evaluate(()=>{window.__searchEvents=[];for(const type of ["pointerdown","click","focusin"]){document.addEventListener(type,e=>{window.__searchEvents.push({type,target:e.target?.outerHTML?.slice(0,90),open:document.getElementById("premiumSiteSearch").className})},true)}});
     await page.locator("#premiumSiteSearch button").click();
     assert.equal(await page.locator("#premiumSiteSearch").evaluate(el=>el.classList.contains("search-open")),true);
   }
