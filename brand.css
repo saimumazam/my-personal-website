@@ -297,13 +297,21 @@ body>section .contact-btn,body>section .btn{background:linear-gradient(120deg,#f
 @media(max-width:800px){.site-page-nav{justify-content:flex-start!important;min-height:58px!important;gap:4px!important;padding:7px 12px!important}.site-page-nav a{font-size:13px!important;min-height:42px!important;padding:9px 11px 12px!important}}
 
 /* v22: one unified navigation row on inner pages, matching the homepage. */
-body:not(:has(.premium-reference-header)) .site-header .desktop-navigation{display:none!important}
-body:not(:has(.premium-reference-header)) .site-page-nav{box-sizing:border-box!important;max-width:100%!important;scrollbar-color:#bc975c transparent}
-body:not(:has(.premium-reference-header)) .site-page-nav a{text-decoration:none!important;white-space:nowrap!important}
-body:not(:has(.premium-reference-header)) .site-page-nav a[aria-current="page"]::after{height:3px}
-body:not(:has(.premium-reference-header)) .site-page-nav a:active{color:#ffdc98!important}
-body:not(:has(.premium-reference-header)) .site-header{z-index:30}
-body:not(:has(.premium-reference-header)) main{min-width:0}
-body:not(:has(.premium-reference-header)) img{max-width:100%;height:auto}
-@media(max-width:800px){body:not(:has(.premium-reference-header)) .site-page-nav{scroll-snap-type:x proximity}body:not(:has(.premium-reference-header)) .site-page-nav a{scroll-snap-align:start}}
+body:not(.home-page) .site-header .desktop-navigation{display:none!important}
+body:not(.home-page) .site-page-nav{box-sizing:border-box!important;max-width:100%!important;scrollbar-color:#bc975c transparent}
+body:not(.home-page) .site-page-nav a{text-decoration:none!important;white-space:nowrap!important}
+body:not(.home-page) .site-page-nav a[aria-current="page"]::after{height:3px}
+body:not(.home-page) .site-page-nav a:active{color:#ffdc98!important}
+body:not(.home-page) .site-header{z-index:30}
+body:not(.home-page) main{min-width:0}
+body:not(.home-page) img{max-width:100%;height:auto}
+@media(max-width:800px){body:not(.home-page) .site-page-nav{scroll-snap-type:x proximity}body:not(.home-page) .site-page-nav a{scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){.site-page-nav a,.site-page-nav a::after{transition:none!important}}
+
+/* v23: polished shared page navigation, readable on narrow phones. */
+.site-page-nav{isolation:isolate;scroll-padding-inline:14px}
+.site-page-nav a{flex-shrink:0!important;line-height:1.3!important}
+.site-page-nav a span[aria-hidden]{font-size:1.1em;color:#edc477}
+.site-page-nav a[aria-current="page"]{font-weight:800!important}
+.site-page-nav:focus-within{scroll-behavior:smooth}
+@media(max-width:560px){.site-page-nav{gap:0!important;padding-inline:7px!important}.site-page-nav a{padding-inline:10px!important}}
