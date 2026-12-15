@@ -21,11 +21,11 @@
   function isCompact(){return window.matchMedia("(max-width: 680px)").matches;}
   button?.addEventListener("click",function(event){
     if(isCompact()&&!form.classList.contains("search-open")){
-      event.preventDefault();form.classList.add("search-open");input.focus();
+      event.preventDefault();openSearch();
     }
   });
   input.addEventListener("keydown",function(event){
-    if(event.key==="Escape"&&isCompact()){
+    if(event.key==="Escape"){
       form.classList.remove("search-open");suggestions.hidden=true;input.setAttribute("aria-expanded","false");input.blur();button?.focus();
     }
   });
