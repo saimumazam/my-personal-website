@@ -398,3 +398,23 @@ body:has(.premium-home-v15) #contact .premium-contact-card{border:2px solid #f2c
 @media(max-width:780px){.premium-core-grid{grid-template-columns:1fr;max-width:520px;gap:16px}.premium-core-photo{height:200px}.premium-core-info{min-height:95px}.premium-core-services{padding-top:36px!important}}
 @media(max-width:440px){.premium-core-photo{height:155px}.premium-core-info{padding:16px 53px 17px 17px}.premium-core-info h3{font-size:19px}.premium-core-info p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.premium-core-card{transition:none}.premium-core-card:hover{transform:none}}
+
+
+/* v15.2 — final reference-inspired contact area and mobile polish */
+body:has(.premium-home-v15) #contact{position:relative;isolation:isolate;overflow:hidden;padding:72px clamp(18px,5vw,72px) 77px!important;background:radial-gradient(ellipse at 85% 70%,#14446b 0%,transparent 48%),linear-gradient(145deg,#03172b,#082b4a 60%,#041a30)!important;border-top:0!important}
+body:has(.premium-home-v15) #contact::before{content:"";position:absolute;z-index:-1;left:-5%;right:-5%;top:-45px;height:80px;border-radius:0 0 50% 50%;background:#f1f6fb;border-bottom:5px solid #e9b84f;transform:rotate(-1deg)}
+body:has(.premium-home-v15) #contact .premium-section-heading h2{font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(38px,4.5vw,56px)!important;color:#fff5dc!important;line-height:1.15}
+body:has(.premium-home-v15) #contact .premium-section-heading p{color:#e5eff7!important;max-width:680px;margin-left:auto;margin-right:auto}
+body:has(.premium-home-v15) #contact .premium-contact-grid{max-width:1180px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important;margin:35px auto 0!important}
+body:has(.premium-home-v15) #contact .premium-contact-card{display:grid!important;grid-template-columns:64px minmax(0,1fr) 28px;grid-template-rows:auto auto;align-items:center;column-gap:18px;min-height:132px!important;padding:23px 27px!important;background:#061c33c9!important;border:2px solid #f0c15e!important;border-radius:21px!important;text-decoration:none!important;box-shadow:0 13px 28px #0004}
+body:has(.premium-home-v15) #contact .premium-contact-card .premium-contact-icon{grid-column:1;grid-row:1/span 2;display:grid;place-items:center;width:62px;height:62px;margin:0!important;border-radius:50%!important;background:linear-gradient(135deg,#fff1bf,#f4b83b)!important;color:#092035!important;font-size:30px!important}
+body:has(.premium-home-v15) #contact .premium-contact-card strong{grid-column:2;grid-row:1;font-size:clamp(18px,2.1vw,24px)!important;color:#fff!important;line-height:1.25}
+body:has(.premium-home-v15) #contact .premium-contact-card>span:not(.premium-contact-icon):not(.premium-contact-label):not(.premium-contact-arrow){grid-column:2;grid-row:2;color:#d6e5f0!important;font-size:14px!important;line-height:1.5}
+body:has(.premium-home-v15) #contact .premium-contact-label{display:none!important}
+body:has(.premium-home-v15) #contact .premium-contact-arrow{grid-column:3;grid-row:1/span 2;font-size:0!important;color:#ffd173!important;justify-self:end}
+body:has(.premium-home-v15) #contact .premium-contact-arrow::after{content:"→";font-size:28px}
+body:has(.premium-home-v15) #contact .premium-contact-card:focus-visible{outline:3px solid #ffe3a0;outline-offset:4px}
+body:has(.premium-home-v15) #contact .premium-social-links{margin-top:38px}
+.premium-reference-header .menu-panel{z-index:10000!important}
+@media(max-width:760px){body:has(.premium-home-v15) #contact .premium-contact-grid{grid-template-columns:1fr!important;max-width:530px!important}body:has(.premium-home-v15) #contact{padding-top:67px!important}}
+@media(max-width:440px){body:has(.premium-home-v15) #contact .premium-contact-card{grid-template-columns:50px minmax(0,1fr) 19px;gap:12px;min-height:110px!important;padding:17px 14px!important}body:has(.premium-home-v15) #contact .premium-contact-card .premium-contact-icon{width:49px;height:49px;font-size:24px!important}body:has(.premium-home-v15) #contact .premium-contact-card strong{font-size:17px!important}body:has(.premium-home-v15) #contact .premium-contact-card>span:not(.premium-contact-icon):not(.premium-contact-label):not(.premium-contact-arrow){font-size:12px!important}body:has(.premium-home-v15) #contact .premium-contact-arrow::after{font-size:22px}}
