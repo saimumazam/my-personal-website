@@ -22,3 +22,11 @@ jobs:
           node --check navigation.js
           node --check homepage-search.js
           node --check pathology-tests.js
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Start local website and run browser smoke tests
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/site-server.log 2>&1 &
+          node scripts/browser-smoke.mjs
