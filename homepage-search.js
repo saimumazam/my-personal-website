@@ -2,6 +2,7 @@
 (function(){
   const form=document.getElementById("premiumSiteSearch");
   const input=document.getElementById("premiumSearchInput");
+  const button=form?.querySelector("button[type=submit]");
   if(!form||!input)return;
   const destinations=[
     {terms:["home collection","sample collection","booking","book","appointment","blood collection"],url:"service-hub.html#booking"},
@@ -16,6 +17,20 @@
     {terms:["service areas","areas","location"],url:"service-areas.html"},
     {terms:["resources","projects"],url:"projects.html"}
   ];
+  function isCompact(){return window.matchMedia("(max-width: 680px)").matches;}
+  button?.addEventListener("click",function(event){
+    if(isCompact()&&!form.classList.contains("search-open")){
+      event.preventDefault();form.classList.add("search-open");input.focus();
+    }
+  });
+  input.addEventListener("keydown",function(event){
+    if(event.key==="Escape"&&isCompact()){
+      form.classList.remove("search-open");input.blur();button?.focus();
+    }
+  });
+  document.addEventListener("pointerdown",function(event){
+    if(isCompact()&&!form.contains(event.target))form.classList.remove("search-open");
+  });
   const status=document.createElement("span");
   status.className="premium-sr-only";status.setAttribute("role","status");form.appendChild(status);
   form.addEventListener("submit",function(event){
