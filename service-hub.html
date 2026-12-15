@@ -827,6 +827,24 @@ html { scroll-padding-top: 100px; }
 .premium-hub-skip{position:absolute;top:-80px;left:12px;z-index:99999;padding:12px 16px;background:#f5d57d;color:#062943;border-radius:8px;font-weight:700;text-decoration:none}
 .premium-hub-skip:focus{top:12px;outline:3px solid #fff;outline-offset:2px}
 .premium-hub-main:focus{outline:none}
+
+/* v18.5: small-screen form usability and long-text overflow protection */
+#homeBookingForm, #feedbackForm {min-width:0;max-width:100%}
+#homeBookingForm input, #homeBookingForm textarea,
+#feedbackForm input, #feedbackForm textarea, #feedbackForm select {
+  display:block;max-width:100%;min-width:0;font-size:16px;
+}
+#homeBookingForm textarea, #feedbackForm textarea {resize:vertical}
+#homeBookingForm .contact-btn, #feedbackForm .contact-btn,
+#homeBookingForm .form-clear-btn, #feedbackForm .form-clear-btn {min-height:44px}
+.premium-hub-main, .premium-hub-main section, .premium-hub-main .project {
+  min-width:0;overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  #homeBookingForm, #feedbackForm {width:100%}
+  #homeBookingForm input, #homeBookingForm textarea,
+  #feedbackForm input, #feedbackForm textarea, #feedbackForm select {width:100%!important}
+}
 </style>
 </head>
 
