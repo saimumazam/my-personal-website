@@ -446,3 +446,29 @@ body:has(.premium-home-v15) #contact .premium-contact-card>span:not(.premium-con
 body:has(.premium-home-v15) #contact .premium-contact-arrow{color:#9c6b18!important}
 body:has(.premium-home-v15) #contact .premium-social-links a{border-color:#b9914d!important}
 @media(max-width:600px){body:has(.premium-home-v15) .premium-core-services{padding-bottom:30px!important}body:has(.premium-home-v15) .premium-reference-quick{padding-top:32px!important}body:has(.premium-home-v15) #contact{padding-top:48px!important}}
+
+
+/* v15.5 — apply approved navy-and-gold contact finale with light blue continuity */
+body:has(.premium-home-v15) .premium-core-services,
+body:has(.premium-home-v15) .premium-reference-quick{background:linear-gradient(145deg,#d9ecf9 0%,#eff7fd 45%,#d4e9f8 100%)!important}
+body:has(.premium-home-v15) .premium-core-services{padding-bottom:36px!important}
+body:has(.premium-home-v15) .premium-reference-quick{border-top:0!important;padding-top:38px!important;padding-bottom:90px!important}
+body:has(.premium-home-v15) .premium-core-card,
+body:has(.premium-home-v15) .premium-reference-quick-grid>a{border-color:#dca83b!important;box-shadow:0 12px 24px #113a5628!important}
+body:has(.premium-home-v15) #contact{position:relative;background:radial-gradient(ellipse at 80% 120%,#14537d 0%,transparent 48%),linear-gradient(125deg,#00213f 0%,#00335c 52%,#062541 100%)!important;border:0!important;padding-top:54px!important;padding-bottom:76px!important;overflow:visible!important}
+body:has(.premium-home-v15) #contact::before{display:block!important;content:"";position:absolute;z-index:0;top:-47px;left:0;width:100%;height:70px;border-bottom:5px solid #f0c456;border-radius:0 0 48% 52% / 0 0 85% 90%;background:linear-gradient(145deg,#d9ecf9,#d4e9f8)!important;transform:rotate(-.8deg)}
+body:has(.premium-home-v15) #contact .premium-section-heading,
+body:has(.premium-home-v15) #contact .premium-contact-grid,
+body:has(.premium-home-v15) #contact .premium-social-links{position:relative;z-index:1}
+body:has(.premium-home-v15) #contact .premium-section-heading h2{color:#fff!important}
+body:has(.premium-home-v15) #contact .premium-section-heading p{color:#e0eefa!important}
+body:has(.premium-home-v15) #contact .premium-section-heading .premium-eyebrow{color:#ffd77a!important}
+body:has(.premium-home-v15) #contact .premium-contact-card{background:#06243f!important;border:2px solid #f1c65e!important;box-shadow:0 12px 30px #0014298c!important}
+body:has(.premium-home-v15) #contact .premium-contact-card strong{color:#fff!important}
+body:has(.premium-home-v15) #contact .premium-contact-card>span:not(.premium-contact-icon):not(.premium-contact-label):not(.premium-contact-arrow){color:#dceaf5!important}
+body:has(.premium-home-v15) #contact .premium-contact-arrow{color:#ffd267!important}
+body:has(.premium-home-v15) #contact .premium-social-links,
+body:has(.premium-home-v15) #contact .premium-social-links span,
+body:has(.premium-home-v15) #contact .premium-social-links a{color:#e5eef9!important}
+body:has(.premium-home-v15) #contact .premium-social-links a{border-color:#d4a64c!important}
+@media(max-width:600px){body:has(.premium-home-v15) .premium-reference-quick{padding-bottom:78px!important}body:has(.premium-home-v15) #contact{padding-top:48px!important}body:has(.premium-home-v15) #contact::before{top:-38px;height:58px}}
