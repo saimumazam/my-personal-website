@@ -975,7 +975,8 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
         Send Feedback on WhatsApp
       </button>
 
-      <p class="form-privacy-note">This opens WhatsApp with your feedback ready to send. Please do not include medical reports or other sensitive health details.</p>
+      <p class="form-privacy-note">Your feedback is not submitted automatically. WhatsApp opens with a draft for you to review and send. Please avoid sharing medical reports or sensitive health information.</p>
+      <p id="feedbackFormStatus" role="status" aria-live="polite" style="margin-top:12px;color:#f5d57d;font-weight:600;"></p>
     </form>
   </div></div>
 </section>
@@ -983,12 +984,15 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
 <script>
 document.getElementById("feedbackForm").addEventListener("submit", function(e) {
   e.preventDefault();
+  const feedbackStatus = document.getElementById("feedbackFormStatus");
+  feedbackStatus.textContent = "";
   if (!this.reportValidity()) return;
   const name = document.getElementById("reviewName").value.trim();
   const rating = document.getElementById("reviewRating").value;
   const feedback = document.getElementById("reviewMessage").value.trim();
-  if (!name || !rating || feedback.length < 10) { alert("Please enter your name, rating, and at least 10 characters of feedback."); return; }
+  if (!name || !rating || feedback.length < 10) { feedbackStatus.textContent = "Please enter your name, choose a rating and write at least 10 characters of feedback."; return; }
   const message = ["Patient Feedback", "", "Name: " + name, "Rating: " + rating, "Feedback: " + feedback].join("\n");
+  feedbackStatus.textContent = "Opening WhatsApp. Please review the message and tap Send to share your feedback.";
   window.location.assign("https://wa.me/917797911282?text=" + encodeURIComponent(message));
 });
 </script>
