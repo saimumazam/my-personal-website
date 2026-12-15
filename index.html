@@ -808,9 +808,10 @@ body > section { display:block !important; max-width:1180px; margin:0 auto; }
 .hero-booking-link { margin-left: 12px; }
 @media(max-width:700px) { .hero-booking-link { margin-left:0; margin-top:12px; } }
 html { scroll-padding-top: 100px; }
+.form-privacy-note{font-size:12px;line-height:1.6;color:#d6e2ec;margin:12px 0 0;}
 </style>
 <link rel="stylesheet" href="theme.css?v=20261215-luxury2">
-<link rel="stylesheet" href="brand.css?v=20261215-luxury3">
+<link rel="stylesheet" href="brand.css?v=20261215-luxury6">
 </head>
 
 <body>
@@ -903,13 +904,13 @@ html { scroll-padding-top: 100px; }
     <form id="homeBookingForm">
 
       <label for="patientName">Patient Name</label>
-      <input type="text" id="patientName" required
+      <input type="text" id="patientName" autocomplete="name" required
         placeholder="Enter your full name"
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
       <label for="patientPhone">Mobile Number</label>
       <input type="tel" id="patientPhone" required
-        pattern="[0-9]{10}" maxlength="10"
+        pattern="[0-9]{10}" maxlength="10" inputmode="numeric" autocomplete="tel"
         placeholder="10-digit mobile number"
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
@@ -918,7 +919,7 @@ html { scroll-padding-top: 100px; }
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
       <label for="patientAddress">Full Address / Location</label>
-      <textarea id="patientAddress" required
+      <textarea id="patientAddress" autocomplete="street-address" required
         placeholder="Enter your complete address"
         style="width:100%;padding:13px;margin:8px 0 20px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;min-height:90px;"></textarea>
 
@@ -927,6 +928,7 @@ html { scroll-padding-top: 100px; }
         Send Booking on WhatsApp
       </button>
 
+      <p class="form-privacy-note">Submitting opens WhatsApp with your booking details. Your request is not confirmed until you receive a reply.</p>
     </form>
   </div>
 </section>
@@ -952,7 +954,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
     "Preferred Date: " + encodeURIComponent(date) + "%0A" +
     "Address: " + encodeURIComponent(address);
 
-  window.open("https://wa.me/917797911282?text=" + message, "_blank");
+  window.location.href = "https://wa.me/917797911282?text=" + message;
 });
 </script>
   
@@ -1007,12 +1009,12 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
 
     <form id="feedbackForm">
 
-      <label>Patient Name</label>
+      <label for="reviewName">Patient Name</label>
       <input type="text" id="reviewName"
         required placeholder="Enter your name"
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
-      <label>Your Rating</label>
+      <label for="reviewRating">Your Rating</label>
       <select id="reviewRating" required
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
         <option value="">Select your rating</option>
@@ -1023,7 +1025,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
         <option value="1 Star">⭐ Poor</option>
       </select>
 
-      <label>Your Feedback</label>
+      <label for="reviewMessage">Your Feedback</label>
       <textarea id="reviewMessage" required
         placeholder="Share your experience..."
         style="width:100%;padding:13px;margin:8px 0 20px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;min-height:110px;"></textarea>
@@ -1033,6 +1035,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
         Send Feedback on WhatsApp
       </button>
 
+      <p class="form-privacy-note">Submitting opens WhatsApp. Please avoid including sensitive medical details in feedback.</p>
     </form>
   </div>
 </section>
@@ -1052,10 +1055,7 @@ document.getElementById("feedbackForm")
     "Rating: " + encodeURIComponent(rating) + "%0A" +
     "Feedback: " + encodeURIComponent(feedback);
 
-  window.open(
-    "https://wa.me/917797911282?text=" + message,
-    "_blank"
-  );
+  window.location.href = "https://wa.me/917797911282?text=" + message;
 });
 </script>
   
