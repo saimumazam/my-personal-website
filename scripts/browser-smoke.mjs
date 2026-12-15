@@ -27,7 +27,7 @@ try {
   assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"true");
   await page.keyboard.press("Escape");
   assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"false");
-  if(width===390){
+  if(width<600){
     await page.evaluate(()=>{window.__searchEvents=[];for(const type of ["pointerdown","click","focusin"]){document.addEventListener(type,e=>{window.__searchEvents.push({type,target:e.target?.outerHTML?.slice(0,90),open:document.getElementById("premiumSiteSearch").className})},true)}});
     await page.locator("#premiumSiteSearch button").click();
     assert.equal(await page.locator("#premiumSiteSearch").evaluate(el=>el.classList.contains("search-open")),true);
