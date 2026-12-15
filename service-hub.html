@@ -966,7 +966,20 @@ updateCharacterCount("patientAddress","addressCounter",400);
 document.getElementById("homeBookingForm").addEventListener("reset", function(){
   document.getElementById("bookingFormStatus").textContent = "Booking form cleared. No request has been sent.";
   collectionDateInput.setCustomValidity("");
+  bookingNameInput.setCustomValidity("");
+  bookingAddressInput.setCustomValidity("");
   window.setTimeout(updateCollectionMinDate, 0);
+});
+// Reject whitespace-only names and addresses with a field-level error.
+const bookingNameInput = document.getElementById("patientName");
+const bookingAddressInput = document.getElementById("patientAddress");
+function validateBookingText(field, label) {
+  field.setCustomValidity(field.value && !field.value.trim() ? "Please enter a valid " + label + "." : "");
+}
+[bookingNameInput, bookingAddressInput].forEach(function(field) {
+  field.addEventListener("input", function() {
+    validateBookingText(field, field === bookingNameInput ? "patient name" : "address");
+  });
 });
 document.getElementById("homeBookingForm").addEventListener("submit", function(e) {
   e.preventDefault();
@@ -976,6 +989,8 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
   } else {
     collectionDateInput.setCustomValidity("");
   }
+  validateBookingText(bookingNameInput, "patient name");
+  validateBookingText(bookingAddressInput, "address");
   const form = this;
   const bookingStatus = document.getElementById("bookingFormStatus");
   bookingStatus.textContent = "";
