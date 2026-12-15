@@ -177,3 +177,41 @@ body { background:var(--lux-navy); }
  .glass-button { width:100%;max-width:330px; }
  .glass-card { padding:25px; }
 }
+
+
+/* Signature luxury refresh — mobile-first, navy and gold */
+:root{--lux-navy:#06172b;--lux-deep:#04101f;--lux-gold:#eac66b;--lux-ivory:#f6f2e9}
+body{background:linear-gradient(160deg,#04101f,#0b2c48 52%,#04101f)!important;color:#f6f2e9}
+.site-header{position:sticky!important;top:0;z-index:9999;min-height:74px;background:rgba(4,17,34,.97)!important;border-bottom:1px solid rgba(234,198,107,.55)!important;backdrop-filter:blur(18px);box-shadow:0 8px 30px #0007}
+.site-header .nav-actions{display:flex;align-items:center;flex-wrap:nowrap;gap:8px}
+.site-header .nav-icon,.site-header .menu-toggle{background:#102c47!important;color:#f6f2e9!important;border:1px solid #a98a4c!important}
+.site-header .menu-panel{background:#081b30!important;border:1px solid #c7a458!important;max-height:75vh;overflow-y:auto}
+.glass-home{background:linear-gradient(160deg,#06172b,#0b304d 55%,#071c30)!important;padding-top:clamp(20px,4vw,55px)!important}
+.glass-home .glass-hero{position:relative;min-height:clamp(470px,56vw,680px)!important;border:1px solid rgba(237,201,113,.65)!important;border-radius:28px!important;background:linear-gradient(90deg,rgba(3,15,29,.96) 0%,rgba(5,25,44,.92) 52%,rgba(6,33,53,.45) 100%),url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1600&q=85') center/cover!important;box-shadow:0 28px 70px #0009!important}
+.glass-home .glass-hero::before{background:linear-gradient(90deg,rgba(2,13,27,.52),transparent 70%)!important}
+.glass-home .glass-content{max-width:720px!important}
+.glass-home .glass-content>span{color:#f1cf7c!important;letter-spacing:.15em!important;font-size:clamp(10px,1.1vw,13px)!important}
+.glass-home .glass-content h1{font-size:clamp(39px,5.4vw,76px)!important;line-height:1.07!important;letter-spacing:-.035em!important;color:#fff9ed!important}
+.glass-home .glass-content p{font-size:clamp(16px,1.6vw,20px)!important;color:#f0f2f4!important;max-width:560px!important}
+.glass-home .glass-button{background:linear-gradient(120deg,#ffecb1,#dbac45)!important;color:#081b30!important;border:1px solid #ffe8a1!important;box-shadow:0 8px 22px #0007!important}
+.glass-home .glass-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.glass-home .glass-card{background:linear-gradient(135deg,#123954,#071d32)!important;border:1px solid rgba(232,191,86,.6)!important;border-radius:22px!important}
+body>section{background:transparent}
+body>section h2{color:#f2d17f!important}
+body>section .project,body>section .skill{background:linear-gradient(135deg,#133a56,#081b30)!important;border:1px solid rgba(232,191,86,.42)!important;box-shadow:0 12px 28px #0004}
+body>section .contact-btn,body>section .btn{background:linear-gradient(120deg,#ffebae,#dfb548)!important;color:#081b30!important}
+@media(max-width:700px){
+ .site-header{padding:12px 14px!important;gap:8px}
+ .site-header .signature-logo{font-size:27px!important}
+ .site-header .nav-actions{gap:5px}
+ .site-header .nav-icon,.site-header .menu-toggle{font-size:12px!important;padding:8px!important;min-height:42px}
+ .glass-home{padding:14px 12px 32px!important}
+ .glass-home .glass-hero{min-height:540px!important;padding:28px 22px!important;align-items:flex-end!important;background:linear-gradient(0deg,rgba(3,14,28,.98),rgba(5,23,41,.8) 65%,rgba(6,31,50,.15)),url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=850&q=85') center/cover!important}
+ .glass-home .glass-content h1{font-size:clamp(36px,9vw,51px)!important}
+ .glass-home .glass-content p{font-size:15px!important}
+ .glass-home .glass-button{width:100%!important;max-width:none!important;margin-top:12px!important}
+ .glass-home .hero-booking-link{margin-left:0!important}
+ .glass-home .glass-grid{grid-template-columns:1fr!important;gap:14px}
+ .glass-home .glass-card{padding:25px!important;min-height:0!important}
+ body>section{padding:40px 16px!important}
+}
