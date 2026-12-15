@@ -898,17 +898,17 @@ html { scroll-padding-top: 100px; }
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
       <label for="patientPhone">Mobile Number</label>
-      <input type="tel" id="patientPhone" required
+      <input type="tel" id="patientPhone" aria-describedby="bookingPrivacyNote bookingFormStatus" required
         pattern="[0-9]{10}" maxlength="10" inputmode="numeric" autocomplete="tel"
         placeholder="10-digit mobile number"
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
       <label for="collectionDate">Preferred Collection Date</label>
-      <input type="date" id="collectionDate" required
+      <input type="date" id="collectionDate" aria-describedby="bookingFormStatus" required
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
       <label for="patientAddress">Full Address / Location</label>
-      <textarea id="patientAddress" autocomplete="street-address" maxlength="400" required
+      <textarea id="patientAddress" aria-describedby="addressCounter bookingPrivacyNote" autocomplete="street-address" maxlength="400" required
         placeholder="Enter your complete address"
         style="width:100%;padding:13px;margin:8px 0 20px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;min-height:90px;"></textarea>
 
@@ -1037,7 +1037,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
       </select>
 
       <label for="reviewMessage">Your Feedback</label>
-      <textarea id="reviewMessage" required maxlength="1200" minlength="10"
+      <textarea id="reviewMessage" aria-describedby="feedbackCounter feedbackFormStatus" required maxlength="1200" minlength="10"
         placeholder="Share your experience..."
         style="width:100%;padding:13px;margin:8px 0 20px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;min-height:110px;"></textarea>
 
