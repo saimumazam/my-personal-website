@@ -19,11 +19,17 @@
   ];
   function isCompact(){return window.matchMedia("(max-width: 680px)").matches;}
   function openSearch(){form.classList.add("search-open");input.focus();renderSuggestions();}
-  button?.addEventListener("click",function(event){
-    if(isCompact()&&!form.classList.contains("search-open")){
+  // Capture before focus-within can move the compact search control.
+  form.addEventListener("pointerdown",function(event){
+    if(event.target.closest("button[type=submit]") && isCompact() && !form.classList.contains("search-open")){
       event.preventDefault();openSearch();
     }
-  });
+  },true);
+  form.addEventListener("click",function(event){
+    if(event.target.closest("button[type=submit]") && isCompact() && !form.classList.contains("search-open")){
+      event.preventDefault();openSearch();
+    }
+  },true);
   document.addEventListener("keydown",function(event){
     if(event.key==="/" && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target.closest("input,textarea,select,[contenteditable]")){
       event.preventDefault();openSearch();
