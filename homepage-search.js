@@ -11,7 +11,6 @@
     {terms:["healthcare","health","patient","care"],url:"healthcare.html"},
     {terms:["feedback","reviews"],url:"service-hub.html#reviews"},
     {terms:["faq","questions","frequently asked"],url:"service-hub.html#faq"},
-    {terms:["how it works","process","workflow","steps"],url:"service-hub.html#workflow"},
     {terms:["contact","whatsapp","email"],url:"index.html#contact"},
     {terms:["services","support"],url:"service-hub.html"},
     {terms:["about","profile"],url:"about.html"},
@@ -19,18 +18,24 @@
     {terms:["resources","projects"],url:"projects.html"}
   ];
   function isCompact(){return window.matchMedia("(max-width: 680px)").matches;}
+  function openSearch(){form.classList.add("search-open");input.focus();renderSuggestions();}
   button?.addEventListener("click",function(event){
     if(isCompact()&&!form.classList.contains("search-open")){
       event.preventDefault();openSearch();
     }
   });
+  document.addEventListener("keydown",function(event){
+    if(event.key==="/" && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target.closest("input,textarea,select,[contenteditable]")){
+      event.preventDefault();openSearch();
+    }
+  });
   input.addEventListener("keydown",function(event){
     if(event.key==="Escape"){
-      form.classList.remove("search-open");suggestions.hidden=true;input.setAttribute("aria-expanded","false");input.blur();button?.focus();
+      form.classList.remove("search-open");suggestions.hidden=true;empty.hidden=true;input.setAttribute("aria-expanded","false");input.blur();button?.focus();
     }
   });
   document.addEventListener("pointerdown",function(event){
-    if(isCompact()&&!form.contains(event.target))form.classList.remove("search-open");
+    if(isCompact()&&!form.contains(event.target)){form.classList.remove("search-open");suggestions.hidden=true;empty.hidden=true;input.setAttribute("aria-expanded","false");}
   });
   const suggestions=document.createElement("div");
   suggestions.className="premium-search-suggestions";
@@ -48,7 +53,6 @@
     ["Services & Support","service-hub.html"],
     ["Contact Us","index.html#contact"],
     ["Frequently Asked Questions","service-hub.html#faq"],
-    ["How It Works","service-hub.html#workflow"],
     ["Patient Feedback","service-hub.html#reviews"],
     ["Service Areas","service-areas.html"],
     ["About","about.html"],
@@ -89,7 +93,7 @@
     }
   });
   document.addEventListener("pointerdown",event=>{
-    if(!form.contains(event.target)){suggestions.hidden=true;input.setAttribute("aria-expanded","false");}
+    if(!form.contains(event.target)){suggestions.hidden=true;empty.hidden=true;input.setAttribute("aria-expanded","false");}
   });
   const empty=document.createElement("p");
   empty.className="premium-search-empty";
@@ -101,7 +105,7 @@
   form.addEventListener("submit",function(event){
     event.preventDefault();
     const query=input.value.trim().toLowerCase().replace(/\s+/g," ");
-    if(!query)return;
+    if(!query){input.focus();return;}
     const exact=destinations.find(item=>item.terms.some(term=>query===term));
     const match=exact||destinations.find(item=>item.terms.some(term=>query.includes(term)||term.includes(query)));
     if(match){window.location.assign(match.url);}
