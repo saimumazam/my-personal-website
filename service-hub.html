@@ -828,30 +828,6 @@ html { scroll-padding-top: 100px; }
 .premium-hub-skip:focus{top:12px;outline:3px solid #fff;outline-offset:2px}
 .premium-hub-main:focus{outline:none}
 
-/* v19.6: keep hub headings, service cards and booking in normal document flow. */
-.premium-hub-main{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}
-.premium-hub-main>.premium-section-heading,
-.premium-hub-main .luxury-services,
-.premium-hub-main .luxury-services .section-heading,
-.premium-hub-main .luxury-service-grid{position:static!important;transform:none!important;float:none!important;height:auto!important;min-height:0!important}
-.premium-hub-main .luxury-services{margin:36px auto 0!important}
-.premium-hub-main .luxury-services .section-heading{margin:0 auto 28px!important}
-.premium-hub-main .luxury-service-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
-.premium-hub-main .luxury-service-grid>a{position:relative!important;width:auto!important;min-width:0!important;height:auto!important}
-#booking{position:relative!important;clear:both!important;height:auto!important}
-@media(max-width:900px){
-  .premium-hub-main .luxury-service-grid{grid-template-columns:1fr!important;max-width:550px!important;margin:0 auto!important}
-  .premium-hub-main>.premium-section-heading{margin-bottom:30px!important}
-  .premium-hub-main .luxury-services{margin-top:28px!important}
-  .premium-hub-main .luxury-service-grid>a{min-height:0!important}
-  .premium-feedback-layout{grid-template-columns:1fr!important}
-}
-@media(max-width:600px){
-  .premium-hub-main>.premium-section-heading h1{font-size:clamp(27px,7vw,36px)!important;line-height:1.2!important}
-  .premium-hub-main .luxury-services .section-heading h2{font-size:clamp(24px,6vw,32px)!important}
-  .premium-hub-main .luxury-service-grid>a{padding:24px!important}
-}
-
 /* v19.7: booking-first service hub; no overlapping duplicate service cards. */
 #main-content{display:block!important;width:100%!important;height:auto!important;min-height:0!important;position:relative!important;overflow:visible!important}
 #main-content #booking{display:block!important;position:relative!important;clear:both!important;width:100%!important;height:auto!important;min-height:0!important;margin:0 auto!important;padding:clamp(35px,5vw,65px) 16px!important}
@@ -861,6 +837,21 @@ html { scroll-padding-top: 100px; }
 #main-content #booking>.about{max-width:650px;margin:0 auto!important}
 #main-content #booking>.project{margin:28px auto!important;max-width:600px!important}
 @media(max-width:600px){#main-content #booking{padding:34px 16px 48px!important}}
+
+/* v19.8: responsive booking and feedback layout without stale service-card rules. */
+#main-content #booking>.about p{line-height:1.7;margin:0 auto 14px!important}
+#main-content #booking>.about a{color:#ffe2a0!important;text-decoration:underline;text-underline-offset:3px}
+#main-content #booking>.about a:focus-visible{outline:3px solid #ffe2a0;outline-offset:3px}
+#reviews .premium-feedback-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;gap:20px!important;align-items:start}
+#reviews .premium-feedback-layout>*{min-width:0!important;width:100%!important}
+@media(max-width:800px){
+  #reviews .premium-feedback-layout{grid-template-columns:minmax(0,1fr)!important;max-width:650px!important;margin-inline:auto!important}
+}
+@media(max-width:600px){
+  #main-content #booking>.premium-section-heading{margin-bottom:22px!important}
+  #main-content #booking>.about p{font-size:14px!important}
+  #reviews .premium-feedback-layout{gap:16px!important}
+}
 
 /* v18.5: small-screen form usability and long-text overflow protection */
 #homeBookingForm, #feedbackForm {min-width:0;max-width:100%}
