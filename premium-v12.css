@@ -240,3 +240,27 @@ body>section .project,body>section .skill{background:linear-gradient(145deg,#123
 .premium-areas-cta:focus-visible{outline:3px solid #ffe4a6;outline-offset:4px}
 @media(max-width:820px){.premium-areas-layout{grid-template-columns:1fr}.premium-areas-map iframe{height:320px;flex:none}.premium-areas-details{padding:27px}}
 @media(max-width:540px){section{padding-left:5%;padding-right:5%}.premium-areas-map-header{flex-wrap:wrap;padding:17px}.premium-areas-map iframe{height:265px;min-height:265px}.premium-areas-details{padding:22px}.premium-area-tag{font-size:12px}.premium-areas-cta{width:100%;text-align:center}html,body{max-width:100%;overflow-x:clip}}
+
+
+/* v13.0 — refined navigation, accessible focus, compact mobile finishing */
+.premium-skip-link{position:fixed;top:-100px;left:16px;z-index:20000;padding:12px 18px;border-radius:0 0 12px 12px;background:#f5d797;color:#092235!important;font-weight:850;text-decoration:none}
+.premium-skip-link:focus{top:0}
+#main-content{height:0;scroll-margin-top:90px}
+.site-header{gap:20px;padding-left:clamp(16px,4vw,64px)!important;padding-right:clamp(16px,4vw,64px)!important}
+.site-header .signature-logo{flex-shrink:0;white-space:nowrap}
+.site-header .desktop-navigation{display:flex;align-items:center;gap:clamp(8px,1.4vw,20px)}
+.site-header .desktop-navigation a{margin-left:0!important;padding:10px 4px;border-bottom:2px solid transparent;font-size:13px;font-weight:700;white-space:nowrap;transition:color .2s,border-color .2s}
+.site-header .desktop-navigation a:hover,.site-header .desktop-navigation a[aria-current="page"]{color:#f6d48b!important;border-bottom-color:#f6d48b}
+.site-header .nav-actions{display:flex;align-items:center;gap:10px}
+.site-header .menu-toggle{display:grid;place-items:center;min-width:44px;min-height:44px;font-size:21px;cursor:pointer}
+.site-header .menu-panel{max-height:min(75vh,650px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 24px 55px #0009}
+.site-header .menu-panel a{display:block;padding:12px 18px!important;line-height:1.45}
+.site-header .menu-panel a:hover,.site-header .menu-panel a:focus-visible{background:#e9c47c17!important;color:#ffdda0!important}
+.site-header .header-booking{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px!important}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:3px solid #ffe0a0!important;outline-offset:3px}
+section[id]{scroll-margin-top:88px}
+@media(max-width:1100px){.site-header .desktop-navigation{gap:8px}.site-header .desktop-navigation a{font-size:12px}.site-header{gap:12px}}
+@media(max-width:900px){.site-header .desktop-navigation{display:none!important}.site-header .menu-wrap{display:block!important}.site-header .menu-panel{position:absolute;right:12px;top:calc(100% + 7px);width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 90px)}}
+@media(max-width:520px){.site-header{padding-top:12px!important;padding-bottom:12px!important;min-height:66px}.site-header .header-booking{font-size:11px!important;padding:10px 12px!important}.site-header .nav-actions{gap:7px}.site-header .signature-logo{font-size:clamp(17px,5vw,22px)!important}.site-header .menu-panel{right:8px;width:calc(100vw - 16px)}section[id]{scroll-margin-top:75px}}
+@media(max-width:360px){.site-header .header-booking{padding:9px!important;font-size:10px!important}.site-header .signature-logo{font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.site-header .desktop-navigation a{transition:none}}
