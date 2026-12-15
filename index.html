@@ -452,7 +452,7 @@ nav a {
 }
 /* Keep full sections on their own pages */
 body > section {
-    display: none !important;
+    display: block;
 }
     /* PREMIUM LIQUID GLASS DESIGN */
 
@@ -796,6 +796,18 @@ body {
     border-radius: 24px;
   }
 }
+
+/* Booking and lower sections remain visible and accessible */
+body > section { display:block !important; max-width:1180px; margin:0 auto; }
+#booking, #workflow, #reviews, #faq, #contact { scroll-margin-top:100px; }
+#booking .project, #reviews .project { width:min(100%,600px); }
+#booking input, #booking textarea, #reviews input, #reviews select, #reviews textarea { font:inherit; }
+#booking input:focus-visible, #booking textarea:focus-visible, #reviews input:focus-visible, #reviews textarea:focus-visible, #reviews select:focus-visible { outline:3px solid #ffe39a;outline-offset:2px; }
+@media(max-width:600px) { body > section {padding:40px 16px;} #booking .project, #reviews .project {margin-inline:auto!important;} }
+/* Accessible, responsive luxury hero actions */
+.hero-booking-link { margin-left: 12px; }
+@media(max-width:700px) { .hero-booking-link { margin-left:0; margin-top:12px; } }
+html { scroll-padding-top: 100px; }
 </style>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="brand.css">
@@ -827,7 +839,7 @@ body {
     <div class="menu-wrap">
 
       <button class="menu-toggle"
-      onclick="document.getElementById('siteMenu').classList.toggle('show')">
+      type="button" aria-label="Toggle navigation menu" aria-controls="siteMenu" aria-expanded="false" onclick="const m=document.getElementById('siteMenu'); const open=m.classList.toggle('show'); this.setAttribute('aria-expanded', String(open));">
         ☰
       </button>
 
@@ -852,7 +864,7 @@ body {
 
   <section class="glass-hero">
     <div class="glass-content">
-      <span>WELCOME TO MY WORLD</span>
+      <span>PERSONAL HEALTHCARE &amp; DIAGNOSTIC SUPPORT</span>
 
       <h1>
         Healthcare &<br>
@@ -860,12 +872,13 @@ body {
       </h1>
 
       <p>
-        Blood Sample Collection · Lab Support · Patient Care
+        Professional blood sample collection, laboratory coordination and patient-focused support.
       </p>
 
       <a href="healthcare.html" class="glass-button">
         Explore Healthcare →
       </a>
+      <a href="#booking" class="glass-button hero-booking-link">Request Home Collection →</a>
     </div>
   </section>
 
@@ -888,8 +901,8 @@ body {
         Convenient blood sample collection
         and patient care support.
       </p>
-      <a href="healthcare.html" class="glass-button">
-        Book Home Collection →
+      <a href="#booking" class="glass-button">
+        Request Home Collection →
       </a>
     </section>
 
@@ -908,22 +921,22 @@ body {
   <div class="project" style="max-width:520px;margin:25px auto;">
     <form id="homeBookingForm">
 
-      <label>Patient Name</label>
+      <label for="patientName">Patient Name</label>
       <input type="text" id="patientName" required
         placeholder="Enter your full name"
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
-      <label>Mobile Number</label>
+      <label for="patientPhone">Mobile Number</label>
       <input type="tel" id="patientPhone" required
         pattern="[0-9]{10}" maxlength="10"
         placeholder="10-digit mobile number"
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
-      <label>Preferred Collection Date</label>
+      <label for="collectionDate">Preferred Collection Date</label>
       <input type="date" id="collectionDate" required
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
-      <label>Full Address / Location</label>
+      <label for="patientAddress">Full Address / Location</label>
       <textarea id="patientAddress" required
         placeholder="Enter your complete address"
         style="width:100%;padding:13px;margin:8px 0 20px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;min-height:90px;"></textarea>
@@ -938,6 +951,9 @@ body {
 </section>
 
 <script>
+const collectionDateInput = document.getElementById("collectionDate");
+const todayLocal = new Date();
+collectionDateInput.min = [todayLocal.getFullYear(), String(todayLocal.getMonth()+1).padStart(2,"0"), String(todayLocal.getDate()).padStart(2,"0")].join("-");
 document.getElementById("homeBookingForm").addEventListener("submit", function(e) {
   e.preventDefault();
 
@@ -945,6 +961,8 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
   const phone = document.getElementById("patientPhone").value.trim();
   const date = document.getElementById("collectionDate").value;
   const address = document.getElementById("patientAddress").value.trim();
+
+  if (!/^\d{10}$/.test(phone) || date < collectionDateInput.min) { alert("Please enter a valid 10-digit phone number and a future collection date."); return; }
 
   const message =
     "Hello, I want to book a home blood sample collection.%0A%0A" +
