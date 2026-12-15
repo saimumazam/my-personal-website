@@ -591,3 +591,9 @@ body:has(.premium-home-v15) .premium-search-suggestions a{display:block!importan
 body:has(.premium-home-v15) .premium-search-suggestions a:hover,
 body:has(.premium-home-v15) .premium-search-suggestions a:focus-visible{background:#164b72!important;color:#ffe49a!important;outline:2px solid #e5b957;outline-offset:-2px}
 @media(max-width:680px){body:has(.premium-home-v15) .premium-site-search.search-open .premium-search-suggestions{min-width:0;left:0;right:0}}
+
+
+/* v16.7 — clear, legible search feedback and reliable small-screen dropdown */
+body:has(.premium-home-v15) .premium-search-empty:not([hidden]){display:block;position:absolute;z-index:10021;top:calc(100% + 9px);left:0;min-width:240px;max-width:min(320px,90vw);padding:13px 15px;margin:0;border:1px solid #d8b45f;border-radius:12px;background:#082b49;color:#f2f7fc;font-size:13px;line-height:1.5;box-shadow:0 12px 26px #00182e99}
+body:has(.premium-home-v15) .premium-search-empty[hidden]{display:none!important}
+@media(max-width:680px){body:has(.premium-home-v15) .premium-site-search.search-open .premium-search-empty:not([hidden]){left:0;right:0;min-width:0;max-width:none}}
