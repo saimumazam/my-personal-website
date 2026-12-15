@@ -57,14 +57,21 @@
   function renderSuggestions(){
     const q=input.value.trim().toLowerCase();
     suggestions.replaceChildren();
-    if(!q){suggestions.hidden=true;input.setAttribute("aria-expanded","false");return;}
-    const matches=labels.filter(([label,url])=>label.toLowerCase().includes(q)||destinations.some(item=>item.url===url&&item.terms.some(term=>term.includes(q)))).slice(0,5);
-    matches.forEach(([label,url])=>{
+    if(!q){suggestions.hidden=true;empty.hidden=true;input.setAttribute("aria-expanded","false");return;}
+    const matches=labels.map(([label,url])=>{
+      const name=label.toLowerCase();
+      const terms=destinations.filter(item=>item.url===url).flatMap(item=>item.terms);
+      const score=name===q?100:name.startsWith(q)?80:terms.some(term=>term===q)?70:name.includes(q)?60:terms.some(term=>term.startsWith(q))?50:terms.some(term=>term.includes(q))?30:0;
+      return {label,url,score};
+    }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
+    matches.forEach(({label,url})=>{
       const link=document.createElement("a");
       link.href=url;link.textContent=label;
       suggestions.appendChild(link);
     });
     suggestions.hidden=matches.length===0;
+    empty.hidden=matches.length>0;
+    empty.textContent=matches.length? "": "No matching pages. Try healthcare, laboratory, booking or contact.";
     input.setAttribute("aria-expanded",String(matches.length>0));
   }
   input.addEventListener("input",renderSuggestions);
@@ -84,6 +91,11 @@
   document.addEventListener("pointerdown",event=>{
     if(!form.contains(event.target)){suggestions.hidden=true;input.setAttribute("aria-expanded","false");}
   });
+  const empty=document.createElement("p");
+  empty.className="premium-search-empty";
+  empty.setAttribute("role","status");
+  empty.hidden=true;
+  form.appendChild(empty);
   const status=document.createElement("span");
   status.className="premium-sr-only";status.setAttribute("role","status");form.appendChild(status);
   form.addEventListener("submit",function(event){
@@ -95,5 +107,5 @@
     if(match){window.location.assign(match.url);}
     else{status.textContent="No matching section found. Try healthcare, laboratory, booking or contact.";input.setCustomValidity("No matching section. Try healthcare, laboratory, booking or contact.");input.reportValidity();setTimeout(()=>input.setCustomValidity(""),1500);}
   });
-  input.addEventListener("input",()=>input.setCustomValidity(""));
+  input.addEventListener("input",()=>{input.setCustomValidity("");status.textContent="";});
 })();
