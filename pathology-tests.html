@@ -68,6 +68,7 @@
   
 /* Navy and Gold Luxury */
 body{background:radial-gradient(ellipse at 80% 0%,#154b70,#071b31 55%,#04101e);color:#eef6ff;font-family:Inter,Arial,sans-serif}.pathology-heading h1{color:#ffe39a;font-size:clamp(30px,4vw,48px)}.pathology-heading p{color:#dcebf5}.pathology-table-wrap{border:1px solid rgba(232,191,86,.48);background:rgba(5,25,46,.75);box-shadow:0 16px 40px #0005}.pathology-test-table th{background:#164363;color:#ffe39a}.pathology-test-table td{border-color:rgba(232,191,86,.16)}.pathology-test-table tr:nth-child(even){background:rgba(255,255,255,.035)}.pathology-extra-input{background:#103450;border-color:#bfa25c}.pathology-back{border-color:#d8b85d;color:#ffe39a}.pathology-back:focus-visible,.pathology-extra-input:focus-visible{outline:3px solid #ffe39a;outline-offset:3px}@media(max-width:600px){.pathology-page{padding:22px 12px 45px}.pathology-test-table{min-width:760px}.pathology-test-table td,.pathology-test-table th{padding:10px}}
+input#testSearch:focus-visible{outline:3px solid #ffe39a;outline-offset:3px}
 </style>
 </head>
 
@@ -84,6 +85,9 @@ body{background:radial-gradient(ellipse at 80% 0%,#154b70,#071b31 55%,#04101e);c
       <p>Blood & Pathology Test List</p>
     </div>
 
+    <label for="testSearch" style="display:block;margin:16px 0 8px;color:#ffe39a">Search pathology tests</label>
+    <input id="testSearch" type="search" placeholder="Search by test name or code" autocomplete="off" aria-controls="pathology-table" style="width:100%;max-width:520px;padding:14px 16px;border:1px solid #d8b85d;border-radius:12px;background:#103450;color:white;font:inherit;margin-bottom:12px">
+    <p id="testCount" role="status" aria-live="polite" style="margin-bottom:16px"></p>
     <div class="pathology-table-wrap">
       <div id="pathology-table"></div>
     </div>
@@ -94,6 +98,22 @@ body{background:radial-gradient(ellipse at 80% 0%,#154b70,#071b31 55%,#04101e);c
 
   <script>
     renderPathologyTests("pathology-table");
+    const searchInput = document.getElementById("testSearch");
+    const rows = Array.from(document.querySelectorAll("#pathology-table tbody tr"));
+    const count = document.getElementById("testCount");
+    function filterTests() {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      rows.forEach(row => {
+        const match = row.textContent.toLocaleLowerCase().includes(query);
+        row.hidden = !match;
+        row.style.display = match ? "" : "none";
+        if(match) visible++;
+      });
+      count.textContent = `${visible} of ${rows.length} tests shown`;
+    }
+    searchInput.addEventListener("input", filterTests);
+    filterTests();
   </script>
 
 </body>
