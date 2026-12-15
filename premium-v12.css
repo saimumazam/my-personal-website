@@ -497,3 +497,25 @@ body:has(.premium-home-v15) #contact .premium-contact-card:hover{transform:trans
 body:has(.premium-home-v15) #contact .premium-contact-card{transition:transform .2s ease,box-shadow .2s ease}
 @media(max-width:640px){body:has(.premium-home-v15) .premium-reference-section-title h2{font-size:clamp(27px,7vw,36px)!important}body:has(.premium-home-v15) .premium-core-services .premium-reference-section-title h2::before,body:has(.premium-home-v15) .premium-core-services .premium-reference-section-title h2::after,body:has(.premium-home-v15) .premium-reference-quick .premium-reference-section-title h2::before,body:has(.premium-home-v15) .premium-reference-quick .premium-reference-section-title h2::after{width:18px;margin:0 7px}body:has(.premium-home-v15) .premium-reference-quick{padding-bottom:70px!important}}
 @media(prefers-reduced-motion:reduce){body:has(.premium-home-v15) .premium-core-card,body:has(.premium-home-v15) .premium-reference-quick-grid>a,body:has(.premium-home-v15) #contact .premium-contact-card{transition:none!important}body:has(.premium-home-v15) .premium-core-card:hover,body:has(.premium-home-v15) .premium-reference-quick-grid>a:hover,body:has(.premium-home-v15) #contact .premium-contact-card:hover{transform:none!important}}
+
+
+/* v15.8 — production polish matching the approved visual without nonfunctional controls */
+body:has(.premium-home-v15) .premium-reference-header{background:linear-gradient(110deg,#002444,#05355c 65%,#001c35)!important;border-bottom:1px solid #74b1dc55}
+body:has(.premium-home-v15) .premium-reference-nav{background:linear-gradient(100deg,#00213e,#07345b)!important}
+body:has(.premium-home-v15) .premium-reference-nav a[aria-current="page"]{color:#ffcf51!important;border-bottom:3px solid #ffcb43!important;font-weight:800!important}
+body:has(.premium-home-v15) .premium-reference-header .header-booking{background:linear-gradient(110deg,#ffedac,#ffcc3c)!important;color:#071c31!important;border:1px solid #ffd764!important;box-shadow:0 5px 15px #001a3655!important;font-weight:800!important}
+body:has(.premium-home-v15) .premium-reference-header .header-booking:hover{filter:brightness(1.06)}
+body:has(.premium-home-v15) .premium-reference-header .menu-toggle{border:1px solid #91c7ef!important;border-radius:13px!important;color:#fff!important}
+body:has(.premium-home-v15) .premium-reference-hero .premium-reference-primary{background:linear-gradient(110deg,#ffedaa,#ffcb3c)!important;color:#0b2133!important;border-color:#ffd96c!important;font-weight:800!important}
+body:has(.premium-home-v15) .premium-reference-hero .premium-reference-secondary{border:2px solid #ffd258!important;color:#fff!important}
+body:has(.premium-home-v15) .premium-core-services{padding-top:38px!important}
+body:has(.premium-home-v15) .premium-core-grid{gap:20px!important}
+body:has(.premium-home-v15) .premium-core-photo{height:clamp(145px,16vw,215px)!important}
+body:has(.premium-home-v15) .premium-core-info{min-height:99px!important;padding-top:16px!important;padding-bottom:16px!important}
+body:has(.premium-home-v15) .premium-core-info h3{font-size:clamp(18px,1.9vw,23px)!important}
+body:has(.premium-home-v15) .premium-core-info p{font-size:13px!important}
+body:has(.premium-home-v15) .premium-reference-quick-grid>a{border:1px solid #e1b149!important}
+body:has(.premium-home-v15) #contact .premium-contact-card{border-color:#ffd34d!important}
+body:has(.premium-home-v15) #contact .premium-contact-icon{background:linear-gradient(145deg,#fff1b8,#ffcb3e)!important}
+@media(max-width:650px){body:has(.premium-home-v15) .premium-core-photo{height:175px!important}body:has(.premium-home-v15) .premium-core-info{min-height:94px!important}body:has(.premium-home-v15) .premium-reference-header .header-booking{font-size:12px!important}}
+@media(max-width:380px){body:has(.premium-home-v15) .premium-core-photo{height:145px!important}}
