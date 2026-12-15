@@ -1067,9 +1067,9 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
   ].join("\n");
   bookingStatus.textContent = "Opening WhatsApp with your request. Please review the message and tap Send there; booking is subject to confirmation.";
   const whatsappUrl = "https://wa.me/917797911282?text=" + encodeURIComponent(message);
-  // Keep the completed form available if the visitor returns from WhatsApp.
-  const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-  if (!opened) window.location.assign(whatsappUrl);
+  // Same-tab navigation avoids popup blockers and the null return value of noopener windows.
+  // Browser back navigation may restore the form, but this is not guaranteed.
+  window.location.assign(whatsappUrl);
 });
 </script>
   
@@ -1148,9 +1148,9 @@ document.getElementById("feedbackForm").addEventListener("submit", function(e) {
   const message = ["Patient Feedback", "", "Name: " + name, "Rating: " + rating, "Feedback: " + feedback].join("\n");
   feedbackStatus.textContent = "Opening WhatsApp. Please review the message and tap Send to share your feedback.";
   const whatsappUrl = "https://wa.me/917797911282?text=" + encodeURIComponent(message);
-  // Keep the completed form available if the visitor returns from WhatsApp.
-  const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-  if (!opened) window.location.assign(whatsappUrl);
+  // Same-tab navigation avoids popup blockers and the null return value of noopener windows.
+  // Browser back navigation may restore the form, but this is not guaranteed.
+  window.location.assign(whatsappUrl);
 });
 </script>
   
