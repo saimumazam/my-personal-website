@@ -1064,11 +1064,27 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
 updateCharacterCount("reviewMessage","feedbackCounter",1200);
 document.getElementById("feedbackForm").addEventListener("reset", function(){
   document.getElementById("feedbackFormStatus").textContent = "Feedback form cleared. No message has been sent.";
+  feedbackNameInput.setCustomValidity("");
+  feedbackMessageInput.setCustomValidity("");
 });
+const feedbackNameInput = document.getElementById("reviewName");
+const feedbackMessageInput = document.getElementById("reviewMessage");
+function validateFeedbackText() {
+  feedbackNameInput.setCustomValidity(feedbackNameInput.value && !feedbackNameInput.value.trim() ? "Please enter your name." : "");
+  const trimmedMessage = feedbackMessageInput.value.trim();
+  feedbackMessageInput.setCustomValidity(
+    feedbackMessageInput.value && trimmedMessage.length < 10
+      ? "Please write at least 10 non-space characters of feedback."
+      : ""
+  );
+}
+feedbackNameInput.addEventListener("input", validateFeedbackText);
+feedbackMessageInput.addEventListener("input", validateFeedbackText);
 document.getElementById("feedbackForm").addEventListener("submit", function(e) {
   e.preventDefault();
   const feedbackStatus = document.getElementById("feedbackFormStatus");
   feedbackStatus.textContent = "";
+  validateFeedbackText();
   if (!this.reportValidity()) return;
   const name = document.getElementById("reviewName").value.trim();
   const rating = document.getElementById("reviewRating").value;
