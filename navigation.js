@@ -1,6 +1,7 @@
 /* Shared navigation: active-page state, keyboard support and menu dismissal. */
 (function () {
   function initNavigation() {
+    document.querySelectorAll("#year").forEach(function (node) { node.textContent = String(new Date().getFullYear()); });
     const menu = document.getElementById("siteMenu");
     const toggle = document.querySelector(".menu-toggle");
     if (!menu || !toggle) return;
