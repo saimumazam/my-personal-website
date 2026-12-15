@@ -387,7 +387,7 @@ body:has(.premium-home-v15) #contact .premium-contact-card{border:2px solid #f2c
 .premium-core-card:hover{transform:translateY(-4px);box-shadow:0 21px 34px #143a5547}
 .premium-core-card:focus-visible{outline:3px solid #d69d32;outline-offset:4px}
 .premium-core-photo{height:clamp(130px,15vw,210px);background-position:center;background-size:cover;background-color:#a9c7d9}
-.premium-core-health{background-image:url("https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=82")}
+.premium-core-health{background-image:url("https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=82");background-position:center 54%}
 .premium-core-lab{background-image:url("https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=82")}
 .premium-core-collection{background-image:url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=82")}
 .premium-core-info{position:relative;min-height:112px;padding:19px 57px 19px 21px}
