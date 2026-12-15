@@ -1,0 +1,30 @@
+/* Premium inner pages v13.1 — About, Healthcare, Laboratory */
+body.premium-inner-page{background:radial-gradient(ellipse at 85% 0%,#16435a 0,transparent 42%),#071b2b!important;color:#eaf3f7!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+body.premium-inner-page .site-header{position:sticky!important;top:0;z-index:9999!important;max-width:none!important;width:100%!important;background:#061827f5!important;border-bottom:1px solid #e6bf7755!important;box-shadow:0 9px 30px #0005!important;backdrop-filter:blur(14px);padding:14px clamp(16px,4vw,62px)!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:16px!important}
+body.premium-inner-page .site-header .desktop-navigation{display:flex;align-items:center;gap:clamp(9px,1.6vw,21px)}
+body.premium-inner-page .site-header .desktop-navigation a{margin:0!important;padding:9px 2px;color:#e2edf3!important;font-size:13px;font-weight:700;text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+body.premium-inner-page .site-header .desktop-navigation a[aria-current="page"]{color:#ffe09e!important;border-bottom-color:#e9c67f}
+body.premium-inner-page .site-header .nav-actions{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+body.premium-inner-page .site-header .header-booking{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 16px!important;border-radius:999px!important;background:linear-gradient(115deg,#f5db9d,#d5a54e)!important;color:#102638!important;font-size:12px;font-weight:850;text-decoration:none!important;white-space:nowrap}
+body.premium-inner-page .site-header .menu-toggle{min-width:44px;min-height:44px;border-radius:12px!important;background:#12334a!important;color:#ffe1a4!important;border:1px solid #caa45e!important;cursor:pointer}
+body.premium-inner-page .site-header .menu-panel{background:#092338!important;border:1px solid #d7b36e!important;border-radius:15px!important;box-shadow:0 22px 48px #0009;max-height:75vh;overflow-y:auto}
+body.premium-inner-page .site-header .menu-panel a{color:#f3e8d0!important;padding:11px 16px!important}
+body.premium-inner-page .container,body.premium-inner-page .lab-page{width:min(100%,1160px)!important;max-width:1160px!important;margin:0 auto!important;padding:clamp(32px,5vw,68px) clamp(17px,4vw,40px) 80px!important}
+body.premium-inner-page h1{font-size:clamp(33px,4.5vw,54px)!important;line-height:1.16!important;letter-spacing:-.035em;color:#ffe3a7!important}
+body.premium-inner-page h2{color:#f5d591!important}
+body.premium-inner-page p{color:#d5e4ed!important;line-height:1.85}
+body.premium-inner-page .card,body.premium-inner-page .service-card,body.premium-inner-page .areas,body.premium-inner-page .experience,body.premium-inner-page .contact,body.premium-inner-page .lab-card{background:linear-gradient(145deg,#143c52,#0a2437)!important;border:1px solid #e2bc765c!important;border-radius:21px!important;box-shadow:0 14px 36px #0003!important}
+body.premium-inner-page .card{padding:clamp(23px,3vw,34px)!important}
+body.premium-inner-page .service-card,body.premium-inner-page .lab-card{padding:clamp(22px,3vw,32px)!important}
+body.premium-inner-page .card h2,body.premium-inner-page .service-card h3,body.premium-inner-page .lab-card h2{color:#ffe1a1!important}
+body.premium-inner-page .lab-hero{padding:clamp(35px,5vw,62px)!important;border-radius:26px!important;border:1px solid #e9c17c88!important;background:radial-gradient(circle at 85% 10%,#265773,#0a263b 75%)!important;box-shadow:0 18px 48px #0004!important}
+body.premium-inner-page .lab-grid,body.premium-inner-page .service-grid{gap:18px!important}
+body.premium-inner-page .area{border-color:#dcb87588!important;background:#e3c17d12!important;color:#ffe7b8!important}
+body.premium-inner-page .whatsapp,body.premium-inner-page .lab-action{background:linear-gradient(110deg,#f5dc9f,#d9aa57)!important;color:#0b2335!important;border:1px solid #f8dfa4!important;border-radius:12px!important;font-weight:800!important}
+body.premium-inner-page footer{background:#071a29!important;border-top:1px solid #e4bc7455!important;color:#cbdbe5!important}
+body.premium-inner-page a:focus-visible,body.premium-inner-page button:focus-visible{outline:3px solid #ffe2a0!important;outline-offset:4px}
+body.premium-inner-page .premium-inner-intro{text-align:center;max-width:790px;margin:0 auto 28px}
+body.premium-inner-page .premium-inner-eyebrow{display:block;color:#f0d08c;font-size:11px;letter-spacing:.19em;font-weight:850;margin-bottom:12px}
+@media(max-width:900px){body.premium-inner-page .site-header .desktop-navigation{display:none!important}body.premium-inner-page .site-header .menu-wrap{display:block!important}body.premium-inner-page .site-header .menu-panel{position:absolute;right:12px;top:calc(100% + 6px);width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 90px)}}
+@media(max-width:520px){body.premium-inner-page .site-header{min-height:66px;padding:11px 13px!important;gap:7px!important}body.premium-inner-page .site-header .signature-logo{font-size:24px!important}body.premium-inner-page .site-header .header-booking{font-size:10px!important;padding:9px!important}body.premium-inner-page .site-header .nav-actions{gap:6px}body.premium-inner-page .site-header .menu-panel{right:8px;width:calc(100vw - 16px)}body.premium-inner-page .container,body.premium-inner-page .lab-page{padding-left:16px!important;padding-right:16px!important}html,body{max-width:100%;overflow-x:clip}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
