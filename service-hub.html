@@ -884,7 +884,8 @@ html { scroll-padding-top: 100px; }
         Send Booking on WhatsApp
       </button>
 
-      <p class="form-privacy-note">Submitting opens WhatsApp with your booking details. Your request is not confirmed until you receive a reply.</p>
+      <p class="form-privacy-note" id="bookingPrivacyNote">Your details stay in this form until you choose to open WhatsApp. Please do not enter medical reports, passwords, or other sensitive information. A request is not a confirmed booking.</p>
+      <p id="bookingFormStatus" role="status" aria-live="polite" style="margin-top:12px;color:#f5d57d;font-weight:600;"></p>
     </form>
   </div>
 </section>
@@ -904,13 +905,15 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
   e.preventDefault();
   updateCollectionMinDate();
   const form = this;
+  const bookingStatus = document.getElementById("bookingFormStatus");
+  bookingStatus.textContent = "";
   if (!form.reportValidity()) return;
   const name = document.getElementById("patientName").value.trim();
   const phone = document.getElementById("patientPhone").value.trim();
   const date = collectionDateInput.value;
   const address = document.getElementById("patientAddress").value.trim();
   if (!name || !address || !/^\d{10}$/.test(phone) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date < collectionDateInput.min) {
-    alert("Please complete all details, use a valid 10-digit mobile number and choose today or a future date.");
+    bookingStatus.textContent = "Please complete all fields, enter a 10-digit mobile number and choose today or a future date.";
     return;
   }
   const message = [
@@ -923,6 +926,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
     "",
     "Please confirm availability and booking details."
   ].join("\n");
+  bookingStatus.textContent = "Opening WhatsApp with your request. Please review the message and tap Send there; booking is subject to confirmation.";
   window.location.assign("https://wa.me/917797911282?text=" + encodeURIComponent(message));
 });
 </script>
