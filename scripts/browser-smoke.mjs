@@ -29,6 +29,17 @@ try {
     return {navVisible:getComputedStyle(nav).display!=="none"&&n.height>2,navHeight:n.height,heroHeight:h.height,heroDisplay:style.display,heroImage:style.backgroundImage,heroTop:h.top,scrollY:scrollY};
   });
   assert.ok(layout.heroHeight>=350,"Homepage hero must be substantial at "+width+"px: "+JSON.stringify(layout));
+  const viewportLayout=await page.evaluate(()=>{
+    const header=document.querySelector(".site-header").getBoundingClientRect();
+    const hero=document.querySelector(".premium-reference-hero").getBoundingClientRect();
+    const heading=document.querySelector("#home-title").getBoundingClientRect();
+    return {headerHeight:header.height,heroTop:hero.top,headingTop:heading.top,headingVisible:getComputedStyle(document.querySelector("#home-title")).visibility==="visible"};
+  });
+  if(width<=900){
+    assert.ok(viewportLayout.headerHeight<180,"Mobile header consumes too much vertical space: "+JSON.stringify(viewportLayout));
+    assert.ok(viewportLayout.heroTop<190,"Mobile hero must start directly after compact header: "+JSON.stringify(viewportLayout));
+  }
+  assert.ok(viewportLayout.headingVisible&&viewportLayout.headingTop>=0,"Hero heading must be visible: "+JSON.stringify(viewportLayout));
   assert.ok(layout.heroImage.includes("laboratory-hero.svg"),"Hero must have laboratory artwork fallback at "+width+"px");
   if(width<=900)assert.equal(layout.navVisible,false,"Desktop nav must be hidden on "+width+"px: "+JSON.stringify(layout));
   else assert.equal(layout.navVisible,true,"Desktop nav should be visible at "+width+"px");
