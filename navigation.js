@@ -1,2 +1,60 @@
-/* Shared mobile menu behavior */
-(function(){function ready(){const menu=document.getElementById('siteMenu'),button=document.querySelector('.menu-toggle');if(!menu||!button)return;function close(){menu.classList.remove('show');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open navigation menu')}document.addEventListener('click',function(e){if(e.target.closest('#siteMenu a'))close();else if(!e.target.closest('.menu-wrap'))close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();button.focus()}});window.addEventListener('pageshow',function(){if(!menu.classList.contains('show'))close()})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready()})();
+/* Shared navigation: active-page state, keyboard support and menu dismissal. */
+(function () {
+  function initNavigation() {
+    const menu = document.getElementById("siteMenu");
+    const toggle = document.querySelector(".menu-toggle");
+    if (!menu || !toggle) return;
+
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll(".desktop-navigation a, #siteMenu a").forEach(function (link) {
+      const href = link.getAttribute("href") || "";
+      const destination = href.split("#")[0].split("?")[0] || "index.html";
+      if (destination === currentPage && !href.includes("#")) {
+        link.setAttribute("aria-current", "page");
+      }
+    });
+
+    function closeMenu(restoreFocus) {
+      menu.classList.remove("show");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation menu");
+      if (restoreFocus) toggle.focus();
+    }
+
+    document.addEventListener("click", function (event) {
+      if (event.target.closest("#siteMenu a")) {
+        closeMenu(false);
+      } else if (!event.target.closest(".menu-wrap")) {
+        closeMenu(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menu.classList.contains("show")) {
+        closeMenu(true);
+      }
+    });
+
+    menu.addEventListener("keydown", function (event) {
+      if (event.key !== "Tab" || !menu.classList.contains("show")) return;
+      const links = Array.from(menu.querySelectorAll("a[href]"));
+      if (!links.length) return;
+      const first = links[0], last = links[links.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        toggle.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        closeMenu(false);
+      }
+    });
+
+    window.addEventListener("pageshow", function () {
+      if (!menu.classList.contains("show")) closeMenu(false);
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNavigation);
+  } else {
+    initNavigation();
+  }
+})();
