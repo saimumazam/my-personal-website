@@ -472,3 +472,28 @@ body:has(.premium-home-v15) #contact .premium-social-links span,
 body:has(.premium-home-v15) #contact .premium-social-links a{color:#e5eef9!important}
 body:has(.premium-home-v15) #contact .premium-social-links a{border-color:#d4a64c!important}
 @media(max-width:600px){body:has(.premium-home-v15) .premium-reference-quick{padding-bottom:78px!important}body:has(.premium-home-v15) #contact{padding-top:48px!important}body:has(.premium-home-v15) #contact::before{top:-38px;height:58px}}
+
+
+/* v15.6 — refine reference-matched typography, golden details and responsive rhythm */
+body:has(.premium-home-v15) .premium-reference-section-title h2,
+body:has(.premium-home-v15) #contact .premium-section-heading h2{font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;letter-spacing:-.025em!important}
+body:has(.premium-home-v15) .premium-reference-section-title h2{font-size:clamp(32px,3.8vw,49px)!important;line-height:1.14!important}
+body:has(.premium-home-v15) .premium-core-services .premium-reference-section-title,
+body:has(.premium-home-v15) .premium-reference-quick .premium-reference-section-title{text-align:center!important;margin-bottom:28px!important}
+body:has(.premium-home-v15) .premium-core-services .premium-reference-section-title h2::before,
+body:has(.premium-home-v15) .premium-core-services .premium-reference-section-title h2::after,
+body:has(.premium-home-v15) .premium-reference-quick .premium-reference-section-title h2::before,
+body:has(.premium-home-v15) .premium-reference-quick .premium-reference-section-title h2::after{content:"";display:inline-block;vertical-align:middle;width:clamp(22px,7vw,80px);height:3px;margin:0 14px;border-radius:4px;background:linear-gradient(90deg,transparent,#f0b92c)}
+body:has(.premium-home-v15) .premium-core-services .premium-reference-section-title h2::after,
+body:has(.premium-home-v15) .premium-reference-quick .premium-reference-section-title h2::after{transform:rotate(180deg)}
+body:has(.premium-home-v15) .premium-core-photo{background-position:center!important}
+body:has(.premium-home-v15) .premium-core-info>span{background:linear-gradient(135deg,#fff5c7,#f8c64e)!important;box-shadow:0 3px 8px #b98b2538}
+body:has(.premium-home-v15) .premium-core-card:hover,
+body:has(.premium-home-v15) .premium-reference-quick-grid>a:hover{transform:translateY(-3px);box-shadow:0 18px 32px #123c5935!important}
+body:has(.premium-home-v15) .premium-reference-quick-grid>a{transition:transform .2s ease,box-shadow .2s ease!important}
+body:has(.premium-home-v15) .premium-reference-quick-grid>a:focus-visible{outline:3px solid #d5a12e;outline-offset:4px}
+body:has(.premium-home-v15) .premium-reference-benefits{border-bottom:1px solid #d9b45e66}
+body:has(.premium-home-v15) #contact .premium-contact-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px #001429a8!important}
+body:has(.premium-home-v15) #contact .premium-contact-card{transition:transform .2s ease,box-shadow .2s ease}
+@media(max-width:640px){body:has(.premium-home-v15) .premium-reference-section-title h2{font-size:clamp(27px,7vw,36px)!important}body:has(.premium-home-v15) .premium-core-services .premium-reference-section-title h2::before,body:has(.premium-home-v15) .premium-core-services .premium-reference-section-title h2::after,body:has(.premium-home-v15) .premium-reference-quick .premium-reference-section-title h2::before,body:has(.premium-home-v15) .premium-reference-quick .premium-reference-section-title h2::after{width:18px;margin:0 7px}body:has(.premium-home-v15) .premium-reference-quick{padding-bottom:70px!important}}
+@media(prefers-reduced-motion:reduce){body:has(.premium-home-v15) .premium-core-card,body:has(.premium-home-v15) .premium-reference-quick-grid>a,body:has(.premium-home-v15) #contact .premium-contact-card{transition:none!important}body:has(.premium-home-v15) .premium-core-card:hover,body:has(.premium-home-v15) .premium-reference-quick-grid>a:hover,body:has(.premium-home-v15) #contact .premium-contact-card:hover{transform:none!important}}
