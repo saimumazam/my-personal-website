@@ -854,29 +854,29 @@ html { scroll-padding-top: 100px; }
 }
 
 /* v20: isolate service hub from legacy page-wide layouts and keep content readable. */
-body:has(#homeBookingForm) main#main-content{display:block!important;max-width:none!important;width:100%!important;min-height:0!important;height:auto!important;overflow:visible!important;padding:0!important;margin:0!important}
-body:has(#homeBookingForm) main#main-content>section{display:block!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;transform:none!important}
-body:has(#homeBookingForm) main#main-content #booking{padding:clamp(36px,5vw,64px) clamp(16px,4vw,50px)!important}
-body:has(#homeBookingForm) main#main-content #reviews,
-body:has(#homeBookingForm) main#main-content #faq{padding:clamp(44px,6vw,70px) clamp(16px,4vw,50px)!important}
-body:has(#homeBookingForm) #booking .project,
-body:has(#homeBookingForm) #reviews .project{width:100%!important;max-width:650px!important;margin:24px auto!important;min-width:0!important}
-body:has(#homeBookingForm) #reviews .premium-feedback-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;max-width:650px!important;margin:0 auto!important}
-body:has(#homeBookingForm) #reviews .premium-feedback-aside{min-width:0!important}
-body:has(#homeBookingForm) #booking .premium-section-heading,
-body:has(#homeBookingForm) #reviews .premium-section-heading,
-body:has(#homeBookingForm) #faq .premium-section-heading{position:static!important;transform:none!important;height:auto!important;max-width:760px!important;margin:0 auto 25px!important}
-body:has(#homeBookingForm) #booking .premium-section-heading h1{font-size:clamp(28px,4.5vw,44px)!important;line-height:1.2!important}
-body:has(#homeBookingForm) #booking .about{max-width:650px!important}
-body:has(#homeBookingForm) #booking .about p{margin-bottom:12px!important}
-body:has(#homeBookingForm) #booking form,
-body:has(#homeBookingForm) #reviews form{min-width:0!important;width:100%!important}
-body:has(#homeBookingForm) #booking input,
-body:has(#homeBookingForm) #booking textarea,
-body:has(#homeBookingForm) #reviews input,
-body:has(#homeBookingForm) #reviews textarea,
-body:has(#homeBookingForm) #reviews select{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;font-size:16px!important}
-@media(max-width:600px){body:has(#homeBookingForm) #booking .project,body:has(#homeBookingForm) #reviews .project{padding:20px 16px!important}}
+body.service-hub-page main#main-content{display:block!important;max-width:none!important;width:100%!important;min-height:0!important;height:auto!important;overflow:visible!important;padding:0!important;margin:0!important}
+body.service-hub-page main#main-content>section{display:block!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;transform:none!important}
+body.service-hub-page main#main-content #booking{padding:clamp(36px,5vw,64px) clamp(16px,4vw,50px)!important}
+body.service-hub-page main#main-content #reviews,
+body.service-hub-page main#main-content #faq{padding:clamp(44px,6vw,70px) clamp(16px,4vw,50px)!important}
+body.service-hub-page #booking .project,
+body.service-hub-page #reviews .project{width:100%!important;max-width:650px!important;margin:24px auto!important;min-width:0!important}
+body.service-hub-page #reviews .premium-feedback-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;max-width:650px!important;margin:0 auto!important}
+body.service-hub-page #reviews .premium-feedback-aside{min-width:0!important}
+body.service-hub-page #booking .premium-section-heading,
+body.service-hub-page #reviews .premium-section-heading,
+body.service-hub-page #faq .premium-section-heading{position:static!important;transform:none!important;height:auto!important;max-width:760px!important;margin:0 auto 25px!important}
+body.service-hub-page #booking .premium-section-heading h1{font-size:clamp(28px,4.5vw,44px)!important;line-height:1.2!important}
+body.service-hub-page #booking .about{max-width:650px!important}
+body.service-hub-page #booking .about p{margin-bottom:12px!important}
+body.service-hub-page #booking form,
+body.service-hub-page #reviews form{min-width:0!important;width:100%!important}
+body.service-hub-page #booking input,
+body.service-hub-page #booking textarea,
+body.service-hub-page #reviews input,
+body.service-hub-page #reviews textarea,
+body.service-hub-page #reviews select{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;font-size:16px!important}
+@media(max-width:600px){body.service-hub-page #booking .project,body.service-hub-page #reviews .project{padding:20px 16px!important}}
 
 /* v18.5: small-screen form usability and long-text overflow protection */
 #homeBookingForm, #feedbackForm {min-width:0;max-width:100%}
@@ -898,7 +898,7 @@ body:has(#homeBookingForm) #reviews select{box-sizing:border-box!important;min-w
 </style>
 </head>
 
-<body>
+<body class="service-hub-page">
 <a class="premium-hub-skip" href="#main-content">Skip to main content</a>
 <header class="site-header">
   <a href="index.html" class="logo signature-logo" aria-label="Saimum Azam home"><span class="logo-first">Saimum</span><span class="logo-last">Azam</span></a>
