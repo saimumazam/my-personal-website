@@ -260,3 +260,22 @@ body>section .contact-btn,body>section .btn{background:linear-gradient(120deg,#f
 }
 @media(max-width:390px){.header-booking{font-size:10px;padding:9px}.site-header .signature-logo{font-size:23px!important}}
 @media(prefers-reduced-motion:reduce){.luxury-service-grid>a{transition:none}}
+
+
+/* Navigation reliability and compact mobile layout — v8 */
+.site-header .menu-wrap{position:relative!important;flex-shrink:0}
+.site-header .menu-panel{display:none!important;position:absolute!important;z-index:10001!important;right:0!important;top:calc(100% + 12px)!important;width:min(330px,calc(100vw - 24px))!important;box-sizing:border-box!important;box-shadow:0 20px 55px rgba(0,0,0,.65)!important}
+.site-header .menu-panel.show{display:block!important}
+.site-header .menu-panel a{display:block!important;width:100%!important;box-sizing:border-box!important;text-decoration:none!important}
+.site-header .menu-toggle{cursor:pointer!important;touch-action:manipulation}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:3px solid #ffe39a!important;outline-offset:3px}
+@media(max-width:700px){
+ html,body{max-width:100%;overflow-x:clip}
+ .site-header{box-sizing:border-box!important;width:100%!important;max-width:100%!important;flex-wrap:nowrap!important}
+ .site-header .signature-logo{min-width:0!important;white-space:nowrap}
+ .site-header .nav-actions{flex-shrink:0!important;min-width:0!important;gap:6px!important}
+ .site-header .menu-panel{max-height:calc(100dvh - 90px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+ .glass-home .glass-content{width:100%!important;min-width:0!important}
+ .glass-home .glass-content h1{overflow-wrap:break-word}
+ .glass-home .glass-grid,.luxury-service-grid{width:100%!important;min-width:0!important}
+}
