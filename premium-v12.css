@@ -608,3 +608,44 @@ body:has(.premium-home-v15) input:focus-visible{outline:3px solid #ffcf65!import
  html{scroll-behavior:auto!important}
  body:has(.premium-home-v15) *,body:has(.premium-home-v15) *::before,body:has(.premium-home-v15) *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Final visual pass — homepage only; preserve all established sections. */
+body:has(.premium-home-v15) .premium-reference-hero-inner,
+body:has(.premium-home-v15) .premium-reference-section-title,
+body:has(.premium-home-v15) .premium-contact-grid{max-width:1200px;margin-inline:auto}
+body:has(.premium-home-v15) .premium-reference-hero h1{text-wrap:balance;letter-spacing:-.025em;line-height:1.12}
+body:has(.premium-home-v15) .premium-reference-hero p{max-width:620px;line-height:1.75;text-wrap:pretty}
+body:has(.premium-home-v15) .premium-reference-primary,
+body:has(.premium-home-v15) .premium-reference-secondary,
+body:has(.premium-home-v15) .premium-core-card,
+body:has(.premium-home-v15) .premium-reference-quick-grid>a,
+body:has(.premium-home-v15) .premium-contact-card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ body:has(.premium-home-v15) .premium-core-card:hover,
+ body:has(.premium-home-v15) .premium-reference-quick-grid>a:hover,
+ body:has(.premium-home-v15) .premium-contact-card:hover{transform:translateY(-3px)}
+}
+body:has(.premium-home-v15) .premium-core-card:focus-visible,
+body:has(.premium-home-v15) .premium-reference-quick-grid>a:focus-visible,
+body:has(.premium-home-v15) .premium-contact-card:focus-visible,
+body:has(.premium-home-v15) .premium-reference-actions a:focus-visible{outline:3px solid #e6b857!important;outline-offset:4px}
+body:has(.premium-home-v15) .premium-reference-section-title h2{text-wrap:balance}
+body:has(.premium-home-v15) .premium-core-info p,
+body:has(.premium-home-v15) .premium-reference-quick-grid small{line-height:1.55}
+@media(max-width:600px){
+ body:has(.premium-home-v15) .premium-reference-hero{min-height:0!important;padding-block:72px 60px!important}
+ body:has(.premium-home-v15) .premium-reference-hero-inner{width:100%;min-width:0}
+ body:has(.premium-home-v15) .premium-reference-hero h1{overflow-wrap:normal;word-break:normal}
+ body:has(.premium-home-v15) .premium-reference-actions a{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+ body:has(.premium-home-v15) .premium-core-grid,
+ body:has(.premium-home-v15) .premium-reference-quick-grid,
+ body:has(.premium-home-v15) .premium-contact-grid{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(.premium-home-v15) .premium-reference-primary,
+ body:has(.premium-home-v15) .premium-reference-secondary,
+ body:has(.premium-home-v15) .premium-core-card,
+ body:has(.premium-home-v15) .premium-reference-quick-grid>a,
+ body:has(.premium-home-v15) .premium-contact-card{transition:none!important;transform:none!important}
+}
