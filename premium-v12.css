@@ -519,3 +519,19 @@ body:has(.premium-home-v15) #contact .premium-contact-card{border-color:#ffd34d!
 body:has(.premium-home-v15) #contact .premium-contact-icon{background:linear-gradient(145deg,#fff1b8,#ffcb3e)!important}
 @media(max-width:650px){body:has(.premium-home-v15) .premium-core-photo{height:175px!important}body:has(.premium-home-v15) .premium-core-info{min-height:94px!important}body:has(.premium-home-v15) .premium-reference-header .header-booking{font-size:12px!important}}
 @media(max-width:380px){body:has(.premium-home-v15) .premium-core-photo{height:145px!important}}
+
+
+/* v16.0 — implement approved icon-led navigation and card details */
+body:has(.premium-home-v15) .premium-reference-nav{display:flex!important;align-items:center;justify-content:space-around;gap:clamp(5px,1vw,18px)!important}
+body:has(.premium-home-v15) .premium-reference-nav a{display:inline-flex!important;align-items:center;justify-content:center;gap:7px!important;white-space:nowrap;font-size:clamp(12px,1.18vw,16px)!important;padding-left:clamp(5px,.7vw,14px)!important;padding-right:clamp(5px,.7vw,14px)!important}
+body:has(.premium-home-v15) .premium-reference-nav a>span{font-size:1.13em;color:#f4cf77;line-height:1}
+body:has(.premium-home-v15) .premium-reference-nav a[aria-current="page"]>span{color:#ffce4b}
+body:has(.premium-home-v15) .premium-core-info h3{font-weight:800!important;letter-spacing:-.025em}
+body:has(.premium-home-v15) .premium-core-info>span,
+body:has(.premium-home-v15) .premium-reference-quick-grid>a>b{border:1px solid #f5ca60!important;box-shadow:0 4px 12px #d19b2c35!important}
+body:has(.premium-home-v15) .premium-core-services,
+body:has(.premium-home-v15) .premium-reference-quick{background-image:radial-gradient(ellipse at 5% 0%,#c7e7fb 0%,transparent 42%),radial-gradient(ellipse at 95% 100%,#cce7f8 0%,transparent 40%),linear-gradient(150deg,#e6f4fd,#f4f9ff 55%,#deeffb)!important}
+body:has(.premium-home-v15) #contact .premium-contact-card{border-radius:20px!important}
+body:has(.premium-home-v15) #contact .premium-contact-card:hover{border-color:#ffe49a!important}
+@media(max-width:850px){body:has(.premium-home-v15) .premium-reference-nav a{font-size:12px!important;gap:4px!important}body:has(.premium-home-v15) .premium-reference-nav a>span{font-size:12px}}
+@media(max-width:620px){body:has(.premium-home-v15) .premium-reference-nav{overflow-x:auto;justify-content:flex-start!important;scrollbar-width:thin}body:has(.premium-home-v15) .premium-reference-nav a{flex-shrink:0;padding:12px 9px!important}}
