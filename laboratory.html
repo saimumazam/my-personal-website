@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Laboratory | Saimum Azam</title>
   <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="brand.css?v=20261215-luxury3">
 
   <style>
     .lab-page {
@@ -79,6 +80,10 @@ body{background:radial-gradient(ellipse at 80% 0%,#154b70,#071b31 55%,#04101e);c
 </head>
 
 <body>
+<header class="site-header luxury-sub-header">
+<a href="index.html" class="signature-logo" aria-label="Saimum Azam Home"><span class="logo-first">Saimum</span><span class="logo-last">Azam</span></a>
+<nav class="desktop-navigation" aria-label="Primary navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="healthcare.html">Healthcare</a><a href="laboratory.html" aria-current="page" class="active">Laboratory</a><a href="pathology-tests.html">Pathology</a></nav>
+<div class="nav-actions"><a href="index.html#booking" class="header-booking">Book Collection ↗</a><div class="menu-wrap"><button type="button" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteMenu" onclick="const m=document.getElementById('siteMenu');const open=m.classList.toggle('show');this.setAttribute('aria-expanded',String(open));this.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');">☰</button><div id="siteMenu" class="menu-panel"><a href="index.html">Home</a><a href="about.html">About</a><a href="healthcare.html">Healthcare</a><a href="laboratory.html">Laboratory</a><a href="pathology-tests.html">Pathology</a><a href="projects.html">Projects</a><a href="service-areas.html">Service Areas</a><a href="index.html#booking">Home Collection Booking</a></div></div></div></header>
 
   <main class="lab-page">
 
@@ -122,5 +127,6 @@ body{background:radial-gradient(ellipse at 80% 0%,#154b70,#071b31 55%,#04101e);c
 
   </main>
 
+<script>document.addEventListener('click',e=>{const menu=document.getElementById('siteMenu');const btn=document.querySelector('.menu-toggle');if(!e.target.closest('.menu-wrap')){menu.classList.remove('show');btn.setAttribute('aria-expanded','false');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('siteMenu').classList.remove('show');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false');}});</script>
 </body>
 </html>
