@@ -25,11 +25,52 @@
   });
   input.addEventListener("keydown",function(event){
     if(event.key==="Escape"&&isCompact()){
-      form.classList.remove("search-open");input.blur();button?.focus();
+      form.classList.remove("search-open");suggestions.hidden=true;input.blur();button?.focus();
     }
   });
   document.addEventListener("pointerdown",function(event){
     if(isCompact()&&!form.contains(event.target))form.classList.remove("search-open");
+  });
+  const suggestions=document.createElement("div");
+  suggestions.className="premium-search-suggestions";
+  suggestions.id="premiumSearchSuggestions";
+  suggestions.setAttribute("aria-label","Suggested pages");
+  suggestions.hidden=true;
+  form.appendChild(suggestions);
+  input.setAttribute("aria-controls",suggestions.id);
+  input.setAttribute("aria-expanded","false");
+  const labels=[
+    ["Home Collection Booking","service-hub.html#booking"],
+    ["Healthcare Services","healthcare.html"],
+    ["Laboratory Information","laboratory.html"],
+    ["Pathology Catalogue","pathology-tests.html"],
+    ["Services & Support","service-hub.html"],
+    ["Contact Us","index.html#contact"]
+  ];
+  function renderSuggestions(){
+    const q=input.value.trim().toLowerCase();
+    suggestions.replaceChildren();
+    if(!q){suggestions.hidden=true;input.setAttribute("aria-expanded","false");return;}
+    const matches=labels.filter(([label,url])=>label.toLowerCase().includes(q)||destinations.some(item=>item.url===url&&item.terms.some(term=>term.includes(q)))).slice(0,5);
+    matches.forEach(([label,url])=>{
+      const link=document.createElement("a");
+      link.href=url;link.textContent=label;
+      suggestions.appendChild(link);
+    });
+    suggestions.hidden=matches.length===0;
+    input.setAttribute("aria-expanded",String(matches.length>0));
+  }
+  input.addEventListener("input",renderSuggestions);
+  input.addEventListener("keydown",event=>{
+    if(event.key==="ArrowDown"&&!suggestions.hidden){
+      event.preventDefault();suggestions.querySelector("a")?.focus();
+    }
+  });
+  suggestions.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){event.preventDefault();suggestions.hidden=true;input.focus();}
+  });
+  document.addEventListener("pointerdown",event=>{
+    if(!form.contains(event.target)){suggestions.hidden=true;input.setAttribute("aria-expanded","false");}
   });
   const status=document.createElement("span");
   status.className="premium-sr-only";status.setAttribute("role","status");form.appendChild(status);
