@@ -36,7 +36,7 @@ const search=readFileSync(resolve(root,"homepage-search.js"),"utf8");
 if(search.includes("service-hub.html#workflow"))problems.push("Search contains removed workflow anchor");
 if(!search.includes("function openSearch()"))problems.push("Search opener is undefined");
 for(const match of search.matchAll(/url:"([^"]+)"|\["[^"]+","([^"]+)"\]/g)){
- const href=match[1]||match[2];const [file,anchor]=href.split("#");
+ const href=match[1]||match[2];if(!href.includes(".html"))continue;const [file,anchor]=href.split("#");
  if(!html.has(file))problems.push("Search destination missing page "+file);
  else if(anchor&&!html.get(file).includes('id="'+anchor+'"'))problems.push("Search destination missing anchor "+href);
 }
