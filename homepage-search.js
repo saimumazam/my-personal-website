@@ -10,7 +10,8 @@
     {terms:["pathology","test catalogue","test list"],url:"pathology-tests.html"},
     {terms:["healthcare","health","patient","care"],url:"healthcare.html"},
     {terms:["feedback","reviews"],url:"service-hub.html#reviews"},
-    {terms:["faq","questions","how it works","process"],url:"service-hub.html#faq"},
+    {terms:["faq","questions","frequently asked"],url:"service-hub.html#faq"},
+    {terms:["how it works","process","workflow","steps"],url:"service-hub.html#workflow"},
     {terms:["contact","whatsapp","email"],url:"index.html#contact"},
     {terms:["services","support"],url:"service-hub.html"},
     {terms:["about","profile"],url:"about.html"},
@@ -25,7 +26,7 @@
   });
   input.addEventListener("keydown",function(event){
     if(event.key==="Escape"&&isCompact()){
-      form.classList.remove("search-open");suggestions.hidden=true;input.blur();button?.focus();
+      form.classList.remove("search-open");suggestions.hidden=true;input.setAttribute("aria-expanded","false");input.blur();button?.focus();
     }
   });
   document.addEventListener("pointerdown",function(event){
@@ -45,7 +46,13 @@
     ["Laboratory Information","laboratory.html"],
     ["Pathology Catalogue","pathology-tests.html"],
     ["Services & Support","service-hub.html"],
-    ["Contact Us","index.html#contact"]
+    ["Contact Us","index.html#contact"],
+    ["Frequently Asked Questions","service-hub.html#faq"],
+    ["How It Works","service-hub.html#workflow"],
+    ["Patient Feedback","service-hub.html#reviews"],
+    ["Service Areas","service-areas.html"],
+    ["About","about.html"],
+    ["Resources & Projects","projects.html"]
   ];
   function renderSuggestions(){
     const q=input.value.trim().toLowerCase();
@@ -67,7 +74,12 @@
     }
   });
   suggestions.addEventListener("keydown",event=>{
-    if(event.key==="Escape"){event.preventDefault();suggestions.hidden=true;input.focus();}
+    if(event.key==="Escape"){event.preventDefault();suggestions.hidden=true;input.setAttribute("aria-expanded","false");input.focus();}
+    if(event.key==="ArrowDown"||event.key==="ArrowUp"){
+      const links=Array.from(suggestions.querySelectorAll("a"));
+      const index=links.indexOf(document.activeElement);
+      if(index>=0){event.preventDefault();const next=index+(event.key==="ArrowDown"?1:-1);if(next<0){input.focus();}else{links[Math.min(next,links.length-1)]?.focus();}}
+    }
   });
   document.addEventListener("pointerdown",event=>{
     if(!form.contains(event.target)){suggestions.hidden=true;input.setAttribute("aria-expanded","false");}
