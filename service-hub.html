@@ -852,6 +852,16 @@ html { scroll-padding-top: 100px; }
   .premium-hub-main .luxury-service-grid>a{padding:24px!important}
 }
 
+/* v19.7: booking-first service hub; no overlapping duplicate service cards. */
+#main-content{display:block!important;width:100%!important;height:auto!important;min-height:0!important;position:relative!important;overflow:visible!important}
+#main-content #booking{display:block!important;position:relative!important;clear:both!important;width:100%!important;height:auto!important;min-height:0!important;margin:0 auto!important;padding:clamp(35px,5vw,65px) 16px!important}
+#main-content #booking>.premium-section-heading{max-width:760px;margin:0 auto 28px!important;text-align:center}
+#main-content #booking>.premium-section-heading h1{color:#ffe4ab!important;font-size:clamp(28px,5vw,44px)!important;line-height:1.2!important;margin:10px 0 16px!important}
+#main-content #booking>.premium-section-heading p{color:#d3e3ec;line-height:1.7}
+#main-content #booking>.about{max-width:650px;margin:0 auto!important}
+#main-content #booking>.project{margin:28px auto!important;max-width:600px!important}
+@media(max-width:600px){#main-content #booking{padding:34px 16px 48px!important}}
+
 /* v18.5: small-screen form usability and long-text overflow protection */
 #homeBookingForm, #feedbackForm {min-width:0;max-width:100%}
 #homeBookingForm input, #homeBookingForm textarea,
@@ -900,14 +910,13 @@ html { scroll-padding-top: 100px; }
     </div>
   </div>
 </header>
-<main class="premium-hub-main" id="main-content" tabindex="-1"><div class="premium-section-heading"><span class="premium-eyebrow">SERVICES & SUPPORT</span><h1>Healthcare Services & Patient Support</h1><p>Explore services, request home collection, understand the process and share feedback—all in one dedicated place.</p></div><div class="luxury-services"><div class="section-heading"><span>EXPLORE OUR SERVICES</span><h2>Dedicated to Your Wellbeing</h2><p>Professional healthcare support, tailored around your convenience.</p></div><div class="luxury-service-grid">
-  <a href="healthcare.html" aria-label="Explore healthcare support"><span class="service-card-top"><span class="service-symbol" aria-hidden="true">✦</span><span class="service-index">SERVICE 01</span></span><h3>Healthcare Support</h3><p>Thoughtful, patient-focused assistance for home sample collection and healthcare coordination.</p><span class="service-arrow">Explore Healthcare <span aria-hidden="true">↗</span></span></a>
-  <a href="laboratory.html" aria-label="Explore laboratory services"><span class="service-card-top"><span class="service-symbol" aria-hidden="true">⌕</span><span class="service-index">SERVICE 02</span></span><h3>Laboratory Services</h3><p>Clear guidance and practical coordination with diagnostic laboratory services.</p><span class="service-arrow">Explore Laboratory <span aria-hidden="true">↗</span></span></a>
-  <a href="pathology-tests.html" aria-label="Explore pathology catalogue"><span class="service-card-top"><span class="service-symbol" aria-hidden="true">◇</span><span class="service-index">SERVICE 03</span></span><h3>Pathology Catalogue</h3><p>A dedicated space for future test information. The catalogue is currently being prepared.</p><span class="service-arrow">View Catalogue <span aria-hidden="true">↗</span></span></a>
-</div></div>
-</main>
-<section id="booking">
-  <h2>Request Home Sample Collection</h2>
+<main id="main-content" tabindex="-1">
+<section id="booking" class="premium-hub-booking">
+  <div class="premium-section-heading">
+    <span class="premium-eyebrow">SERVICES &amp; PATIENT SUPPORT</span>
+    <h1>Request Home Sample Collection</h1>
+    <p>Send a collection request through WhatsApp. We will confirm availability and details after reviewing your message.</p>
+  </div>
 
   <div class="about">
     <p>Enter your preferred collection details, then review and send your request through WhatsApp. Your booking is confirmed only after availability is checked and you receive a reply.</p>
@@ -950,6 +959,7 @@ html { scroll-padding-top: 100px; }
     </form>
   </div>
 </section>
+</main>
 
 <script>
 const collectionDateInput = document.getElementById("collectionDate");
