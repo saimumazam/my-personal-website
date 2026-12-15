@@ -812,7 +812,7 @@ html { scroll-padding-top: 100px; }
 </style>
 <link rel="stylesheet" href="theme.css?v=20261215-luxury2">
 <link rel="stylesheet" href="brand.css?v=20261215-luxury8">
-<link rel="stylesheet" href="premium-v12.css?v=20261215p">
+<link rel="stylesheet" href="premium-v12.css?v=20261215q">
 </head>
 
 <body>
@@ -837,8 +837,8 @@ html { scroll-padding-top: 100px; }
 <section id="contact" class="premium-contact-section">
   <div class="premium-section-heading"><span class="premium-eyebrow">LET'S STAY CONNECTED</span><h2>Get in Touch</h2><p>Have a question about home collection or diagnostic support? Choose the most convenient way to reach out.</p></div>
   <div class="premium-contact-grid">
-    <a class="premium-contact-card premium-contact-primary" href="https://wa.me/917797911282" target="_blank" rel="noopener noreferrer"><span class="premium-contact-icon" aria-hidden="true">✉</span><span class="premium-contact-label">DIRECT MESSAGE</span><strong>Chat on WhatsApp</strong><span>Ask about availability, bookings and service coordination.</span><span class="premium-contact-arrow">Start a conversation ↗</span></a>
-    <a class="premium-contact-card" href="mailto:saimumazam@gmail.com"><span class="premium-contact-icon" aria-hidden="true">@</span><span class="premium-contact-label">EMAIL</span><strong>Send an Email</strong><span>For general enquiries and professional communication.</span><span class="premium-contact-arrow">Write an email ↗</span></a>
+    <a class="premium-contact-card premium-contact-primary" href="https://wa.me/917797911282" target="_blank" rel="noopener noreferrer"><span class="premium-contact-icon" aria-hidden="true">☏</span><span class="premium-contact-label">DIRECT MESSAGE</span><strong>Chat on WhatsApp</strong><span>Ask about availability, bookings and service coordination.</span><span class="premium-contact-arrow">Get quick support →</span></a>
+    <a class="premium-contact-card" href="mailto:saimumazam@gmail.com"><span class="premium-contact-icon" aria-hidden="true">✉</span><span class="premium-contact-label">EMAIL</span><strong>Send an Email</strong><span>For general enquiries and professional communication.</span><span class="premium-contact-arrow">Write to us directly →</span></a>
   </div>
   <div class="premium-social-links" aria-label="Social profiles"><span>FOLLOW & CONNECT</span><a href="https://www.facebook.com/share/199oMXA192/" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a href="https://www.instagram.com/i_am_saimum/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://github.com/saimumazam" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
 </section>
@@ -875,12 +875,14 @@ document.addEventListener("click", (event) => {
   if (!event.target.closest(".menu-wrap") || event.target.closest(".menu-panel a")) {
     menu.classList.remove("show");
     toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation menu");
   }
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     document.getElementById("siteMenu")?.classList.remove("show");
     document.querySelector(".menu-toggle")?.setAttribute("aria-expanded", "false");
+    document.querySelector(".menu-toggle")?.setAttribute("aria-label", "Open navigation menu");
   }
 });
 document.getElementById("year").textContent =
