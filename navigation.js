@@ -6,13 +6,27 @@
     if (!menu || !toggle) return;
 
     const currentPage = window.location.pathname.split("/").pop() || "index.html";
-    document.querySelectorAll(".desktop-navigation a, .premium-reference-nav a, #siteMenu a").forEach(function (link) {
+    // Mark the current destination consistently across desktop, mobile and section menus.
+    document.querySelectorAll(".desktop-navigation a, .premium-reference-nav a, .site-page-nav a, #siteMenu a").forEach(function (link) {
       const href = link.getAttribute("href") || "";
       const destination = href.split("#")[0].split("?")[0] || "index.html";
-      if (destination === currentPage && !href.includes("#")) {
+      const isPageLink = !href.includes("#");
+      const isCurrent = destination === currentPage && isPageLink;
+      if (isCurrent) {
         link.setAttribute("aria-current", "page");
+      } else if (link.getAttribute("aria-current") === "page") {
+        link.removeAttribute("aria-current");
       }
     });
+
+    // On phones, reveal the active page without moving the main document.
+    const pageNav = document.querySelector(".site-page-nav");
+    const activePageLink = pageNav?.querySelector('a[aria-current="page"]');
+    if (pageNav && activePageLink) {
+      const linkLeft = activePageLink.offsetLeft - pageNav.offsetLeft;
+      const target = Math.max(0, linkLeft - (pageNav.clientWidth - activePageLink.offsetWidth) / 2);
+      pageNav.scrollLeft = target;
+    }
 
     function closeMenu(restoreFocus) {
       menu.classList.remove("show");
