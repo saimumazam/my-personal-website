@@ -853,6 +853,31 @@ html { scroll-padding-top: 100px; }
   #reviews .premium-feedback-layout{gap:16px!important}
 }
 
+/* v20: isolate service hub from legacy page-wide layouts and keep content readable. */
+body:has(#homeBookingForm) main#main-content{display:block!important;max-width:none!important;width:100%!important;min-height:0!important;height:auto!important;overflow:visible!important;padding:0!important;margin:0!important}
+body:has(#homeBookingForm) main#main-content>section{display:block!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;transform:none!important}
+body:has(#homeBookingForm) main#main-content #booking{padding:clamp(36px,5vw,64px) clamp(16px,4vw,50px)!important}
+body:has(#homeBookingForm) main#main-content #reviews,
+body:has(#homeBookingForm) main#main-content #faq{padding:clamp(44px,6vw,70px) clamp(16px,4vw,50px)!important}
+body:has(#homeBookingForm) #booking .project,
+body:has(#homeBookingForm) #reviews .project{width:100%!important;max-width:650px!important;margin:24px auto!important;min-width:0!important}
+body:has(#homeBookingForm) #reviews .premium-feedback-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;max-width:650px!important;margin:0 auto!important}
+body:has(#homeBookingForm) #reviews .premium-feedback-aside{min-width:0!important}
+body:has(#homeBookingForm) #booking .premium-section-heading,
+body:has(#homeBookingForm) #reviews .premium-section-heading,
+body:has(#homeBookingForm) #faq .premium-section-heading{position:static!important;transform:none!important;height:auto!important;max-width:760px!important;margin:0 auto 25px!important}
+body:has(#homeBookingForm) #booking .premium-section-heading h1{font-size:clamp(28px,4.5vw,44px)!important;line-height:1.2!important}
+body:has(#homeBookingForm) #booking .about{max-width:650px!important}
+body:has(#homeBookingForm) #booking .about p{margin-bottom:12px!important}
+body:has(#homeBookingForm) #booking form,
+body:has(#homeBookingForm) #reviews form{min-width:0!important;width:100%!important}
+body:has(#homeBookingForm) #booking input,
+body:has(#homeBookingForm) #booking textarea,
+body:has(#homeBookingForm) #reviews input,
+body:has(#homeBookingForm) #reviews textarea,
+body:has(#homeBookingForm) #reviews select{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;font-size:16px!important}
+@media(max-width:600px){body:has(#homeBookingForm) #booking .project,body:has(#homeBookingForm) #reviews .project{padding:20px 16px!important}}
+
 /* v18.5: small-screen form usability and long-text overflow protection */
 #homeBookingForm, #feedbackForm {min-width:0;max-width:100%}
 #homeBookingForm input, #homeBookingForm textarea,
@@ -950,7 +975,6 @@ html { scroll-padding-top: 100px; }
     </form>
   </div>
 </section>
-</main>
 
 <script>
 const collectionDateInput = document.getElementById("collectionDate");
@@ -1075,7 +1099,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
       <p class="form-character-count" id="feedbackCounter" aria-live="off">0 / 1200 characters</p>
       <button type="submit" class="contact-btn"
         style="width:100%;border:none;cursor:pointer;">
-        Send Feedback on WhatsApp
+        Review Feedback on WhatsApp
       </button>
 
       <button type="reset" class="form-clear-btn" aria-label="Clear all feedback form fields">Clear Form</button>
@@ -1137,19 +1161,8 @@ document.getElementById("feedbackForm").addEventListener("submit", function(e) {
 
 
 
-<section id="explore" class="premium-home-directory">
-  <div class="premium-section-heading"><span class="premium-eyebrow">EXPLORE THE WEBSITE</span><h2>Everything in Its Place</h2><p>Find the information you need on a dedicated page, without scrolling through a crowded homepage.</p></div>
-  <div class="premium-home-directory-grid">
-    <a href="about.html"><span class="directory-icon" aria-hidden="true">✦</span><span><strong>About Me</strong><small>Background & introduction</small></span><span aria-hidden="true">↗</span></a>
-    <a href="experience.html"><span class="directory-icon" aria-hidden="true">◷</span><span><strong>Experience</strong><small>Professional journey</small></span><span aria-hidden="true">↗</span></a>
-    <a href="professional-skills.html"><span class="directory-icon" aria-hidden="true">✧</span><span><strong>Professional Skills</strong><small>Healthcare capabilities</small></span><span aria-hidden="true">↗</span></a>
-    <a href="highlights.html"><span class="directory-icon" aria-hidden="true">◇</span><span><strong>Highlights</strong><small>Key areas of focus</small></span><span aria-hidden="true">↗</span></a>
-    <a href="skills.html"><span class="directory-icon" aria-hidden="true">⌘</span><span><strong>Skills & Interests</strong><small>Technology & creativity</small></span><span aria-hidden="true">↗</span></a>
-    <a href="projects.html"><span class="directory-icon" aria-hidden="true">▣</span><span><strong>My Projects</strong><small>Digital work & ideas</small></span><span aria-hidden="true">↗</span></a>
-    <a href="service-areas.html"><span class="directory-icon" aria-hidden="true">⌖</span><span><strong>Service Areas</strong><small>Collection locations</small></span><span aria-hidden="true">↗</span></a>
-    <a href="pathology-tests.html"><span class="directory-icon" aria-hidden="true">＋</span><span><strong>Pathology Catalogue</strong><small>Test information page</small></span><span aria-hidden="true">↗</span></a>
-  </div>
-</section>
+
+</main>
 <footer class="premium-footer">
   <div class="premium-footer-grid">
     <div class="premium-footer-brand">
