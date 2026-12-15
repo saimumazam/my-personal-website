@@ -904,7 +904,7 @@ html { scroll-padding-top: 100px; }
     <form id="homeBookingForm">
 
       <label for="patientName">Patient Name</label>
-      <input type="text" id="patientName" autocomplete="name" required
+      <input type="text" id="patientName" autocomplete="name" maxlength="80" required
         placeholder="Enter your full name"
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
@@ -919,7 +919,7 @@ html { scroll-padding-top: 100px; }
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
       <label for="patientAddress">Full Address / Location</label>
-      <textarea id="patientAddress" autocomplete="street-address" required
+      <textarea id="patientAddress" autocomplete="street-address" maxlength="400" required
         placeholder="Enter your complete address"
         style="width:100%;padding:13px;margin:8px 0 20px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;min-height:90px;"></textarea>
 
@@ -1023,7 +1023,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
     <form id="feedbackForm">
 
       <label for="reviewName">Patient Name</label>
-      <input type="text" id="reviewName"
+      <input type="text" id="reviewName" maxlength="80" autocomplete="name"
         required placeholder="Enter your name"
         style="width:100%;padding:13px;margin:8px 0 16px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;">
 
@@ -1039,7 +1039,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
       </select>
 
       <label for="reviewMessage">Your Feedback</label>
-      <textarea id="reviewMessage" required
+      <textarea id="reviewMessage" required maxlength="1200" minlength="10"
         placeholder="Share your experience..."
         style="width:100%;padding:13px;margin:8px 0 20px;border-radius:10px;border:1px solid #d4af37;background:#17223a;color:white;min-height:110px;"></textarea>
 
@@ -1048,7 +1048,7 @@ document.getElementById("homeBookingForm").addEventListener("submit", function(e
         Send Feedback on WhatsApp
       </button>
 
-      <p class="form-privacy-note">Submitting opens WhatsApp. Please avoid including sensitive medical details in feedback.</p>
+      <p class="form-privacy-note">This opens WhatsApp with your feedback ready to send. Please do not include medical reports or other sensitive health details.</p>
     </form>
   </div>
 </section>
@@ -1060,7 +1060,7 @@ document.getElementById("feedbackForm").addEventListener("submit", function(e) {
   const name = document.getElementById("reviewName").value.trim();
   const rating = document.getElementById("reviewRating").value;
   const feedback = document.getElementById("reviewMessage").value.trim();
-  if (!name || !rating || !feedback) return;
+  if (!name || !rating || feedback.length < 10) { alert("Please enter your name, rating, and at least 10 characters of feedback."); return; }
   const message = ["Patient Feedback", "", "Name: " + name, "Rating: " + rating, "Feedback: " + feedback].join("\n");
   window.location.assign("https://wa.me/917797911282?text=" + encodeURIComponent(message));
 });
