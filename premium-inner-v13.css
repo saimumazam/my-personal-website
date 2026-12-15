@@ -28,3 +28,24 @@ body.premium-inner-page .premium-inner-eyebrow{display:block;color:#f0d08c;font-
 @media(max-width:900px){body.premium-inner-page .site-header .desktop-navigation{display:none!important}body.premium-inner-page .site-header .menu-wrap{display:block!important}body.premium-inner-page .site-header .menu-panel{position:absolute;right:12px;top:calc(100% + 6px);width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 90px)}}
 @media(max-width:520px){body.premium-inner-page .site-header{min-height:66px;padding:11px 13px!important;gap:7px!important}body.premium-inner-page .site-header .signature-logo{font-size:24px!important}body.premium-inner-page .site-header .header-booking{font-size:10px!important;padding:9px!important}body.premium-inner-page .site-header .nav-actions{gap:6px}body.premium-inner-page .site-header .menu-panel{right:8px;width:calc(100vw - 16px)}body.premium-inner-page .container,body.premium-inner-page .lab-page{padding-left:16px!important;padding-right:16px!important}html,body{max-width:100%;overflow-x:clip}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+
+/* v13.2 — shared inner-page components for remaining site pages */
+body.premium-inner-page .pathology-page{width:min(100%,1200px)!important;max-width:1200px!important;margin:auto!important;padding:clamp(32px,5vw,65px) clamp(17px,4vw,38px) 75px!important}
+body.premium-inner-page .subtitle{color:#d1e1eb!important;font-size:16px;line-height:1.8;max-width:760px;margin-left:auto;margin-right:auto}
+body.premium-inner-page .highlight,body.premium-inner-page .skill-card,body.premium-inner-page .project-card,body.premium-inner-page .note,body.premium-inner-page .pathology-heading{background:linear-gradient(145deg,#153d51,#0a2638)!important;border:1px solid #e2bf775e!important;border-radius:21px!important;box-shadow:0 14px 35px #0003!important}
+body.premium-inner-page .skill-card,body.premium-inner-page .project-card{padding:clamp(21px,3vw,31px)!important}
+body.premium-inner-page .skill-card h2,body.premium-inner-page .skill-card h3,body.premium-inner-page .project-card h2,body.premium-inner-page .project-card h3{color:#ffe3a4!important}
+body.premium-inner-page .skills-grid,body.premium-inner-page .projects-grid{gap:19px!important}
+body.premium-inner-page .tag{background:#f0cb8419!important;border:1px solid #e2bd775e!important;color:#ffe4ad!important}
+body.premium-inner-page .back,body.premium-inner-page .pathology-back{display:inline-flex!important;align-items:center;gap:8px;border:1px solid #e7c37d75!important;background:#e5be7916!important;color:#ffe0a0!important;border-radius:12px!important;padding:11px 17px!important;text-decoration:none!important;font-weight:750}
+body.premium-inner-page .pathology-heading{padding:clamp(26px,4vw,45px)!important;text-align:center}
+body.premium-inner-page .pathology-heading h1{margin-bottom:12px}
+body.premium-inner-page .pathology-table-wrap{overflow-x:auto;border:1px solid #e0bb7859!important;border-radius:18px!important;background:#0b273a!important}
+body.premium-inner-page .pathology-table-wrap table{width:100%;border-collapse:collapse}
+body.premium-inner-page .pathology-table-wrap th{background:#174258!important;color:#ffe1a2!important}
+body.premium-inner-page .pathology-table-wrap td{color:#e0ebf1!important}
+body.premium-inner-page .pathology-table-wrap th,body.premium-inner-page .pathology-table-wrap td{padding:13px 15px;border-bottom:1px solid #e0bd7733}
+body.premium-inner-page .area-grid{gap:10px!important}
+body.premium-inner-page iframe{max-width:100%}
+@media(max-width:600px){body.premium-inner-page .pathology-page{padding:28px 16px 60px!important}body.premium-inner-page .pathology-table-wrap{max-width:100%}}
