@@ -1,0 +1,58 @@
+/* Premium redesign v12 — focused, mobile-first homepage design system */
+:root{--lux-bg:#061421;--lux-surface:#0d273a;--lux-gold:#e7bf70;--lux-cream:#fff4dc;--lux-muted:#c5d6e1}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--lux-bg)!important;color:#f3f7fa!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+.site-header{position:sticky!important;top:0;z-index:9999!important;background:rgba(4,18,30,.97)!important;border-bottom:1px solid rgba(231,191,112,.24)!important;box-shadow:0 8px 32px #0005!important;backdrop-filter:blur(18px)}
+.site-header .header-booking{background:linear-gradient(125deg,#f6dd9e,#d5a44b)!important;color:#142130!important;border:0!important;border-radius:999px!important;font-weight:800!important;white-space:nowrap}
+.site-header .menu-toggle{background:#142d41!important;border:1px solid #b99151!important;border-radius:12px!important;color:#ffe1a3!important}
+.site-header .menu-panel{background:#091f31!important;border:1px solid #b99151!important;border-radius:16px!important}
+.site-header .menu-panel a{border-bottom:1px solid #ffffff14!important}
+.site-header [aria-current="page"]{color:#ffdf94!important}
+.glass-home{max-width:none!important;padding:34px clamp(16px,5vw,72px) 65px!important;background:radial-gradient(ellipse at 84% 8%,#1b4961 0,transparent 47%),linear-gradient(145deg,#061522,#0a2336 58%,#051421)!important}
+.glass-home .luxury-intro{margin:0 auto 24px!important;color:#f4cf83!important;font-size:11px!important;letter-spacing:.2em!important}
+.glass-home .glass-hero{position:relative!important;display:flex!important;align-items:center!important;min-height:570px!important;padding:clamp(30px,6vw,88px)!important;border:1px solid rgba(235,192,109,.38)!important;border-radius:30px!important;overflow:hidden!important;background:linear-gradient(90deg,rgba(3,16,29,.96) 0%,rgba(4,21,36,.87) 43%,rgba(4,21,36,.30) 100%),url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat!important;box-shadow:0 30px 80px #0008!important}
+.glass-home .glass-hero::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,transparent,#edc675,transparent)}
+.glass-home .glass-content{position:relative!important;z-index:1!important;max-width:760px!important;text-align:left!important;margin:0!important;padding:0!important}
+.glass-home .glass-content>span{display:inline-block!important;padding:8px 14px!important;border:1px solid #f3cf8055!important;border-radius:999px!important;background:#081f32cc!important;color:#ffe09b!important;font-size:11px!important;letter-spacing:.15em!important;font-weight:800!important}
+.glass-home .glass-content h1{font-size:clamp(38px,5.7vw,78px)!important;line-height:1.08!important;letter-spacing:-.04em!important;color:#fff9eb!important;text-shadow:0 5px 30px #0008!important;margin:26px 0 22px!important;max-width:760px!important}
+.glass-home .glass-content h1 em{color:#f2c976!important;display:inline!important}
+.glass-home .glass-content p{font-size:clamp(16px,1.7vw,20px)!important;line-height:1.8!important;max-width:580px!important;color:#e3edf4!important;margin:0 0 26px!important}
+.glass-home .glass-content .glass-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:6px 10px 6px 0!important;padding:15px 22px!important;border-radius:12px!important;border:1px solid #f4d087!important;background:linear-gradient(120deg,#f3d994,#d4a54e)!important;color:#0a1c2b!important;font-weight:800!important;font-size:14px!important;text-decoration:none!important;box-shadow:0 10px 25px #0005!important}
+.glass-home .glass-content .hero-booking-link{background:#092438dc!important;color:#ffe1a4!important}
+.glass-home .glass-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;margin:25px 0 0!important}
+.glass-home .glass-card{padding:30px!important;min-width:0!important;border-radius:22px!important;border:1px solid #d7af6455!important;background:linear-gradient(135deg,#12384e,#092033)!important;box-shadow:0 14px 36px #0004!important;text-align:left!important}
+.glass-home .glass-card h2{text-align:left!important;color:#f8dc9e!important;font-size:27px!important;margin:10px 0!important}
+.glass-home .glass-card p{color:#d3e0e9!important;font-size:15px!important;line-height:1.75!important}
+.glass-home .glass-card .glass-button{display:inline-block!important;margin-top:18px!important;padding:11px 0!important;color:#f7d58a!important;background:transparent!important;border:0!important;text-decoration:none!important;font-weight:800!important}
+.luxury-services{margin-top:78px!important}
+.luxury-services .section-heading h2{color:#fff2d6!important}
+.luxury-service-grid>a{border-radius:22px!important}
+body>section:not(.glass-hero){padding:clamp(48px,6vw,82px) clamp(16px,5vw,72px)!important;background:linear-gradient(160deg,#071a2a,#0b2537)!important;border-top:1px solid #e7bf7020!important}
+body>section:nth-of-type(even){background:#071b2b!important}
+body>section>h2{font-size:clamp(27px,3.4vw,42px)!important;line-height:1.2!important;color:#f7d991!important;margin-bottom:24px!important}
+body>section .project,body>section .skill{background:linear-gradient(145deg,#12364b,#0a2133)!important;border:1px solid #d8b16a55!important;border-radius:20px!important;box-shadow:0 12px 32px #0004!important;padding:clamp(22px,3vw,34px)!important;color:#e5eef5!important}
+#booking .project,#reviews .project{width:100%!important;max-width:650px!important;margin:26px auto!important}
+#booking form,#reviews form{display:grid!important;gap:5px!important}
+#booking form label,#reviews form label{display:block!important;color:#ffe0a0!important;font-size:14px!important;font-weight:750!important}
+#booking form input,#booking form textarea,#reviews form input,#reviews form textarea,#reviews form select{background:#061b2b!important;border:1px solid #bd985c!important;border-radius:12px!important;color:#fff!important;font-size:16px!important;min-height:49px!important}
+#booking form input:focus,#booking form textarea:focus,#reviews form input:focus,#reviews form textarea:focus,#reviews form select:focus{outline:2px solid #f5d58f!important;outline-offset:2px}
+#booking form button,#reviews form button{background:linear-gradient(120deg,#f5da98,#d8aa56)!important;color:#0a1c2b!important;border:0!important;border-radius:12px!important;font-weight:850!important;min-height:54px!important}
+.form-privacy-note{color:#c6d5df!important;line-height:1.6!important}
+#feedback{display:block;scroll-margin-top:90px}
+@media(max-width:760px){
+ .glass-home{padding:18px 13px 45px!important}
+ .glass-home .luxury-intro{font-size:9px!important;letter-spacing:.07em!important;margin:6px auto 16px!important}
+ .glass-home .glass-hero{min-height:540px!important;padding:32px 23px!important;border-radius:22px!important;background:linear-gradient(180deg,rgba(3,17,29,.90),rgba(3,17,29,.86) 58%,rgba(3,17,29,.64)),url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80") 55% center/cover no-repeat!important}
+ .glass-home .glass-content h1{font-size:clamp(35px,9.1vw,56px)!important;letter-spacing:-.035em!important;margin:24px 0 18px!important}
+ .glass-home .glass-content p{font-size:15px!important;line-height:1.75!important}
+ .glass-home .glass-content .glass-button{display:flex!important;width:100%!important;max-width:330px!important;margin:9px 0!important;padding:14px!important}
+ .glass-home .glass-grid{grid-template-columns:1fr!important;gap:14px!important}
+ .glass-home .glass-card{padding:24px!important}
+ .luxury-services{margin-top:52px!important}
+ .luxury-service-grid{grid-template-columns:1fr!important}
+ .site-header .header-booking{font-size:11px!important;padding:10px!important}
+ .site-header .signature-logo{font-size:25px!important}
+ body>section:not(.glass-hero){padding:48px 16px!important}
+}
+@media(max-width:370px){.site-header .header-booking{font-size:10px!important;padding:8px!important}.site-header .signature-logo{font-size:22px!important}.glass-home .glass-content h1{font-size:34px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
