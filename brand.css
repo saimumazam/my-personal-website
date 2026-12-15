@@ -215,3 +215,48 @@ body>section .contact-btn,body>section .btn{background:linear-gradient(120deg,#f
  .glass-home .glass-card{padding:25px!important;min-height:0!important}
  body>section{padding:40px 16px!important}
 }
+
+
+/* Luxury navigation and homepage v3 */
+.site-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:22px!important;padding:15px clamp(16px,4vw,70px)!important}
+.site-header .signature-logo{flex-shrink:0}
+.desktop-navigation{display:flex!important;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,25px);width:auto!important;max-width:none!important;margin:0!important;padding:0!important;flex-wrap:nowrap}
+.desktop-navigation a{color:#e9edf3!important;font-size:13px!important;font-weight:600!important;white-space:nowrap;padding:9px 3px!important;margin:0!important;border-radius:0!important;letter-spacing:.025em;text-decoration:none}
+.desktop-navigation a:hover,.desktop-navigation a.active{color:#f2d17f!important;border-bottom:2px solid #e6bc58}
+.site-header .nav-actions{width:auto!important;justify-content:flex-end}
+.header-booking{display:inline-flex;align-items:center;gap:10px;padding:12px 19px;border-radius:999px;background:linear-gradient(120deg,#ffe8a4,#dfb447);color:#071a2c!important;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap}
+.site-header .menu-toggle{font-size:20px!important;min-width:45px;min-height:45px}
+.site-header .menu-panel{right:0;top:calc(100% + 12px);width:min(320px,calc(100vw - 24px));padding:10px;border-radius:16px;max-height:min(75vh,640px);overflow-y:auto}
+.site-header .menu-panel a{padding:12px 16px;border-radius:10px;font-size:14px}
+.site-header .menu-panel a:hover{background:#173953;color:#ffe4a0}
+.luxury-intro{display:flex;align-items:center;justify-content:center;gap:18px;color:#e5c375;font-size:10px;letter-spacing:.23em;font-weight:700;margin:8px 0 24px;text-align:center}
+.intro-line{width:clamp(20px,8vw,90px);height:1px;background:linear-gradient(90deg,transparent,#c8a457,transparent)}
+.glass-home .glass-content h1 em{font-style:normal;color:#f5d37e;text-shadow:0 4px 22px #0007}
+.glass-home .glass-card .card-number{font-size:11px;color:#f2d17f;letter-spacing:.18em;font-weight:700;display:block;margin-bottom:18px}
+.luxury-services{margin-top:clamp(55px,7vw,100px)}
+.luxury-services .section-heading{text-align:center;margin-bottom:32px}
+.luxury-services .section-heading span{color:#f0cc74;font-size:11px;letter-spacing:.22em;font-weight:700}
+.luxury-services .section-heading h2{color:#fff4d6;font-size:clamp(28px,4vw,45px);margin:12px 0}
+.luxury-services .section-heading p{color:#cbdce9;font-size:16px}
+.luxury-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.luxury-service-grid>a{display:flex;flex-direction:column;align-items:flex-start;min-height:270px;padding:clamp(22px,2.7vw,36px);border:1px solid rgba(233,191,92,.48);border-radius:22px;background:linear-gradient(145deg,#143c59,#071b30);text-decoration:none;color:#eaf1f8;box-shadow:0 18px 36px #0004;transition:transform .25s,border-color .25s}
+.luxury-service-grid>a:hover{transform:translateY(-5px);border-color:#ffe39a}
+.luxury-service-grid .service-symbol{display:grid;place-items:center;width:54px;height:54px;border:1px solid #c8a65d;border-radius:16px;color:#ffe09a;font-size:28px;margin-bottom:20px}
+.luxury-service-grid h3{color:#ffe3a0;font-size:21px;line-height:1.3;margin-bottom:10px}
+.luxury-service-grid p{color:#d7e3ef;font-size:14px;line-height:1.7}
+.luxury-service-grid .service-arrow{color:#f0c970;margin-top:auto;padding-top:20px;font-size:13px;font-weight:700}
+@media(max-width:1100px){.desktop-navigation{display:none!important}}
+@media(max-width:700px){
+ .site-header{min-height:68px!important;padding:11px 12px!important}
+ .site-header .signature-logo{font-size:26px!important}
+ .header-booking{padding:10px 12px;font-size:11px}
+ .site-header .menu-toggle{min-width:42px!important;min-height:42px!important}
+ .luxury-intro{font-size:9px;letter-spacing:.09em;gap:8px;margin:5px 0 18px}
+ .glass-home .glass-hero{min-height:565px!important}
+ .glass-home .glass-content h1{font-size:clamp(34px,8.6vw,50px)!important}
+ .luxury-services{margin-top:52px}
+ .luxury-service-grid{grid-template-columns:1fr;gap:14px}
+ .luxury-service-grid>a{min-height:220px;padding:25px}
+}
+@media(max-width:390px){.header-booking{font-size:10px;padding:9px}.site-header .signature-logo{font-size:23px!important}}
+@media(prefers-reduced-motion:reduce){.luxury-service-grid>a{transition:none}}
