@@ -35,6 +35,12 @@ jobs:
         run: |
           npx --yes lighthouse@12.8.2 http://127.0.0.1:8765/ --only-categories=performance,accessibility,seo,best-practices --chrome-flags="--headless --no-sandbox" --output=json --output-path=test-artifacts/lighthouse-mobile.json
           node -e 'const r=require("./test-artifacts/lighthouse-mobile.json"); console.log(JSON.stringify({score:r.categories.performance.score*100,accessibility:r.categories.accessibility.score*100,seo:r.categories.seo.score*100,bestPractices:r.categories["best-practices"].score*100,LCP:r.audits["largest-contentful-paint"].numericValue,CLS:r.audits["cumulative-layout-shift"].numericValue,TBT:r.audits["total-blocking-time"].numericValue},null,2))'
+      - name: Print actionable Lighthouse findings
+        if: always()
+        run: |
+          if [ -f test-artifacts/lighthouse-mobile.json ]; then
+            node -e 'const r=require("./test-artifacts/lighthouse-mobile.json"); for(const c of ["accessibility","best-practices","seo"]) for(const a of r.categories[c].auditRefs){const v=r.audits[a.id];if(v.score!==null&&v.score<1) console.log(JSON.stringify({category:c,id:a.id,title:v.title,score:v.score,items:(v.details?.items||[]).slice(0,10)}));}'
+          fi
       - name: Archive mobile and desktop screenshots
         if: always()
         uses: actions/upload-artifact@v4
