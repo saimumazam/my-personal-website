@@ -33,8 +33,8 @@ jobs:
       - name: Measure mobile homepage performance (synthetic)
         continue-on-error: true
         run: |
-          npx --yes lighthouse@12.8.2 http://127.0.0.1:8765/ --only-categories=performance --chrome-flags="--headless --no-sandbox" --output=json --output-path=test-artifacts/lighthouse-mobile.json
-          node -e 'const r=require("./test-artifacts/lighthouse-mobile.json"); console.log(JSON.stringify({score:r.categories.performance.score*100,LCP:r.audits["largest-contentful-paint"].numericValue,CLS:r.audits["cumulative-layout-shift"].numericValue,TBT:r.audits["total-blocking-time"].numericValue},null,2))'
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:8765/ --only-categories=performance,accessibility,seo,best-practices --chrome-flags="--headless --no-sandbox" --output=json --output-path=test-artifacts/lighthouse-mobile.json
+          node -e 'const r=require("./test-artifacts/lighthouse-mobile.json"); console.log(JSON.stringify({score:r.categories.performance.score*100,accessibility:r.categories.accessibility.score*100,seo:r.categories.seo.score*100,bestPractices:r.categories["best-practices"].score*100,LCP:r.audits["largest-contentful-paint"].numericValue,CLS:r.audits["cumulative-layout-shift"].numericValue,TBT:r.audits["total-blocking-time"].numericValue},null,2))'
       - name: Archive mobile and desktop screenshots
         if: always()
         uses: actions/upload-artifact@v4
