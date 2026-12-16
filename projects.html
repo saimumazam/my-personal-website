@@ -248,7 +248,9 @@ footer {
 }
 </style>
 <link rel="stylesheet" href="brand.css?v=20261215-v28"><style>body{background:linear-gradient(155deg,#04101f,#0e344f 55%,#04101f)!important;color:#f2f4f8!important}main,.container{max-width:1150px!important;margin-left:auto!important;margin-right:auto!important;padding-left:18px!important;padding-right:18px!important}h1{color:#f3d17e!important;font-size:clamp(32px,5vw,52px)!important}h2,h3{color:#f2d17f!important}.card,.project-card,.skill-card,.service-card,.highlight-card,.experience-card,.area-card{background:linear-gradient(140deg,#153c57,#081d32)!important;border:1px solid rgba(231,190,91,.5)!important;border-radius:20px!important;box-shadow:0 12px 32px #0004}a:focus-visible,button:focus-visible{outline:3px solid #ffe39a;outline-offset:3px}</style><link rel="stylesheet" href="premium-inner-v13.css?v=20261215-v25">
-</head>
+<style>
+.pr4-hero{padding:clamp(24px,5vw,56px);border:1px solid #b58e4566;border-radius:24px;background:linear-gradient(110deg,#071b30,#15465c);text-align:left}.pr4-hero h1{text-align:left;color:#ffe3a0;font-size:clamp(32px,5vw,54px);margin:12px 0}.pr4-hero p{color:#e1eaf5}.pr4-kicker{color:#f3cf80;font-size:11px;letter-spacing:1.6px;font-weight:700}.pr4-action{display:inline-flex;align-items:center;min-height:44px;margin-top:22px;padding:10px 18px;border-radius:10px;background:#f3cf80;color:#071b30;font-weight:700;text-decoration:none}.pr4-heading{margin:32px 0 18px;color:#f3cf80;scroll-margin-top:120px}.container .projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.container .project-card{padding:24px;border-radius:18px;min-width:0}.pr4-icon{color:#f3cf80}.container .note{border:1px solid #b58e4566;border-radius:20px;padding:28px}.pr4-action:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(max-width:850px){.container .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.container .projects-grid{grid-template-columns:1fr}}
+</style></head>
 
 <body class="premium-inner-page">
 <a href="#main-content" class="premium-skip-link">Skip to main content</a>
@@ -259,18 +261,14 @@ footer {
 
 <main id="main-content" tabindex="-1" class="container">
 
-    <h1>My Projects</h1>
+    <section class="pr4-hero"><span class="pr4-kicker">PORTFOLIO • DIGITAL INNOVATION</span><h1>Resources &amp; Projects</h1><p>A collection of my work, healthcare services and creative activities.</p><a href="#featured-projects" class="pr4-action">Explore Projects →</a></section>
 
-    <p class="subtitle">
-        A collection of my work, services and creative activities.
-    </p>
-
-    <h2>🌟 Featured Projects</h2>
+    <h2 id="featured-projects" class="pr4-heading">Featured Projects</h2>
 
     <div class="projects-grid">
 
         <div class="project-card">
-            <div class="icon">🌐</div>
+            <div class="icon pr4-icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></div>
             <h3>Personal Website</h3>
             <p>
                 Designed and developed my personal website
@@ -280,7 +278,7 @@ footer {
         </div>
 
         <div class="project-card">
-            <div class="icon">🩸</div>
+            <div class="icon pr4-icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3C9 8 5 12 5 15a7 7 0 0 0 14 0c0-3-4-7-7-12z"/></svg></div>
             <h3>Blood Sample Collection</h3>
             <p>
                 Healthcare support service focused on
@@ -290,7 +288,7 @@ footer {
         </div>
 
         <div class="project-card">
-            <div class="icon">🔬</div>
+            <div class="icon pr4-icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6M10 3v7L4 20h16l-6-10V3M7 15h10"/></svg></div>
             <h3>Diagnostic Coordination</h3>
             <p>
                 Coordinating diagnostic laboratory
@@ -300,7 +298,7 @@ footer {
         </div>
 
         <div class="project-card">
-            <div class="icon">🏠</div>
+            <div class="icon pr4-icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m3 10 9-7 9 7v11H3zM9 21v-7h6v7"/></svg></div>
             <h3>Home Collection Support</h3>
             <p>
                 Helping patients access sample
@@ -310,7 +308,7 @@ footer {
         </div>
 
         <div class="project-card">
-            <div class="icon">🎨</div>
+            <div class="icon pr4-icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-5 4 4 3-3 5 5"/></svg></div>
             <h3>Digital Poster Design</h3>
             <p>
                 Creating promotional posters and
@@ -322,7 +320,7 @@ footer {
     </div>
 
     <div class="note">
-        <h2>🚀 What's Next?</h2>
+        <h2>What's Next?</h2>
         <p>
             I believe in continuous learning,
             creative thinking and building useful
