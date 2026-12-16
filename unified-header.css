@@ -31,3 +31,18 @@ html body .unified-header .premium-reference-nav a[aria-current=page]::after{con
 html body .site-header.unified-header a.header-booking{font-weight:500!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.15px;border-radius:14px!important;min-height:52px!important}
 html body .site-header.unified-header a.header-booking>span{font-size:0!important;display:inline-block;width:23px;height:23px;flex:none;background:currentColor;mask:url("assets/collection-icon.svg") center/contain no-repeat;-webkit-mask:url("assets/collection-icon.svg") center/contain no-repeat}
 html body .site-header.unified-header .menu-toggle{border-radius:14px!important}
+
+/* Approved champagne-gold liquid glass booking capsule, shared across all pages. */
+html body .site-header.unified-header a.header-booking{
+position:relative!important;isolation:isolate;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-width:210px!important;min-height:52px!important;padding:10px 19px!important;border-radius:999px!important;
+font:500 16px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.1px!important;color:#201706!important;
+background:linear-gradient(180deg,#fff8df 0%,#f8e4a5 28%,#cda13f 65%,#f8d77c 90%,#fff0b8 100%)!important;
+border:2px solid #fff4cf!important;box-shadow:inset 0 2px 5px #fff,inset 0 -3px 6px #fff1b9,0 0 15px #f6c85b65,0 4px 12px #0004!important;
+text-decoration:none!important;transform:none;transition:box-shadow .2s ease,filter .2s ease}
+html body .site-header.unified-header a.header-booking::before{content:none!important}
+html body .site-header.unified-header a.header-booking::after{content:"→"!important;position:static!important;display:inline-block!important;width:auto!important;height:auto!important;background:none!important;color:inherit!important;font-size:21px!important;line-height:1!important;transform:none!important;opacity:1!important}
+html body .site-header.unified-header a.header-booking:hover{filter:brightness(1.06);box-shadow:inset 0 2px 5px #fff,inset 0 -3px 6px #fff1b9,0 0 22px #f6c85b90!important}
+html body .site-header.unified-header a.header-booking:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:800px){html body .site-header.unified-header a.header-booking{min-width:0!important;font-size:14px!important;padding:10px 13px!important;gap:7px!important}}
+@media(max-width:480px){html body .site-header.unified-header a.header-booking{flex:1;min-height:48px!important;font-size:15px!important}}
+@media(prefers-reduced-motion:reduce){html body .site-header.unified-header a.header-booking{transition:none!important}}
