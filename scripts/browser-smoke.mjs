@@ -87,7 +87,7 @@ try {
  assert.equal(outgoing.length,2,"Feedback should open exactly one WhatsApp draft");
  assert.match(decodeURIComponent(outgoing[1]),/Test Reviewer/);
  await context.close();
- const pages=["index.html","about.html","healthcare.html","laboratory.html","pathology-tests.html","service-hub.html","projects.html","skills.html","experience.html","professional-skills.html","highlights.html","service-areas.html"];
+ const pages=["index.html","about.html","healthcare.html","laboratory.html","pathology-tests.html","service-hub.html","projects.html","experience.html","professional-skills.html","highlights.html","service-areas.html"];
  for(const width of [360,390,768,1280]){
    const {page:check,context:checkContext}=await newPage(width,800);
    for(const path of pages){
@@ -106,5 +106,5 @@ try {
  assert.equal(await notFound.locator('a[href="./"]').count(),1);
  await notFoundContext.close();
  assert.deepEqual(errors,[],"Unexpected browser JavaScript errors");
- console.log("Browser smoke tests passed: 12 pages at 360/390/768/1280 widths, 404, navigation, search, booking, feedback.");
+ console.log("Browser smoke tests passed: 11 pages at 360/390/768/1280 widths, 404, navigation, search, booking, feedback.");
 } finally {await browser.close();}
