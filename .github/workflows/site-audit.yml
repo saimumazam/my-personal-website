@@ -30,6 +30,11 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/site-server.log 2>&1 &
           node scripts/browser-smoke.mjs
+      - name: Measure mobile homepage performance (synthetic)
+        continue-on-error: true
+        run: |
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:8765/ --only-categories=performance --chrome-flags="--headless --no-sandbox" --output=json --output-path=test-artifacts/lighthouse-mobile.json
+          node -e 'const r=require("./test-artifacts/lighthouse-mobile.json"); console.log(JSON.stringify({score:r.categories.performance.score*100,LCP:r.audits["largest-contentful-paint"].numericValue,CLS:r.audits["cumulative-layout-shift"].numericValue,TBT:r.audits["total-blocking-time"].numericValue},null,2))'
       - name: Archive mobile and desktop screenshots
         if: always()
         uses: actions/upload-artifact@v4
