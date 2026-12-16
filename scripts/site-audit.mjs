@@ -2,7 +2,7 @@
 import {readFileSync,existsSync} from "node:fs";
 import {resolve,dirname} from "node:path";
 const root=resolve(import.meta.dirname,"..");
-const pages=["index.html","about.html","healthcare.html","laboratory.html","pathology-tests.html","service-hub.html","projects.html","skills.html","experience.html","professional-skills.html","highlights.html","service-areas.html"];
+const pages=["index.html","about.html","healthcare.html","laboratory.html","pathology-tests.html","service-hub.html","projects.html","experience.html","professional-skills.html","highlights.html","service-areas.html"];
 const html=new Map(pages.map(p=>[p,readFileSync(resolve(root,p),"utf8")]));
 const problems=[];
 for(const [page,source] of html){
