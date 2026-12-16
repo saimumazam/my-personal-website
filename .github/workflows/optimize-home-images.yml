@@ -1,0 +1,39 @@
+name: Optimize homepage images
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/optimize-home-images.yml'
+      - 'assets/*.png'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: homepage-image-optimization
+  cancel-in-progress: false
+jobs:
+  optimize:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image encoder
+        run: sudo apt-get update -qq && sudo apt-get install -y webp
+      - name: Encode and verify smaller images
+        run: |
+          set -eu
+          for f in assets/file_00000000d1a08211ae7282532cf273b3.png assets/file_00000000b0fc821194e9d063d45fa185.png; do
+            out="${f%.png}.webp"
+            cwebp -quiet -q 85 "$f" -o "$out"
+            test "$(stat -c%s "$out")" -lt "$(stat -c%s "$f")"
+            dwebp "$out" -o /tmp/verified.png >/dev/null
+            stat -c '%n %s bytes' "$f" "$out"
+          done
+      - name: Save optimized copies without replacing originals
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/*.webp
+          if ! git diff --cached --quiet; then
+            git commit -m 'Add optimized homepage WebP assets'
+            git push
+          fi
