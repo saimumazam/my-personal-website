@@ -37,11 +37,11 @@
   });
   input.addEventListener("keydown",function(event){
     if(event.key==="Escape"){
-      form.classList.remove("search-open");suggestions.hidden=true;empty.hidden=true;input.setAttribute("aria-expanded","false");input.blur();button?.focus();
+      form.classList.remove("search-open");suggestions.hidden=true;empty.hidden=true;input.blur();button?.focus();
     }
   });
   document.addEventListener("pointerdown",function(event){
-    if(isCompact()&&!form.contains(event.target)){form.classList.remove("search-open");suggestions.hidden=true;empty.hidden=true;input.setAttribute("aria-expanded","false");}
+    if(isCompact()&&!form.contains(event.target)){form.classList.remove("search-open");suggestions.hidden=true;empty.hidden=true;}
   });
   const suggestions=document.createElement("div");
   suggestions.className="premium-search-suggestions";
@@ -50,7 +50,7 @@
   suggestions.hidden=true;
   form.appendChild(suggestions);
   input.setAttribute("aria-controls",suggestions.id);
-  input.setAttribute("aria-expanded","false");
+  
   const labels=[
     ["Home Collection Booking","service-hub.html#booking"],
     ["Healthcare Services","healthcare.html"],
@@ -67,7 +67,7 @@
   function renderSuggestions(){
     const q=input.value.trim().toLowerCase();
     suggestions.replaceChildren();
-    if(!q){suggestions.hidden=true;empty.hidden=true;input.setAttribute("aria-expanded","false");return;}
+    if(!q){suggestions.hidden=true;empty.hidden=true;return;}
     const matches=labels.map(([label,url])=>{
       const name=label.toLowerCase();
       const terms=destinations.filter(item=>item.url===url).flatMap(item=>item.terms);
@@ -82,7 +82,7 @@
     suggestions.hidden=matches.length===0;
     empty.hidden=matches.length>0;
     empty.textContent=matches.length? "": "No matching pages. Try healthcare, laboratory, booking or contact.";
-    input.setAttribute("aria-expanded",String(matches.length>0));
+    
   }
   input.addEventListener("input",renderSuggestions);
   input.addEventListener("keydown",event=>{
@@ -91,7 +91,7 @@
     }
   });
   suggestions.addEventListener("keydown",event=>{
-    if(event.key==="Escape"){event.preventDefault();suggestions.hidden=true;input.setAttribute("aria-expanded","false");input.focus();}
+    if(event.key==="Escape"){event.preventDefault();suggestions.hidden=true;input.focus();}
     if(event.key==="ArrowDown"||event.key==="ArrowUp"){
       const links=Array.from(suggestions.querySelectorAll("a"));
       const index=links.indexOf(document.activeElement);
@@ -99,7 +99,7 @@
     }
   });
   document.addEventListener("pointerdown",event=>{
-    if(!form.contains(event.target)){suggestions.hidden=true;empty.hidden=true;input.setAttribute("aria-expanded","false");}
+    if(!form.contains(event.target)){suggestions.hidden=true;empty.hidden=true;}
   });
   const empty=document.createElement("p");
   empty.className="premium-search-empty";
