@@ -136,3 +136,10 @@ html body #main-content :is(.premium-reference-quick-icon,.premium-contact-icon,
 html body #main-content .premium-reference-quick-icon{box-sizing:border-box;width:46px;height:46px;padding:8px;background:transparent!important;border:0!important;box-shadow:none!important}
 html body .site-header.unified-header .menu-panel{border:1px solid #bcecff80!important;background:linear-gradient(145deg,#285c79ed,#09253cf5)!important;box-shadow:var(--lg-shadow)!important}
 @media(prefers-reduced-transparency:reduce){:root{--lg-surface:linear-gradient(#12364e,#12364e)}html body.home-page #main-content .premium-reference-hero-inner{background:#12364e!important}}
+
+/* Extra-thin trial: restrained edge and clearer glass, reversible. */
+:root{--lg-surface:linear-gradient(145deg,#508fae24,#08283db8 62%,#24587348);--lg-shadow:0 5px 16px #00152526}
+html body #main-content :is(.about-section,.about-stat,.about-grid>*,.service-card,.area-grid>*,.lab-card,.pathology-table-wrap,.hub4-guide,.hub4-form,.premium-feedback-aside,.premium-feedback-form-card,.premium-faq-item,.area-card,.project-card,.exp4-grid>.card,.exp4-stat,.pf4-grid>.card,.skill-card,.booking,.note,.premium-core-card,.premium-contact-card,.premium-reference-quick-grid>a,.level4-trust-grid>article,.level4-steps>li){border:1px solid #c7efff38!important;box-shadow:var(--lg-shadow)!important}
+html body.home-page #main-content .premium-reference-hero-inner{border:1px solid #c7efff40!important;background:linear-gradient(145deg,#23577530,#071e32a6 65%,#28617e30)!important;box-shadow:var(--lg-shadow)!important}
+html body #main-content :is(.premium-reference-actions a,.about-actions a,.hc-actions a,.lab-level4-actions a,.pt-actions a,.hub4-hero a,.sa4-action,.pr4-action,.exp4-action,.pf4-action,.contact-btn,.lab-action,.level4-cta,.premium-social-links a){border:1px solid #bcecff40!important;background:linear-gradient(145deg,#83c4df25,#17445eb8)!important;box-shadow:none!important}
+@media(prefers-reduced-transparency:reduce){:root{--lg-surface:linear-gradient(#12364e,#12364e)}html body.home-page #main-content .premium-reference-hero-inner{background:#12364e!important}}
