@@ -47,7 +47,7 @@ try {
   assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"true");
   await page.keyboard.press("Escape");
   assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"false");
-  if(width<600){
+  if(width<=800){
     await page.locator("#premiumSiteSearch button").click();
     assert.equal(await page.locator("#premiumSiteSearch").evaluate(el=>el.classList.contains("search-open")),true);
   }
