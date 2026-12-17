@@ -17,7 +17,7 @@
     {terms:["service areas","areas","location"],url:"service-areas.html"},
     {terms:["resources","projects"],url:"projects.html"}
   ];
-  function isCompact(){return window.matchMedia("(max-width: 680px)").matches;}
+  function isCompact(){return window.matchMedia("(max-width: 800px)").matches;}
   function openSearch(){form.classList.add("search-open");input.focus();renderSuggestions();}
   // Capture before focus-within can move the compact search control.
   form.addEventListener("pointerdown",function(event){
