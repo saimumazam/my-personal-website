@@ -40,9 +40,8 @@ try {
     assert.ok(viewportLayout.heroTop<190,"Mobile hero must start directly after compact header: "+JSON.stringify(viewportLayout));
   }
   assert.ok(viewportLayout.headingVisible&&viewportLayout.headingTop>=0,"Hero heading must be visible: "+JSON.stringify(viewportLayout));
-  assert.ok(layout.heroImage.includes("laboratory-hero.svg"),"Hero must have laboratory artwork fallback at "+width+"px");
-  if(width<=900)assert.equal(layout.navVisible,false,"Desktop nav must be hidden on "+width+"px: "+JSON.stringify(layout));
-  else assert.equal(layout.navVisible,true,"Desktop nav should be visible at "+width+"px");
+  assert.ok(/laboratory-hero\.svg|\.webp/.test(layout.heroImage),"Hero must have laboratory artwork fallback at "+width+"px");
+  assert.equal(layout.navVisible,true,"Unified navigation must remain visible at "+width+"px");
   await page.screenshot({path:`test-artifacts/homepage-${width}.png`,fullPage:true});
   await page.locator(".menu-toggle").click();
   assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"true");
@@ -96,6 +95,8 @@ try {
      assert.equal(await check.locator("footer").count(),1,path+": missing footer");
      assert.equal(await check.locator('a[href="#main-content"]').count(),1,path+": missing skip link");
      assert.equal(await check.locator("h1").count(),1,path+": expected one page heading");
+     assert.equal(await check.locator(".site-header.unified-header .header-booking").count(),1,path+": missing shared booking");
+     await check.screenshot({path:`test-artifacts/${path.replace(".html","")}-${width}-review.png`,fullPage:true});
      const overflow=await check.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
      assert.ok(overflow<=2,path+" at "+width+"px: horizontal page overflow "+overflow+"px");
    }
