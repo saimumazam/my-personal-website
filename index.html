@@ -208,29 +208,21 @@ html body.home-page #main-content .franchise-hero-layout .premium-reference-hero
 @media(max-width:900px){#main-content .franchise-book{border-radius:24px}#main-content .franchise-panel:before{border-radius:24px}}
 @media(max-width:480px){#main-content .franchise-detail{font-size:12px;gap:4px}#main-content .franchise-detail svg{width:18px;height:18px}}
 </style><style id="franchise-crystal-finish">
-#main-content .franchise-panel:before{clip-path:none;transform:none;background:linear-gradient(150deg,#c8f3ff90,#83c9df30 45%,#d8f8ff85);border-radius:28px;inset:0}
-#main-content .franchise-panel:after{clip-path:none;border-radius:27px;inset:1px;background:radial-gradient(ellipse at 100% 100%,#8bdfff35,transparent 42%),linear-gradient(145deg,#22657c99,#062d43c9 55%,#17536b99)}
-#main-content .franchise-panel h2{font-size:clamp(18px,2.15vw,30px);padding:12px 20px}
-#main-content .franchise-panel h2 svg{width:32px;height:32px;color:#ffda71}
-#main-content .franchise-grid article{box-shadow:inset 0 1px 1px #e4faff80,inset 0 -1px 1px #bcecff60;background:linear-gradient(150deg,#70b5ce20,#062c4088 65%,#52a6c02b)}
-#main-content .apollo-brand img{transform:scale(1.15)}
-#main-content .franchise-book{box-shadow:inset 0 1px 1px #efffffdd,inset 0 -1px 1px #d1f6ff99,0 3px 12px #001e3020}
-@media(min-width:901px){
-#main-content .franchise-panel{margin:28px 0 0;padding:32px 16px 0 30px;justify-content:flex-end}
-#main-content .franchise-panel:before,#main-content .franchise-panel:after{clip-path:none;border-radius:28px 28px 28px 44px;transform:none}
-#main-content .franchise-panel:before{inset:0 0 0 0;transform:skewX(-6deg);transform-origin:bottom left;right:6%}
-#main-content .franchise-panel:after{inset:1px 1px 1px 1px;transform:skewX(-6deg);transform-origin:bottom left;right:calc(6% + 1px)}
-#main-content .franchise-panel{padding-right:6%;isolation:isolate}
-#main-content .franchise-panel h2{left:50%;max-width:96%}
-#main-content .franchise-grid p{font-size:clamp(13px,1.3vw,17px)!important}
-#main-content .franchise-detail{font-size:clamp(13px,1.2vw,16px)}
-#main-content .franchise-book{margin:14px -12px 0 -24px;padding:12px 18px;min-height:68px}
-#main-content .franchise-book strong{font-size:clamp(18px,1.9vw,26px)}
+#main-content .franchise-panel{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-self:center;gap:14px;margin:28px 0 0;padding:34px 18px 16px 28px;min-height:0;height:auto;isolation:isolate}
+#main-content .franchise-panel:before{inset:0;clip-path:none;transform:skewX(-5deg);transform-origin:bottom left;border:1px solid #bceeff99;border-radius:28px;background:linear-gradient(155deg,#c8f5ff38 0%,#17556caa 23%,#062c40c9 55%,#4b9db255 100%);box-shadow:inset 0 1px 1px #eaffffb0,inset 0 -1px 1px #bcefff70;pointer-events:none}
+#main-content .franchise-panel:after{inset:1px;clip-path:none;transform:skewX(-5deg);transform-origin:bottom left;border-radius:27px;background:linear-gradient(125deg,#e1faff18,transparent 24%,transparent 72%,#b4efff24);pointer-events:none}
+#main-content .franchise-panel h2{left:50%;font-size:clamp(18px,2vw,28px);padding:10px 20px;max-width:98%;box-shadow:inset 0 1px 1px #eaffff99}
+#main-content .franchise-grid{margin:0;gap:12px;flex:0 0 auto}
+#main-content .franchise-grid article{padding:10px;border-radius:20px;background:linear-gradient(145deg,#7bc6df26,#062c4099 60%,#63b6cf22);box-shadow:inset 0 1px 1px #e4faff80}
+#main-content .franchise-brand{padding:5px;height:clamp(100px,12vw,160px);min-height:0;background:#fff;overflow:hidden}
+#main-content .apollo-brand img{transform:scale(1.18);object-fit:contain}
+#main-content .franchise-book{margin:0;padding:12px 14px;min-height:0;border-radius:999px;box-shadow:inset 0 1px 1px #efffffb0,inset 0 -1px 1px #d1f6ff70}
+#main-content .franchise-book strong{font-size:clamp(16px,1.8vw,24px)}
 #main-content .franchise-book small{font-size:clamp(12px,1.15vw,15px)}
-#main-content .franchise-book a{font-size:clamp(13px,1.2vw,16px);padding:12px 18px}
-#main-content .franchise-hero-layout h1{font-size:clamp(32px,3.6vw,51px)!important}
-}
-@media(max-width:480px){#main-content .franchise-panel h2{font-size:15px;padding:9px 12px}#main-content .franchise-panel h2 svg{width:22px;height:22px}}
+#main-content .franchise-book a{font-size:clamp(12px,1.15vw,16px)}
+@media(min-width:901px){html body.home-page #main-content .franchise-hero-layout{grid-template-columns:minmax(0,34%) minmax(0,66%);align-items:center;gap:0}#main-content .franchise-hero-layout h1{font-size:clamp(32px,3.7vw,52px)!important}}
+@media(max-width:900px){#main-content .franchise-panel{padding:32px 12px 12px;margin:24px 0 0;width:100%}#main-content .franchise-panel:before,#main-content .franchise-panel:after{transform:none}}
+@media(max-width:480px){#main-content .franchise-panel h2{font-size:15px;padding:9px 10px}#main-content .franchise-panel h2 svg{width:20px;height:20px}#main-content .franchise-grid{gap:8px}#main-content .franchise-grid article{padding:6px}#main-content .franchise-book{border-radius:20px}}
 </style></head>
 <body class="home-page">
 <a class="premium-skip-link" href="#main-content">Skip to main content</a>
